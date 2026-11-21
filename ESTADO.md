@@ -32,7 +32,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Modelo: onboarding-first con preview sin cuenta → paywall con prueba → login (Modelo 2 de 02C; matriz: Productividad/Bienestar → suscripción con trial). Justificación: el valor se demuestra en 60 s (energía → 3 prioridades → desglose IA) y el hard/trial convierte más que freemium permanente (2,1%).
 - Cambio vs idea del usuario: SIN plan gratis permanente. Lo "gratis" es el preview del onboarding + 7 días de prueba. ⚠️ El usuario puede pedir freemium; se revisa.
 - Trial: 7 días (aha en minutos). Aviso de fecha y monto antes del cobro. Garantía: 7 días de Hotmart (dato del usuario 2026-11-21), publicada sin fecha de inicio; ver Problemas conocidos (iguala la prueba).
-- Pricing: $4,99/mes · $39,99/año. El plan anual se muestra SOLO como $39,99 al año (sin equivalente mensual; decisión del usuario 2026-11-21). En la UI y el copy se escribe solo "$" (decisión del usuario 2026-11-21; la moneda de cobro sigue siendo USD). Desvío -38% vs mediana, razón en FICHA-MERCADO §1.
+- Pricing: $4,99/mes · $39,99/año. En la landing y el paywall el MENSUAL va primero y el ANUAL después, con el mismo peso visual, sin badge ni "oferta"/ahorro (decisión del usuario 2026-11-21; desvía la regla "anual primero/recomendado" de 02C/55, asumido por el dueño: se mide y se revisa con datos). El plan anual se muestra SOLO como $39,99 al año (sin equivalente mensual; decisión del usuario 2026-11-21). En la UI y el copy se escribe solo "$" (decisión del usuario 2026-11-21; la moneda de cobro sigue siendo USD). Desvío -38% vs mediana, razón en FICHA-MERCADO §1.
 - Puente del trial D1-D7: pendiente de diseñar en Sesión 4.
 
 ## Gate de viabilidad unitaria (ESTIMADO — verificar en Sesión 6)

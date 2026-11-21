@@ -44,9 +44,9 @@ Tuteo neutro. Precios con "$" y coma decimal. Cero emojis. Cero rojo.
 Labels-resultado: `Eliges tu energía en un toque` · `Tus 3 cosas de hoy` · `Lo que te bloquea, en pasos de 2 minutos` · `Lo pendiente descansa, no se pierde` · `Cierras el día en paz`
 ⚠️ Imágenes = maqueta de diseño aprobada (no capturas de la app real). Reemplazar en Sesión 7.
 
-## 6. OFERTA — título `Empieza gratis. Sigue por [acento]$39,99 al año[/acento]`
-- Anual: badge `MEJOR VALOR` · `$39,99` `/año` · `Un solo pago al año` · ahorro `Ahorras 4 meses frente al plan mensual` (decisión del usuario: precio anual directo, sin equivalente mensual)
-- Mensual: `$4,99`
+## 6. PLANES — título `Elige tu plan y [acento]empieza gratis[/acento]`
+- Orden y peso: MENSUAL primero, ANUAL después, mismo diseño; sin badge, sin etiqueta de oferta ni ahorro (decisión del usuario 2026-11-21).
+- Mensual: `$4,99` `/mes` · Anual: `$39,99` `/año` · `Un solo pago al año`
 - Features anual: `Tus 3 tareas del día, según tu energía` · `Desglose con IA de lo que te bloquea, cada día` · `Sala de espera completa con revisión de los viernes` · `La Amnistía Diaria al cerrar cada día`
 - Sin stack de valor en dólares (valores inventados = no honesto). Ver ESTADO.md (desviación).
 

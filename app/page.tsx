@@ -92,15 +92,13 @@ export default function Landing() {
       />
 
       <Oferta
-        tituloMarked="Empieza gratis. Sigue por [acento]$39,99 al año[/acento]"
+        tituloMarked="Elige tu plan y [acento]empieza gratis[/acento]"
         trialDias={7}
         anual={{
           nombre: "Anual",
-          badge: "MEJOR VALOR",
           precioMes: "$39,99",
           sufijo: "/año",
           totalAnual: "Un solo pago al año",
-          ahorro: "Ahorras 4 meses frente al plan mensual",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_ANUAL,
           features: [
