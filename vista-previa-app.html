@@ -548,7 +548,7 @@ document.querySelectorAll(".vista").forEach(function(v){if(v!==tel)v.style.displ
 var r=tel.querySelector(".rotulo");if(r)r.style.display="none";
 var tour=document.querySelector(".tour");tour.style.display="block";
 document.body.style.cssText="margin:0;padding:24px 0 36px;background:transparent";document.documentElement.style.background="transparent";
-tel.style.width="310px";tel.style.margin="0";tour.style.margin="0";tour.style.padding="0 0 0 25px";tour.style.maxWidth="none";})();
+tel.style.width="310px";tel.querySelector(".telefono").style.boxShadow="none";tel.style.margin="0";tour.style.margin="0";tour.style.padding="0 0 0 25px";tour.style.maxWidth="none";})();
 </script>
 </body>
 </html>

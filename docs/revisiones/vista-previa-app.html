@@ -540,5 +540,15 @@
   Es un modelo para decidir el estilo; las pantallas reales se construyen después.
 </footer>
 
+<script id="solo-vista">
+(function(){var n=new URLSearchParams(location.search).get("solo");if(!n)return;
+var tel=document.querySelectorAll(".vista")[Number(n)-1];if(!tel)return;
+document.querySelector(".cabecera").style.display="none";document.querySelector(".aviso-fuentes").style.display="none";document.querySelector(".pie").style.display="none";
+document.querySelectorAll(".vista").forEach(function(v){if(v!==tel)v.style.display="none";});
+var r=tel.querySelector(".rotulo");if(r)r.style.display="none";
+var tour=document.querySelector(".tour");tour.style.display="block";
+document.body.style.cssText="margin:0;padding:24px 0 36px;background:transparent";document.documentElement.style.background="transparent";
+tel.style.width="310px";tel.querySelector(".telefono").style.boxShadow="none";tel.style.margin="0";tour.style.margin="0";tour.style.padding="0 0 0 25px";tour.style.maxWidth="none";})();
+</script>
 </body>
 </html>

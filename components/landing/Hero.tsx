@@ -83,7 +83,7 @@ export function Hero({
 
         {/* Carga inmediata: fade simple 300ms — el LCP manda (55 T4) */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
           className="mx-auto flex max-w-[820px] flex-col items-center pt-10 text-center md:pt-16"

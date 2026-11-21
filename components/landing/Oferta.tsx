@@ -20,8 +20,6 @@ export interface PlanOferta {
   sufijo?: string;
   /** Descomposición por día ("menos de $0.17 al día") — 13px bajo el precio. */
   descomposicionDia?: string;
-  /** Qué se cobra al terminar la prueba ("Luego $4,99 al mes") — sin sorpresas. */
-  luego?: string;
   ctaLabel: string;
   ctaHref: string;
   /** 4-6 features en lenguaje de RESULTADO, máx 12 palabras c/u. */
@@ -74,7 +72,6 @@ function Precio({ plan }: { plan: PlanOferta }) {
       {plan.descomposicionDia && (
         <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{plan.descomposicionDia}</p>
       )}
-      {plan.luego && <p className="mt-1 text-[14px] font-medium text-[var(--text-primary)]">{plan.luego}</p>}
     </div>
   );
 }

@@ -49,6 +49,9 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 ## Puertas de etapa
 - Todas no iniciadas. Servicios externos bloqueados.
 
+## Prueba tipográfica en curso (2026-11-21)
+- El dueño pidió PROBAR Cormorant Garamond en los títulos de la landing (cuerpo sigue Wix Madefor Text). Aplicado solo en landing (app/layout.tsx + components/landing/tokens.css). FICHA-ARTE.md NO se ha cambiado: sigue Geologica hasta que el dueño apruebe. Para revertir: --font-display → Geologica en tokens.css y layout.tsx. Números con lnum (alineados).
+
 ## Decisiones técnicas (NO re-discutir)
 - Framework: Next.js App Router — landing con SEO + rutas de servidor para IA (clave fuera del navegador). 2026-11-21.
 - Datos/auth (diseño, se ejecuta en Sesión 6): Supabase con RLS por usuario; Google + email. Mientras tanto, datos locales en el navegador.

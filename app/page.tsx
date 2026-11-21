@@ -6,6 +6,8 @@
 import Image from "next/image";
 import {
   Archive,
+  Compass,
+  Sunset,
   BatteryLow,
   BatteryMedium,
   CircleCheck,
@@ -52,7 +54,6 @@ function Confianza() {
   const items = [
     { icon: Gift, texto: "7 días gratis" },
     { icon: CircleCheck, texto: "Cancelas cuando quieras" },
-    { icon: ShieldCheck, texto: "Garantía de 7 días" },
   ];
   return (
     <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2">
@@ -95,10 +96,10 @@ export default function Landing() {
       />
 
       <Agitacion
-        iconos={[ListPlus, CloudRain, Repeat, Frown]}
+        titulo="El peso de seguir igual"
+        iconos={[ListPlus, Repeat, Frown]}
         frases={[
           "Cada día que falla, la lista crece y [acento]el rojo también[/acento].",
-          "Lo que no hiciste ayer se vuelve culpa hoy, y [b]la culpa paraliza[/b].",
           "Ya probaste otra lista, otro método, otra app y [b]los abandonaste[/b].",
           "No te falta fuerza de voluntad: [acento]te sobra castigo[/acento] en la pantalla.",
         ]}
@@ -126,13 +127,11 @@ export default function Landing() {
         tituloMarked="Esto es lo que vas a [acento]conseguir[/acento]"
         resultados={[
           { icon: Eraser, titulo: "Empezar cada día en limpio", detalleMarked: "Lo de ayer descansa: [b]nada en rojo[/b] te persigue." },
-          { icon: BatteryMedium, titulo: "Saber qué hacer hoy", detalleMarked: "[b]Tres tareas[/b] que caben en tu energía, ni una más." },
+          { icon: Compass, titulo: "Saber qué hacer hoy", detalleMarked: "[b]Tres tareas[/b] que caben en tu energía, ni una más." },
           { icon: Footprints, titulo: "Avanzar en lo que te bloquea", detalleMarked: "La IA parte lo pesado en [b]pasos de 2 minutos[/b]." },
-          { icon: Moon, titulo: "Cerrar el día en paz", detalleMarked: "Terminas sabiendo que hiciste [b]lo importante[/b], sin culpa." },
+          { icon: Sunset, titulo: "Cerrar el día en paz", detalleMarked: "Terminas sabiendo que hiciste [b]lo importante[/b], sin culpa." },
         ]}
       />
-
-      <CtaBand href={CTA_HREF} label={CTA_LABEL} nota="7 días gratis · cancelas cuando quieras" />
 
       <AppPorDentro
         kicker="VISTA PREVIA DEL DISEÑO · BETA"
@@ -154,7 +153,6 @@ export default function Landing() {
           nombre: "Anual",
           precioMes: "$39,99",
           sufijo: "/año",
-          luego: "Luego $39,99 al año",
           totalAnual: "Un solo pago al año",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_ANUAL,
@@ -168,7 +166,6 @@ export default function Landing() {
         mensual={{
           nombre: "Mensual",
           precioMes: "$4,99",
-          luego: "Luego $4,99 al mes",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_MENSUAL,
           features: [
@@ -181,12 +178,11 @@ export default function Landing() {
       />
 
       <Garantia
-        nombre="Prueba gratis y garantía"
-        condicionMarked="Pruebas [b]7 días gratis[/b] y además cuentas con la [b]garantía de 7 días[/b] de Hotmart. Te avisamos antes del primer cobro y cancelas cuando quieras."
-        pisoLegal="Respaldada por la garantía de 7 días de Hotmart"
+        nombre="Garantía Respiro"
+        condicionMarked="Pruebas [b]7 días gratis[/b] y tu compra queda respaldada por [b]7 días de garantía[/b] de Hotmart. Te avisamos antes del primer cobro."
       />
 
-      <CtaBand href={CTA_HREF} label={CTA_LABEL} nota="Garantía de 7 días de Hotmart" elevacion="elevada" />
+      <CtaBand href={CTA_HREF} label={CTA_LABEL} nota="7 días gratis · cancelas cuando quieras" elevacion="elevada" />
 
       <Faq
         items={[
