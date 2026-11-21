@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
-Última actualización: 2026-11-21 | Sesión actual: 3 (página de ventas)
+Última actualización: 2026-11-21 | Sesión actual: 4 (onboarding, paywall y entrada)
 
-⏸️ CHECKPOINT — Última acción completada: Sesión 2 cerrada (FICHA-ARTE aprobada, tokens, evidencia en docs/revisiones/) / Siguiente acción exacta: pedir OK al usuario para Sesión 3 (página de ventas): antes mirar Meta Ads Library y reseñas reales (pendientes de FICHA-MODELO/AVATAR), luego landing de 10 secciones
+⏸️ CHECKPOINT — Última acción completada: Sesión 4 maquetada en código (rutas /onboarding, /paywall, /entrar, /app marcador) y capturada a 375px; veredicto del revisor pendiente / Siguiente acción exacta: leer veredictos, corregir y pedir OK al usuario para cerrar la Sesión 4
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
@@ -52,6 +52,15 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 
 ## Tipografía (decidida 2026-11-21)
 - El dueño APROBÓ Cormorant Garamond para TODA la página (títulos y texto corrido, una sola familia). FICHA-ARTE.md actualizada; la landing y las capturas de la app por dentro usan Cormorant. Pendiente de confirmar en Sesión 5 la legibilidad de las etiquetas más pequeñas de la app. Wix Madefor Text queda descartada. Números con lnum.
+
+## Sesión 4 — decisiones del funnel (2026-11-21)
+- Flujo (Modelo 2, preview sin cuenta → paywall → entrada): /onboarding (5 pasos: energía → qué te pesa → tarea que pospones → "armando tu día" → resultado) → /paywall → /entrar → /app (marcador, Sesión 5). Estado en localStorage (respuestas, plan, eventos); sin backend hasta Sesión 6.
+- Un paso = una decisión, auto-avance 320 ms, barra de progreso desde 8 %, atrás desde el paso 2, escape "Otra cosa (escribe la tuya)". La "IA" del resultado es una PLANTILLA de ejemplo rotulada (la IA real, Sesión 6).
+- Paywall: promesa con la respuesta del usuario → planes (mensual primero, anual después, mismo peso, decisión del dueño) → timeline del trial con fechas calculadas (hoy, día 5, día 7) → CTA fijo "Empezar mis 7 días gratis" + garantía de Hotmart. Salida limpia: X arriba y "Ahora no" sin culpa.
+- Entrada: enlace por correo sin contraseña + Google (outline) con estados reposo/enviando/enviado/error y aviso visible de MODO DEMOSTRACIÓN (quitar al conectar Supabase).
+- Eventos sembrados (lib/events.ts): onboarding_iniciado, onboarding_paso_completado, resultado_visto, paywall_visto, plan_elegido, checkout_iniciado, login_enlace_solicitado; modo ?qa=1 los marca para excluirlos.
+- Loop de retención (24, a construir en Sesión 5): gatillo = aviso suave de la mañana (energía) y de la noche (cierre); acción = check-in de energía + 3 tareas; recompensa = cierre con atardecer y pizarra limpia; inversión = tareas guardadas en la Sala de espera e historial. SIN rachas que castigan; contador acumulativo "días de respiro" que no se reinicia.
+- Promesas del paywall que hay que CUMPLIR en Sesión 6: correo el día 5 antes del cobro, cancelación en un toque, enlace al portal de Hotmart.
 
 ## Decisiones técnicas (NO re-discutir)
 - Framework: Next.js App Router — landing con SEO + rutas de servidor para IA (clave fuera del navegador). 2026-11-21.

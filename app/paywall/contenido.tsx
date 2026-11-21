@@ -1,0 +1,120 @@
+"use client";
+
+// PAYWALL de prueba gratis (02C Modelo 2 + 50 §C): promesa → timeline del trial con fechas → 2 planes → CTA fijo.
+// Mensual primero y anual después, con el MISMO peso visual (decisión del dueño 2026-11-21).
+// El cobro real (Hotmart) se conecta en la Sesión 6: hoy el CTA lleva a la pantalla de entrada.
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import { CircleCheck, ShieldCheck } from "lucide-react";
+import { BarraSuperior, BotonPrimario, EASE, Marco, Titular } from "@/components/funnel/ui";
+import { PRECIOS, fechaEn, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
+import { registrar } from "@/lib/events";
+
+export function Contenido() {
+  const params = useSearchParams();
+  const reducir = useReducedMotion();
+  const [plan, setPlan] = useState<Plan>(() => planDesdeTexto(params.get("plan")) ?? leerRespuestas().plan);
+  const fechas = useMemo(() => ({ d5: fechaEn(5), d7: fechaEn(7) }), []);
+
+  useEffect(() => {
+    registrar("paywall_visto", { plan });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function elegir(p: Plan) {
+    setPlan(p);
+    guardarRespuestas({ plan: p });
+    registrar("plan_elegido", { plan: p });
+  }
+
+  const cobro = PRECIOS[plan];
+  const nodos = [
+    { titulo: "Hoy: acceso completo", detalle: "Tus 3 tareas, la IA y la Sala de espera", activo: true },
+    { titulo: `Día 5 (${fechas.d5}): te avisamos`, detalle: "Un correo antes de cualquier cobro", activo: true },
+    { titulo: `Día 7 (${fechas.d7}): primer cobro`, detalle: `${cobro.cobro}${cobro.sufijo} · cancela antes y no pagas nada`, activo: false },
+  ];
+
+  const pie = (
+    <div className="flex flex-col gap-2">
+      <BotonPrimario href={`/entrar?plan=${plan}`} onClick={() => registrar("checkout_iniciado", { plan })}>
+        Empezar mis 7 días gratis
+      </BotonPrimario>
+      <p className="flex items-center justify-center gap-2 text-center text-base text-[var(--text-secondary)]">
+        <ShieldCheck size={18} aria-hidden="true" color="var(--accent)" className="shrink-0" />
+        Cancelas cuando quieras · Garantía de 7 días de Hotmart
+      </p>
+    </div>
+  );
+
+  return (
+    <Marco pie={pie}>
+      <BarraSuperior cerrarHref="/" />
+      <Titular marcado="Guarda tu primer día y empieza [acento]sin culpa[/acento]" sub="Hecho con tus 3 respuestas" compacto />
+
+
+      <fieldset className="mt-4">
+        <legend className="mb-2 text-base font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">Elige tu plan</legend>
+        <div role="radiogroup" aria-label="Plan" className="flex flex-col gap-3">
+          {(["mensual", "anual"] as Plan[]).map((p) => {
+            const sel = plan === p;
+            const d = PRECIOS[p];
+            return (
+              <motion.button
+                key={p}
+                type="button"
+                role="radio"
+                aria-checked={sel}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => elegir(p)}
+                className={`flex min-h-20 w-full items-center gap-4 rounded-[var(--radius-card)] border px-4 py-3 text-left transition-colors duration-200 [touch-action:manipulation] ${
+                  sel ? "border-2 border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_10%,var(--surface))]" : "border-[var(--surface-2)] bg-[var(--surface)]"
+                }`}
+              >
+                <span className="flex-1">
+                  <span className="block text-xl font-semibold">{d.nombre}</span>
+                  <span className="block text-base text-[var(--text-secondary)]">7 días gratis · {p === "mensual" ? "se cobra cada mes" : "un solo pago al año"}</span>
+                </span>
+                <span className="text-right text-3xl font-bold tabular-nums [font-family:var(--font-display)]">
+                  {d.precio}
+                  <span className="ml-1 text-base font-normal text-[var(--text-secondary)]">{d.sufijo}</span>
+                </span>
+                <CircleCheck aria-hidden="true" size={24} color="var(--accent)" className={sel ? "opacity-100" : "opacity-0"} />
+              </motion.button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <section aria-label="Cómo funciona tu prueba" className="mt-5 rounded-[var(--radius-card)] border border-[var(--surface-2)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+        <ol className="relative flex flex-col gap-5">
+          <motion.span
+            aria-hidden="true"
+            className="absolute left-3 top-3 bottom-3 w-0.5 origin-top bg-[var(--accent)] opacity-40"
+            initial={reducir ? false : { scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 0.6, ease: EASE }}
+          />
+          {nodos.map((n) => (
+            <li key={n.titulo} className="relative flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className={`z-10 mt-1 size-6 shrink-0 rounded-full border-2 border-[var(--accent)] ${n.activo ? "bg-[var(--accent)]" : "bg-[var(--surface)]"}`}
+              />
+              <span>
+                <span className="block text-xl font-semibold leading-snug">{n.titulo}</span>
+                <span className="block text-base leading-snug text-[var(--text-secondary)]">{n.detalle}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Link href="/" className="mt-4 flex min-h-11 items-center justify-center text-lg text-[var(--text-secondary)] underline underline-offset-4">
+        Ahora no
+      </Link>
+    </Marco>
+  );
+}

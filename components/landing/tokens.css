@@ -10,6 +10,7 @@
   --text-tertiary: #5a645e;
 
   --accent: #3f7461;
+  --aviso: #8a4f17; /* ámbar tostado: avisos y errores (FICHA-ARTE: nunca rojo) */
   --accent-2: #3f7461; /* FICHA-ARTE: sin 2ª nota */
 
   --radius-card: 18px;
