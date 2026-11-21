@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
 Última actualización: 2026-11-21 | Sesión actual: 2 (identidad visual)
 
-⏸️ CHECKPOINT — Última acción completada: usuario aprobó "Salvia clara" (estilo E + paleta A, versión clara); creado vista-previa-app.html (6 vistas) + docs/revisiones/tour-app.png / Siguiente acción exacta: usuario aprueba el tour (o ajusta) → llenar FICHA-ARTE.md + tokens + registrar anti-repetición → cerrar Sesión 2
+⏸️ CHECKPOINT — Última acción completada: tour con ilustraciones de línea en verde salvia (a pedido del usuario: "que no se vea sosa") / Siguiente acción exacta: usuario aprueba el tour → llenar FICHA-ARTE.md (incluir dispositivo ownable = ilustraciones de línea salvia) + tokens → cerrar Sesión 2
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
