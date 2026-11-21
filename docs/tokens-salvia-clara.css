@@ -14,7 +14,7 @@
   --radius-btn: 16px;
   --radius-pill: 999px;
   --shadow-tint: 40 60 50;
-  --font-display: 'Geologica', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif; /* decidido por el dueño 2026-11-21 */
   --font-body: 'Wix Madefor Text', system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 340ms;

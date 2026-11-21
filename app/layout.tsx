@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Wix_Madefor_Text } from "next/font/google";
 import "./globals.css";
 
-// PRUEBA pedida por el dueño (2026-11-21): títulos en Cormorant Garamond. Para volver a Geologica, ver FICHA-ARTE.md.
+// Display aprobado por el dueño (2026-11-21): Cormorant Garamond (ver FICHA-ARTE.md).
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
