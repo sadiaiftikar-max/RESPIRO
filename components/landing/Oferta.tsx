@@ -8,6 +8,7 @@
 // la card recomendada (el uso canónico de la técnica) · checkmarks custom.
 // El destino de los CTAs sigue al MODELO de 02C (checkout vs /onboarding).
 
+import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Star } from 'lucide-react';
 import { CheckCustom, CtaButton, Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
@@ -20,6 +21,8 @@ export interface PlanOferta {
   sufijo?: string;
   /** Descomposición por día ("menos de $0.17 al día") — 13px bajo el precio. */
   descomposicionDia?: string;
+  /** Nota corta bajo el precio (misma altura en ambos planes). */
+  nota?: string;
   ctaLabel: string;
   ctaHref: string;
   /** 4-6 features en lenguaje de RESULTADO, máx 12 palabras c/u. */
@@ -28,6 +31,8 @@ export interface PlanOferta {
 
 export interface OfertaProps {
   kicker?: string;
+  /** Ilustración opcional sobre el kicker (FICHA-ARTE: dispositivo ownable). */
+  ilustracion?: ReactNode;
   /** Copy MARCADO del título (máx 8 palabras). */
   tituloMarked: string;
   /** N días de trial según 02C/ESTADO.md. undefined = esquema SIN trial → sin badge. */
@@ -93,6 +98,7 @@ function Features({ items, origen }: { items: string[]; origen: string }) {
 
 export function Oferta({
   kicker = 'PLANES',
+  ilustracion,
   tituloMarked,
   trialDias,
   anual,
@@ -107,6 +113,7 @@ export function Oferta({
     <SectionShell id={id} elevacion="base" ariaLabel="Planes y precios">
       <motion.div variants={contenedor} initial="hidden" whileInView="visible" viewport={VIEWPORT_ONCE}>
         <motion.div variants={item} className="mx-auto max-w-[620px] text-center">
+          {ilustracion && <div className="mb-4 flex justify-center">{ilustracion}</div>}
           <Kicker>{kicker}</Kicker>
           <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
             <MarkedCopy text={tituloMarked} />
@@ -144,15 +151,15 @@ export function Oferta({
 
         {/* Cards: MENSUAL primero y ANUAL después, con el MISMO peso visual (decisión del usuario 2026-11-21:
             sin plan destacado ni etiqueta de oferta). El total anual sigue visible (02C/52 §2). */}
-        <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-1 items-start gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {[
-            { plan: mensual, origen: "Oferta → mensual", total: undefined as string | undefined, ahorro: undefined as string | undefined },
+            { plan: mensual, origen: "Oferta → mensual", total: mensual.nota as string | undefined, ahorro: undefined as string | undefined },
             { plan: anual, origen: "Oferta → anual", total: anual.totalAnual, ahorro: anual.ahorro },
           ].map(({ plan, origen, total, ahorro }) => (
             <motion.div
               key={plan.nombre}
               variants={item}
-              className="rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)] p-6 shadow-[var(--shadow-1)] md:p-7"
+              className="flex h-full flex-col rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)] p-6 shadow-[var(--shadow-1)] md:p-7"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-[18px] font-semibold text-[var(--text-primary)]">{plan.nombre}</h3>
@@ -164,7 +171,7 @@ export function Oferta({
                 {ahorro && <p className="mt-2 text-[15px] font-semibold text-[var(--accent)]">{ahorro}</p>}
               </div>
               <Features items={plan.features} origen={origen} />
-              <div className="mt-6">
+              <div className="mt-auto pt-6">
                 <CtaButton href={plan.ctaHref} fullMobile>
                   {plan.ctaLabel}
                 </CtaButton>

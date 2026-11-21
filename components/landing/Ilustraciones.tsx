@@ -56,3 +56,14 @@ export function Brote({ tono = "claro", className }: { tono?: Tono; className?: 
     </svg>
   );
 }
+
+export function Nube({ tono = "claro", className }: { tono?: Tono; className?: string }) {
+  const c = colores(tono);
+  return (
+    <svg className={className} width="110" height="48" viewBox="0 0 120 48" role="img" aria-label="Nube suave" style={{ overflow: "visible" }}>
+      <path d="M28 40a12 12 0 0 1 1-24 16 16 0 0 1 30-5 14 14 0 0 1 27 9 10 10 0 0 1-1 20Z" fill={c.suave} />
+      <path d="M44 40a10 10 0 0 1 0-20 12 12 0 0 1 22 2 9 9 0 0 1 4 18Z" fill={c.medio} />
+      <path d="M98 12v8M94 16h8M14 22v6M11 25h6" fill="none" stroke={c.fuerte} strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}

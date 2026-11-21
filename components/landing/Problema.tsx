@@ -6,6 +6,7 @@
 // de la solución, no del problema). Máx 12 palabras por card (warn). Fondo
 // ELEVADO: abre el bloque problema+agitación (un solo movimiento visual, T1).
 
+import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 import { IconChip, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
@@ -21,12 +22,14 @@ export interface PreguntaProblema {
 export interface ProblemaProps {
   /** Título opcional ("¿Te suena?") — o entrar directo a la primera pregunta. */
   titulo?: string;
+  /** Ilustración opcional sobre el título. */
+  ilustracion?: ReactNode;
   /** 3-5 preguntas, cada una trazada a un dolor de FICHA-AVATAR.md. */
   preguntas: PreguntaProblema[];
   id?: string;
 }
 
-export function Problema({ titulo, preguntas, id }: ProblemaProps) {
+export function Problema({ titulo, ilustracion, preguntas, id }: ProblemaProps) {
   warnRango('Problema → preguntas', preguntas.length, 3, 5);
   preguntas.forEach((p, i) => warnCopy(`Problema → pregunta ${i + 1}`, p.textoMarked, 12));
   const { contenedor, item } = useReveal();
@@ -40,6 +43,7 @@ export function Problema({ titulo, preguntas, id }: ProblemaProps) {
         viewport={VIEWPORT_ONCE}
         className="mx-auto max-w-[620px]"
       >
+        {ilustracion && <motion.div variants={item} className="mb-4">{ilustracion}</motion.div>}
         {titulo && (
           <motion.h2
             variants={item}

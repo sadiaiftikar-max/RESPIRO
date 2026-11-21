@@ -18,7 +18,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 ## Dirección de Arte — CERRADA 2026-11-21 (NO cambiar sin OK del usuario)
 - FICHA-ARTE.md: SÍ, aprobada 2026-11-21 · tokens: docs/tokens-salvia-clara.css
 - Referencia del usuario: NO (brief: minimalista, sencilla, intuitiva). Ruta: propuesta propia → fusión E (círculo de energía) + A (paleta), versión clara "Salvia clara".
-- Resumen: fondo #F6F3EC · acento #3F7461 · Display Cormorant Garamond · Body Cormorant Garamond · radio 18/16px · sin rojo jamás (aviso #9A5B1F)
+- Resumen: fondo #EAF2EC (verde suave) · acento #3F7461 · Display Cormorant Garamond · Body Cormorant Garamond · radio 18/16px · sin rojo jamás (aviso #9A5B1F)
 - Personalidad: Sereno · Cálido · Minimal (voz: mentor sereno, 0 exclamaciones, sin confetti)
 - Dispositivo ownable: círculo de energía que "respira" + ilustraciones de línea salvia (atardecer, amanecer, brote, nube, camino de piedras)
 - REGISTRO ANTI-REPETICIÓN: crema #F6F3EC + salvia #3F7461 y par Cormorant Garamond + Wix Madefor Text vetados para el próximo proyecto.
@@ -42,6 +42,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Suelo 3 (canal): US$4,99/mes casi nunca paga Meta Ads → canal inicial = orgánico (TikTok/Reels/Shorts) y afiliados; ads se evalúan después con el anual.
 
 ## Secuencia maestra
+- Hero de la landing (2026-11-21): la captura estática se reemplazó por el MEDIDOR DE ENERGÍA interactivo (components/landing/MedidorEnergia.tsx): ruleta de 270° con marcas y perilla que respira; al tocar Baja/Media/Alta cambia el arco y las 3 tareas de ejemplo. Fondo de la app/landing: verde suave #EAF2EC (decisión del dueño). Vista previa publicada como artefacto privado (docs/vista-previa-landing.html).
 - DESVIACIÓN DE LA ESTRUCTURA CANÓNICA (19), pedida por el dueño el 2026-11-21: se añade la sección "Lo que vas a conseguir" (components/landing/Resultados.tsx) entre Solución y La app por dentro, más bandas de CTA repetido (CtaBand) tras Resultados y tras la Garantía. Motivo: el dueño quiere que la página muestre explícitamente los resultados; el kit no la trae y no se resolvía con props.
 - Estado: ninguna pantalla iniciada. Ruta de pantallas: /, onboarding, paywall, login y app.
 - Etapas de venta y producto: no iniciadas (pendiente todo).

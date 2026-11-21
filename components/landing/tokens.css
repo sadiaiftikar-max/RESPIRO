@@ -1,9 +1,9 @@
 /* RESPIRO — tokens de la landing (fuente: FICHA-ARTE.md "Salvia clara", aprobada 2026-11-21).
    Único archivo de estilo tematizado del kit. Contraste verificado con audit-conversion. */
 :root {
-  --bg: #f6f3ec;
-  --surface: #fdfbf7;
-  --surface-2: #ede9df;
+  --bg: #eaf2ec; /* verde salvia muy suave (decisión del dueño 2026-11-21; antes crema #f6f3ec) */
+  --surface: #f5faf6;
+  --surface-2: #dde9e0;
 
   --text-primary: #232b27;
   --text-secondary: #4f5a54;
@@ -26,5 +26,5 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 500; font-size-adjust: 0.47; font-feature-settings: "lnum" 1; }
+body { background: radial-gradient(900px 520px at 50% -8%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%), var(--bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 500; font-size-adjust: 0.47; font-feature-settings: "lnum" 1; }
 h1, h2, h3 { font-size-adjust: none; } /* Cormorant tiene poca altura de x: el texto corrido se compensa, los titulares no */ /* números alineados con la línea (Cormorant usa números caídos por defecto) */

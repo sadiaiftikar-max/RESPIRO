@@ -3,7 +3,6 @@
 // Landing de RESPIRO — 10 secciones canónicas (19), copy de docs/copy/landing.md (marcado y trazado a FICHA-AVATAR.md).
 // Modelo 2 (onboarding-first, 02C): todos los CTAs llevan a /onboarding con el mismo verbo.
 
-import Image from "next/image";
 import {
   Archive,
   Compass,
@@ -41,7 +40,8 @@ import { Faq } from "@/components/landing/Faq";
 import { CtaFinal } from "@/components/landing/CtaFinal";
 import { FooterLegal } from "@/components/landing/FooterLegal";
 import { StickyCtaMobile } from "@/components/landing/ui";
-import { Amanecer, Atardecer } from "@/components/landing/Ilustraciones";
+import { Amanecer, Atardecer, Brote, Nube } from "@/components/landing/Ilustraciones";
+import { MedidorEnergia } from "@/components/landing/MedidorEnergia";
 import { Resultados } from "@/components/landing/Resultados";
 import { CtaBand } from "@/components/landing/CtaBand";
 
@@ -67,10 +67,6 @@ function Confianza() {
   );
 }
 
-function Captura({ src, alt }: { src: string; alt: string }) {
-  return <Image src={src} alt={alt} width={360} height={740} priority className="h-auto w-full max-w-xs" />;
-}
-
 export default function Landing() {
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
@@ -82,10 +78,11 @@ export default function Landing() {
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
         socialProof={<Confianza />}
-        visual={<Captura src="/app/hoy.png" alt="Pantalla Hoy de RESPIRO con el círculo de energía en Media y tres tareas para el día" />}
+        visual={<MedidorEnergia />}
       />
 
       <Problema
+        ilustracion={<Nube />}
         titulo="¿Te suena?"
         preguntas={[
           { icon: Inbox, textoMarked: "¿Abres tu lista y ves [b]decenas de pendientes en rojo[/b]?" },
@@ -147,6 +144,7 @@ export default function Landing() {
       />
 
       <Oferta
+        ilustracion={<Brote />}
         tituloMarked="Elige tu plan y [acento]empieza gratis[/acento]"
         trialDias={7}
         anual={{
@@ -166,6 +164,7 @@ export default function Landing() {
         mensual={{
           nombre: "Mensual",
           precioMes: "$4,99",
+          nota: "Se cobra cada mes",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_MENSUAL,
           features: [

@@ -21,7 +21,7 @@ Cerrada: 2026-11-21 · Aprobada por el usuario: SÍ (tour aprobado con "Me encan
 
 ## Brand kit final (valores para globals.css / @theme — archivo: docs/tokens-salvia-clara.css)
 - Modo: CLARO (derivado: avatar con ansiedad matinal, pide calma y pantalla "limpia"; el usuario aprobó la versión clara). Variante oscura "Salvia de noche" aprobada como secundaria futura (NO se construye en MVP).
-- Fondo #F6F3EC · Superficie #FDFBF7 · Hundido #EDE9DF · Texto 1º #232B27 · Texto 2º #5A645E · Línea #E4E0D6
+- Fondo #EAF2EC (verde salvia muy suave; decisión del dueño 2026-11-21, antes crema #F6F3EC) · Superficie #F5FAF6 · Hundido #DDE9E0 · Texto 1º #232B27 · Texto 2º #5A645E · Línea #D3DFD6
 - Acento #3F7461 (SOLO en: botón principal, círculo de energía, selección, dibujos, enlaces) · 2ª nota: ninguna
 - Semánticos (SIN ROJO, regla del producto): éxito #3F7461 · aviso/error técnico #9A5B1F (ámbar tostado) · info #66706A
 - Tipografía ÚNICA: Cormorant Garamond en TODO el texto (decisión del dueño 2026-11-21): títulos 500-700 y texto corrido peso 500 con font-size-adjust 0.47 (compensa su poca altura de x) · números alineados (font-feature-settings "lnum") · Escala móvil: display 26-32 / title 20-24 / body 15-17 / label 12-13 px. ⚠️ A confirmar en Sesión 5: legibilidad de etiquetas muy pequeñas dentro de la app.
@@ -33,7 +33,7 @@ Cerrada: 2026-11-21 · Aprobada por el usuario: SÍ (tour aprobado con "Me encan
 - Protocolo A/B/C: ronda 1 = A Calma de salvia, B Hoja en limpio, C Un paso a la vez · ronda 2 = D Tinta y papel, E Noche tranquila, F Cielo despejado · elegida: combinación E (estructura) + A (paleta), versión clara · descartadas: B, C, D, F, A pura y E pura · comparativas: docs/revisiones/direcciones-abc.html, direcciones-abc-2.html, direcciones-fusion.html · screenshots: docs/revisiones/estilos-ABC.png, estilos-DEF.png, estilo-fusion-E-A.png
 - Tour de la app: docs/revisiones/vista-previa-app.html + tour-app.png · vistas: onboarding, principal (Hoy), desglose IA, Sala de espera, cierre del día, paywall · aprobado por el usuario: SÍ 2026-11-21 (ajustes previos: importe anual claro, "$" en lugar de "US$", dibujos añadidos)
 - Paleta derivada de: kit del SO (direcciones-abc) + elección del usuario. No tomada de un líder.
-- Registro anti-repetición: paleta crema #F6F3EC + salvia #3F7461 y par Cormorant Garamond vetados para el próximo proyecto del SO.
+- Registro anti-repetición: paleta verde suave #EAF2EC + salvia #3F7461 y par Cormorant Garamond vetados para el próximo proyecto del SO.
 - Modo claro derivado por: avatar (ansiedad al abrir la lista) + elección explícita del usuario.
 
 ## Idioma UI: español neutro con tuteo · Precios en la UI: solo "$" · Fecha de cierre: 2026-11-21 · Aprobada por el usuario: SÍ

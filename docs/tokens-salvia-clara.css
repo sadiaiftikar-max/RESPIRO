@@ -1,9 +1,9 @@
 /* RESPIRO — tokens "Salvia clara" (fuente: FICHA-ARTE.md). Copiar a globals.css (@theme) en la Sesión 3. */
 :root {
-  --bg: #F6F3EC;
-  --surface: #FDFBF7;
-  --sunken: #EDE9DF;
-  --line: #E4E0D6;
+  --bg: #EAF2EC; /* verde muy suave, decisión del dueño 2026-11-21 */
+  --surface: #F5FAF6;
+  --sunken: #DDE9E0;
+  --line: #D3DFD6;
   --text-1: #232B27;
   --text-2: #5A645E;
   --accent: #3F7461;
