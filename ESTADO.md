@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
 Última actualización: 2026-11-21 | Sesión actual: 2 (identidad visual)
 
-⏸️ CHECKPOINT — Última acción completada: Ruta de diseño = propuesta propia (usuario pidió minimalista, sencilla, intuitiva); direcciones-abc.html creado con 3 opciones (A Calma de salvia, B Hoja en limpio, C Un paso a la vez) / Siguiente acción exacta: usuario elige A, B, C, combina o ajusta → tour de la app (vista-previa-app.html) → FICHA-ARTE.md
+⏸️ CHECKPOINT — Última acción completada: segunda ronda de estilos D/E/F (direcciones-abc-2.html) a pedido del usuario; ronda 1 = A/B/C (direcciones-abc.html) / Siguiente acción exacta: usuario elige entre las 6, combina o ajusta → tour de la app (vista-previa-app.html) → FICHA-ARTE.md
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
