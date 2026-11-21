@@ -79,7 +79,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
 
 ## Problemas conocidos ⚠️
-- veredicto onboarding y veredicto paywall: pendientes; el revisor-visual los está escribiendo en docs/revisiones/onboarding-veredicto.md y paywall-veredicto.md (Sesión 4, 2026-11-21). No se da la etapa por aprobada hasta que digan LISTA o el dueño decida.
+- veredicto onboarding: NO LISTA en la 2ª revisión (usabilidad 31/40, craft 14/20, copy 14/20); veredicto paywall: NO LISTA (31/40, 12/20, 14/20); veredicto login: NO LISTA (32/40, 13/20). Pendientes: CTA del resultado con "7 días gratis", atrás en el resultado, alturas iguales del plan al elegir Anual, pomo de la ruleta tipo lupa, escena de dolor en el paywall. El dueño decide si se pule o se avanza a la Sesión 5; la etapa NO se da por aprobada.
 - Datos NO ENCONTRADOS en las fichas (Meta Ads Library, onboarding real de Tiimo, medios de pago Hotmart, plazos de garantía): se verifican con navegador en Sesión 3/4/6.
 - VoC del avatar sin enlaces: cotejar con reseñas reales en Sesión 3.
 - garantía: el usuario confirmó (2026-11-21) que la garantía de Hotmart es de 7 días y se publica en la landing como "garantía de 7 días de Hotmart" sin fijar fecha de inicio. ⚠️ Iguala la prueba de 7 días (regla 18 pide mayor): verificar en el panel de Hotmart si cuenta desde el cobro (Sesión 6). Si cuenta desde la adhesión, la cobertura real es cero y hay que alargarla o acortar la prueba.
