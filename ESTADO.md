@@ -1,49 +1,70 @@
 # ESTADO — RESPIRO
-Última actualización: 2026-11-21 | Sesión actual: 1 (por iniciar)
+Última actualización: 2026-11-21 | Sesión actual: 1 (casi cerrada, falta OK del usuario)
 
-⏸️ CHECKPOINT — Última acción completada: SO instalado + idea validada guardada (IDEA-VALIDADA.md) / Siguiente acción exacta: usuario aprueba el Plan Maestro → arrancar Sesión 1 (FICHA-MODELO, FICHA-AVATAR, FICHA-MERCADO, monetización, arquitectura)
+⏸️ CHECKPOINT — Última acción completada: FICHA-MODELO, FICHA-AVATAR, FICHA-MERCADO y decisiones de negocio/técnicas escritas / Siguiente acción exacta: mostrar resumen simple al usuario, pedir OK (cliente ideal + precio + modelo) y pasar a Sesión 2 (identidad visual, empieza con LA PREGUNTA DE REFERENCIA)
 
 ## Qué es esta app
-Planificador diario minimalista en español: adapta tus 3 prioridades a tu nivel de energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción (propuesta en la idea: US$4.99/mes · US$39.99/año).
+Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
 
 ## Promesa central
 "Ayudo a freelancers y trabajadores remotos abrumados a organizar sus prioridades según su energía real sin arrastrar la culpa paralizante del 'debería haber hecho más'."
+Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 
 ## Reporte de validación
-- Idea YA validada por el usuario (bloque RESUMEN FINAL) → NO se revalida. Contexto completo en `IDEA-VALIDADA.md`.
-- Nombre: RESPIRO (alternativas del doc: Cero Rojo, Amnistía Diaria, CleanDay AI). "Cero Rojo" queda como ángulo/tagline.
-- Competidores: Todoist, Structured, Goblin.tools. Diferenciador: archivo compasivo + energía + IA dentro de un ritual diario.
-- Campos clave: dolores (5), MVP (11), precio (15), costo IA (riesgo 2), 3 tomas del video (hooks), ventaja (20).
+- Veredicto: idea ya validada por el usuario (no se revalida). App modelo: Tiimo (ver FICHA-MODELO.md).
+- Brecha: ⚠️ Tiimo ya existe en español; la brecha real es el ÁNGULO anticulpa/cero rojo + energía, no el idioma.
+- Precio de referencia: ~US$8-10/mes en la categoría (FICHA-MERCADO §1).
 
 ## Dirección de Arte — pendiente (Sesión 2)
-- FICHA-ARTE.md: NO. ¿Referencia visual?: sin preguntar aún (se pregunta en Sesión 2).
+- FICHA-ARTE.md: NO. Referencia visual del usuario: sin preguntar aún.
 - Pista del doc: minimalista radical, neutros/blancos/grises suaves, acentos sutiles, SIN rojos.
 
-## Avatar y venta — pendiente (Sesión 1)
-- FICHA-AVATAR.md: NO. Avatar base: Lucía Gómez, 28, freelance/remota. Dolor #1: parálisis + culpa por lista en rojo. Deseo #1: pizarra limpia y paz mental.
+## Avatar y venta
+- FICHA-AVATAR.md: BORRADOR escrito el 2026-11-21 (aprobación del usuario pendiente).
+- Avatar Lucía, 28, freelance · dolor #1: lista en rojo → ansiedad/parálisis · deseo #1: pizarra limpia · consciencia 3 · sofisticación 3-4.
+- Landing: placeholders en el carrusel hasta que exista la app · páginas legales: pendientes.
 
-## Estrategia de monetización — pendiente (Sesión 1)
-- Idea trae: freemium + prueba 7 días con tarjeta, $4.99/mes, $39.99/año. ⚠️ Freemium y trial con tarjeta se contradicen → se resuelve en Sesión 1 con 02C + gate 40 (costo IA por usuario).
+## Estrategia de monetización (decidida 2026-11-21)
+- Modelo: onboarding-first con preview sin cuenta → paywall con prueba → login (Modelo 2 de 02C; matriz: Productividad/Bienestar → suscripción con trial). Justificación: el valor se demuestra en 60 s (energía → 3 prioridades → desglose IA) y el hard/trial convierte más que freemium permanente (2,1%).
+- Cambio vs idea del usuario: SIN plan gratis permanente. Lo "gratis" es el preview del onboarding + 7 días de prueba. ⚠️ El usuario puede pedir freemium; se revisa.
+- Trial: 7 días (aha en minutos). Aviso de fecha y monto antes del cobro. Garantía: se define al verificar Hotmart (debe ser > 7 días); no se publica antes.
+- Pricing: US$4,99/mes · US$39,99/año (mostrado US$3,33/mes). Desvío -38% vs mediana, razón en FICHA-MERCADO §1.
+- Puente del trial D1-D7: pendiente de diseñar en Sesión 4.
+
+## Gate de viabilidad unitaria (ESTIMADO — verificar en Sesión 6)
+- Supuestos: Hotmart+impuestos ~20% del precio (NO verificado), costo IA por desglose ~US$0,002 con modelo pequeño (NO verificado, calcular con 30 y precios reales), infra ~US$0,10/usuario/mes.
+- Cupo IA = (4,99 × 0,20) / 0,002 ≈ 500 → límite de producto: 10 desgloses/día (≈300/mes).
+- Margen bruto directo ≈ 85%; con afiliado 30% ≈ 80%. Pasa ≥70% con esos supuestos. ⚠️ Si Hotmart/IA cuestan más, se vuelve a correr.
+- Suelo 3 (canal): US$4,99/mes casi nunca paga Meta Ads → canal inicial = orgánico (TikTok/Reels/Shorts) y afiliados; ads se evalúan después con el anual.
 
 ## Secuencia maestra
 - Estado: ninguna pantalla iniciada. Ruta de pantallas: /, onboarding, paywall, login y app.
 - Etapas de venta y producto: no iniciadas (pendiente todo).
 
-## Decisiones técnicas
-- (vacío — se deciden en Sesión 1)
-- Restricciones de producto derivadas: nunca mostrar rojo/contadores de castigo; nunca borrar tareas (solo archivar, recuperables); nunca culpar para retener; no construir: calendarios externos, Kanban, widgets, colaboración.
+## Puertas de etapa
+- Todas no iniciadas. Servicios externos bloqueados.
+
+## Decisiones técnicas (NO re-discutir)
+- Framework: Next.js App Router — landing con SEO + rutas de servidor para IA (clave fuera del navegador). 2026-11-21.
+- Datos/auth (diseño, se ejecuta en Sesión 6): Supabase con RLS por usuario; Google + email. Mientras tanto, datos locales en el navegador.
+- IA: modelo pequeño por servidor (BFF), desglose en 3 micro-pasos, 10 usos/día, salida validada. Se elige modelo exacto en Sesión 6.
+- Modelo de datos: tasks (id, user_id, title, energy, status [hoy|sala_de_espera|hecha], archived_at, steps[]), checkins (user_id, date, energy), ai_calls (log de costo). Estado "sala_de_espera" sin fecha de vencimiento visible.
+- Features MVP: 1 check-in de energía · 2 máx. 3 prioridades por energía · 3 desglose IA · 4 Sala de espera (+ revisión de viernes) · 5 cierre de día.
+- Reglas de producto: nunca rojo ni contadores de castigo; nunca borrar (solo archivar); nunca culpar para retener; fuera: calendarios externos, Kanban, widgets, colaboración.
 
 ## Sesiones completadas ✅
 - Paso 0: SO instalado, git activo.
+- Sesión 1: fichas de modelo, avatar y mercado + monetización/arquitectura decididas (falta OK del usuario).
 
 ## Próximas sesiones 📋
-- 1 Validación/avatar/monetización/arquitectura · 2 Identidad visual · 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
+- 2 Identidad visual · 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
 
 ## Problemas conocidos ⚠️
-- FICHA-MODELO: pospuesta, se crea en Sesión 1 (aún no se construye nada; no hay código). Veredicto onboarding: no aplica, no iniciado ni construido (falso positivo del gate).
+- Datos NO ENCONTRADOS en las fichas (Meta Ads Library, onboarding real de Tiimo, medios de pago Hotmart, plazos de garantía): se verifican con navegador en Sesión 3/4/6.
+- VoC del avatar sin enlaces: cotejar con reseñas reales en Sesión 3.
 
 ## Pendientes del usuario
-- [ ] Aprobar el Plan Maestro.
+- [ ] Confirmar cliente ideal, precio/modelo (sin plan gratis permanente) y seguir a Sesión 2.
 
 ## Notas para la próxima sesión
-- Usuario no técnico. Español neutro, tuteo.
+- Usuario no técnico. Español neutro, tuteo. Sesión 2 arranca con LA PREGUNTA DE REFERENCIA (¿propongo yo estilos o tienes capturas?).
