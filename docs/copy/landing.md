@@ -40,6 +40,14 @@ Tuteo neutro. Precios con "$" y coma decimal. Cero emojis. Cero rojo.
 - Paso 3 — `Cierras sin culpa`: `Lo pendiente descansa en tu Sala de espera. Nada se pierde.`
 - Antes: `35 pendientes en rojo y una lista que nunca se acorta.` · Después: `3 cosas que caben en tu energía y una pizarra limpia mañana.`
 
+## 4b. LO QUE VAS A CONSEGUIR (sección añadida a pedido del dueño; deseos de la ficha)
+- Título: `Esto es lo que vas a [acento]conseguir[/acento]`
+- `Empezar cada día en limpio` — `Lo de ayer descansa: [b]nada en rojo[/b] te persigue.` (deseo #1)
+- `Saber qué hacer hoy` — `[b]Tres tareas[/b] que caben en tu energía, ni una más.` (deseo #2)
+- `Avanzar en lo que te bloquea` — `La IA parte lo pesado en [b]pasos de 2 minutos[/b].` (deseo #3)
+- `Cerrar el día en paz` — `Terminas sabiendo que hiciste [b]lo importante[/b], sin culpa.` (deseo #4)
+- CTA repetido debajo: `Crear mi primer día sin rojo`
+
 ## 5. LA APP POR DENTRO — título `Mira cómo se siente [acento]un día sin rojo[/acento]`
 Labels-resultado: `Eliges tu energía en un toque` · `Tus 3 cosas de hoy` · `Lo que te bloquea, en pasos de 2 minutos` · `Lo pendiente descansa, no se pierde` · `Cierras el día en paz`
 ⚠️ Imágenes = maqueta de diseño aprobada (no capturas de la app real). Reemplazar en Sesión 7.

@@ -8,6 +8,7 @@
 // escalonados (whileInView + stagger, reduced-motion respetado).
 
 import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Accent, Hairline, Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy } from './MarkedCopy';
@@ -15,6 +16,8 @@ import { MarkedCopy, warnCopy } from './MarkedCopy';
 export interface PasoMecanismo {
   /** Título del paso — 16px/600. */
   titulo: string;
+  /** Ícono del paso (ancla visual). */
+  icon?: LucideIcon;
   /** UNA línea (warn a las 14 palabras). */
   detalle: string;
 }
@@ -95,9 +98,10 @@ export function Solucion({
                 aria-hidden="true"
                 className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)] text-[17px] font-bold tabular-nums text-[var(--accent)]"
               >
-                {String(i + 1).padStart(2, '0')}
+                {p.icon ? <p.icon size={22} strokeWidth={2} /> : String(i + 1).padStart(2, '0')}
               </span>
               <div className="pt-1 md:pt-0">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">Paso {i + 1}</p>
                 <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">{p.titulo}</h3>
                 <p className="mt-1 text-[15px] leading-snug text-[var(--text-secondary)]">{p.detalle}</p>
               </div>

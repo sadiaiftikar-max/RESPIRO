@@ -42,6 +42,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Suelo 3 (canal): US$4,99/mes casi nunca paga Meta Ads → canal inicial = orgánico (TikTok/Reels/Shorts) y afiliados; ads se evalúan después con el anual.
 
 ## Secuencia maestra
+- DESVIACIÓN DE LA ESTRUCTURA CANÓNICA (19), pedida por el dueño el 2026-11-21: se añade la sección "Lo que vas a conseguir" (components/landing/Resultados.tsx) entre Solución y La app por dentro, más bandas de CTA repetido (CtaBand) tras Resultados y tras la Garantía. Motivo: el dueño quiere que la página muestre explícitamente los resultados; el kit no la trae y no se resolvía con props.
 - Estado: ninguna pantalla iniciada. Ruta de pantallas: /, onboarding, paywall, login y app.
 - Etapas de venta y producto: no iniciadas (pendiente todo).
 

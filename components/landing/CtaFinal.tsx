@@ -52,7 +52,7 @@ export function CtaFinal({
       id={id}
       aria-label="Empieza hoy"
       className="relative overflow-hidden py-20 md:py-24"
-      style={{ background: 'var(--text-primary)' }}
+      style={{ background: 'var(--text-primary)', ['--accent' as string]: 'color-mix(in oklab, var(--accent) 45%, var(--bg))' }}
     >
       {/* Profundidad también en el bloque invertido: radial sutil del acento */}
       <div
@@ -94,7 +94,7 @@ export function CtaFinal({
 
         <motion.div variants={item} className="mt-8 w-full sm:w-auto">
           {/* Acento pleno sobre fondo invertido = el máximo contraste de la página */}
-          <CtaButton href={ctaHref} alto={56}>
+          <CtaButton href={ctaHref} alto={56} invertido>
             {ctaLabel}
           </CtaButton>
         </motion.div>

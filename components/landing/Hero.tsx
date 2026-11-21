@@ -55,7 +55,7 @@ export function Hero({
   const subtitulo = truncarMarcado(subtitleMarked, 14);
 
   return (
-    <section id={id} className="relative overflow-hidden">
+    <section id={id} className="relative overflow-hidden pb-12 md:pb-16">
       {/* Fondo con profundidad: mesh/radial sutil del acento — nunca fill plano */}
       <div
         aria-hidden="true"

@@ -101,8 +101,7 @@ export function AppPorDentro({
                   ref={(el) => {
                     frameRefs.current[i] = el;
                   }}
-                  className="relative aspect-[9/19.5] w-[250px] overflow-hidden rounded-[30px] border-[5px] shadow-[var(--shadow-2)]"
-                  style={{ borderColor: 'color-mix(in oklab, var(--text-primary) 90%, var(--accent))' }}
+                  className="relative aspect-[9/19] w-[250px]"
                 >
                   {f.src ? (
                     /* Si el proyecto usa next/image, cambiar por <Image> — <img> mantiene el kit portable */
@@ -112,7 +111,7 @@ export function AppPorDentro({
                       width={250}
                       height={542}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   ) : (
                     /* Placeholder honesto (55 §5.2): gris elevado + nombre + dashed —

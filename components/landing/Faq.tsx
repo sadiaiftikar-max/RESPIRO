@@ -10,12 +10,15 @@
 import { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
 
 export interface ItemFaq {
   /** Una objeción REAL de la ficha, en pregunta. */
   pregunta: string;
+  /** Ícono opcional de la objeción. */
+  icon?: LucideIcon;
   /** Copy MARCADO — corta y honesta, cierra reduciendo riesgo (máx 40 palabras). */
   respuestaMarked: string;
 }
@@ -73,7 +76,10 @@ export function Faq({ kicker = 'PREGUNTAS', titulo = 'Lo que quizá te estás pr
                   onClick={() => setAbierto(estaAbierto ? null : i)}
                   className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left [touch-action:manipulation]"
                 >
-                  <span className="text-[16px] font-semibold text-[var(--text-primary)]">{it.pregunta}</span>
+                  <span className="flex items-center gap-3 text-[16px] font-semibold text-[var(--text-primary)]">
+                    {it.icon && <it.icon size={20} strokeWidth={2} color="var(--accent)" aria-hidden="true" className="shrink-0" />}
+                    {it.pregunta}
+                  </span>
                   <ChevronDown
                     size={20}
                     aria-hidden="true"
