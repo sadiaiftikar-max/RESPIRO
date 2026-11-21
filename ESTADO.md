@@ -28,7 +28,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Modelo: onboarding-first con preview sin cuenta → paywall con prueba → login (Modelo 2 de 02C; matriz: Productividad/Bienestar → suscripción con trial). Justificación: el valor se demuestra en 60 s (energía → 3 prioridades → desglose IA) y el hard/trial convierte más que freemium permanente (2,1%).
 - Cambio vs idea del usuario: SIN plan gratis permanente. Lo "gratis" es el preview del onboarding + 7 días de prueba. ⚠️ El usuario puede pedir freemium; se revisa.
 - Trial: 7 días (aha en minutos). Aviso de fecha y monto antes del cobro. Garantía: se define al verificar Hotmart (debe ser > 7 días); no se publica antes.
-- Pricing: US$4,99/mes · US$39,99/año (mostrado US$3,33/mes). Desvío -38% vs mediana, razón en FICHA-MERCADO §1.
+- Pricing: $4,99/mes · $39,99/año (mostrado $3,33/mes). En la UI y el copy se escribe solo "$" (decisión del usuario 2026-11-21; la moneda de cobro sigue siendo USD). Desvío -38% vs mediana, razón en FICHA-MERCADO §1.
 - Puente del trial D1-D7: pendiente de diseñar en Sesión 4.
 
 ## Gate de viabilidad unitaria (ESTIMADO — verificar en Sesión 6)
