@@ -18,7 +18,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 ## Dirección de Arte — CERRADA 2026-11-21 (NO cambiar sin OK del usuario)
 - FICHA-ARTE.md: SÍ, aprobada 2026-11-21 · tokens: docs/tokens-salvia-clara.css
 - Referencia del usuario: NO (brief: minimalista, sencilla, intuitiva). Ruta: propuesta propia → fusión E (círculo de energía) + A (paleta), versión clara "Salvia clara".
-- Resumen: fondo #F6F3EC · acento #3F7461 · Display Cormorant Garamond · Body Wix Madefor Text · radio 18/16px · sin rojo jamás (aviso #9A5B1F)
+- Resumen: fondo #F6F3EC · acento #3F7461 · Display Cormorant Garamond · Body Cormorant Garamond · radio 18/16px · sin rojo jamás (aviso #9A5B1F)
 - Personalidad: Sereno · Cálido · Minimal (voz: mentor sereno, 0 exclamaciones, sin confetti)
 - Dispositivo ownable: círculo de energía que "respira" + ilustraciones de línea salvia (atardecer, amanecer, brote, nube, camino de piedras)
 - REGISTRO ANTI-REPETICIÓN: crema #F6F3EC + salvia #3F7461 y par Cormorant Garamond + Wix Madefor Text vetados para el próximo proyecto.
@@ -50,7 +50,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Todas no iniciadas. Servicios externos bloqueados.
 
 ## Tipografía (decidida 2026-11-21)
-- El dueño probó y APROBÓ Cormorant Garamond para títulos (cuerpo: Wix Madefor Text). FICHA-ARTE.md actualizada. Aplicada en la landing; el tour y las maquetas históricas siguen en Geologica (evidencia de la aprobación anterior). Toda pantalla nueva de la app usa Cormorant. Números con lnum.
+- El dueño APROBÓ Cormorant Garamond para TODA la página (títulos y texto corrido, una sola familia). FICHA-ARTE.md actualizada; la landing y las capturas de la app por dentro usan Cormorant. Pendiente de confirmar en Sesión 5 la legibilidad de las etiquetas más pequeñas de la app. Wix Madefor Text queda descartada. Números con lnum.
 
 ## Decisiones técnicas (NO re-discutir)
 - Framework: Next.js App Router — landing con SEO + rutas de servidor para IA (clave fuera del navegador). 2026-11-21.

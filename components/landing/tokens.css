@@ -16,7 +16,7 @@
   --radius-button: 16px;
 
   --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  --font-body: var(--font-wix), 'Wix Madefor Text', system-ui, sans-serif;
+  --font-body: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
 
   --shadow-1: 0 1px 2px rgb(40 60 50 / 0.07);
   --shadow-2: 0 12px 32px -12px rgb(40 60 50 / 0.2);
@@ -26,4 +26,5 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); font-feature-settings: "lnum" 1; } /* números alineados con la línea (Cormorant usa números caídos por defecto) */
+body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 500; font-size-adjust: 0.47; font-feature-settings: "lnum" 1; }
+h1, h2, h3 { font-size-adjust: none; } /* Cormorant tiene poca altura de x: el texto corrido se compensa, los titulares no */ /* números alineados con la línea (Cormorant usa números caídos por defecto) */

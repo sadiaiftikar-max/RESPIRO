@@ -1,18 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Wix_Madefor_Text } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
-// Display aprobado por el dueño (2026-11-21): Cormorant Garamond (ver FICHA-ARTE.md).
+// Tipografía única aprobada por el dueño (2026-11-21): Cormorant Garamond en TODA la página (ver FICHA-ARTE.md).
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const wix = Wix_Madefor_Text({
-  variable: "--font-wix",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -28,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${cormorant.variable} ${wix.variable} antialiased`}>
+    <html lang="es" className={`${cormorant.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
