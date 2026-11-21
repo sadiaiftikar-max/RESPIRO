@@ -55,13 +55,11 @@ export function FooterLegal({ appName, logo, enlaces, soporteEmail, anio }: Foot
 
         {/* Fila 2: copyright + soporte */}
         <p className="mt-3 text-[13px] text-[var(--text-tertiary)]">
-          © {year} {appName} ·{' '}
-          {soporteEmail ? (
+          © {year} {appName}{soporteEmail ? ' · ' : ''}
+          {soporteEmail && (
             <a href={`mailto:${soporteEmail}`} className="py-3 underline-offset-4 hover:underline">
               {soporteEmail}
             </a>
-          ) : (
-            <span>Soporte por correo: muy pronto</span>
           )}
         </p>
       </div>
