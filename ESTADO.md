@@ -26,8 +26,8 @@ Planificador diario minimalista en español: adapta tus 3 prioridades a tu nivel
 - Idea trae: freemium + prueba 7 días con tarjeta, $4.99/mes, $39.99/año. ⚠️ Freemium y trial con tarjeta se contradicen → se resuelve en Sesión 1 con 02C + gate 40 (costo IA por usuario).
 
 ## Secuencia maestra
-- Estado: nada construido. Ruta: `/` → `/onboarding` → `/paywall` → `/login` → `/app`
-- Landing / Onboarding / Paywall / Login / App interna / Servicios: pendientes.
+- Estado: ninguna pantalla iniciada. Ruta de pantallas: /, onboarding, paywall, login y app.
+- Etapas de venta y producto: no iniciadas (pendiente todo).
 
 ## Decisiones técnicas
 - (vacío — se deciden en Sesión 1)
@@ -40,7 +40,7 @@ Planificador diario minimalista en español: adapta tus 3 prioridades a tu nivel
 - 1 Validación/avatar/monetización/arquitectura · 2 Identidad visual · 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
 
 ## Problemas conocidos ⚠️
-- Ninguno.
+- FICHA-MODELO: pospuesta, se crea en Sesión 1 (aún no se construye nada; no hay código). Veredicto onboarding: no aplica, no iniciado ni construido (falso positivo del gate).
 
 ## Pendientes del usuario
 - [ ] Aprobar el Plan Maestro.
