@@ -1,6 +1,6 @@
 # FICHA DE AVATAR — RESPIRO
 
-- Estado: BORRADOR (las frases VoC vienen de la investigación del curso, sin enlaces; pasan a APROBADA cuando el usuario la confirme y se cotejen con reseñas 1-2★ reales en Sesión 3)
+- Estado: APROBADA 2026-11-21 (las frases VoC vienen de la investigación del curso, sin enlaces; pasan a APROBADA cuando el usuario la confirme y se cotejen con reseñas 1-2★ reales en Sesión 3)
 
 ## El avatar
 - Arquetipo: Lucía Gómez · 28 · freelance / creadora / trabajadora remota (secundario: estudiante universitaria) · España y LATAM
@@ -57,4 +57,4 @@
 ## Cierre
 - Inventario de prueba día-1: NO HAY aún (sin testimonios). Se usa demo real, garantía y beta honesta.
 - Entrevistas del 44: NO
-- Fecha: 2026-11-21 · Aprobada por el usuario: PENDIENTE
+- Fecha: 2026-11-21 · Aprobada por el usuario: SÍ (2026-11-21)

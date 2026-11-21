@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
-Última actualización: 2026-11-21 | Sesión actual: 1 (casi cerrada, falta OK del usuario)
+Última actualización: 2026-11-21 | Sesión actual: 2 (identidad visual)
 
-⏸️ CHECKPOINT — Última acción completada: FICHA-MODELO, FICHA-AVATAR, FICHA-MERCADO y decisiones de negocio/técnicas escritas / Siguiente acción exacta: mostrar resumen simple al usuario, pedir OK (cliente ideal + precio + modelo) y pasar a Sesión 2 (identidad visual, empieza con LA PREGUNTA DE REFERENCIA)
+⏸️ CHECKPOINT — Última acción completada: Ruta de diseño = propuesta propia (usuario pidió minimalista, sencilla, intuitiva); direcciones-abc.html creado con 3 opciones (A Calma de salvia, B Hoja en limpio, C Un paso a la vez) / Siguiente acción exacta: usuario elige A, B, C, combina o ajusta → tour de la app (vista-previa-app.html) → FICHA-ARTE.md
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
@@ -16,11 +16,11 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Precio de referencia: ~US$8-10/mes en la categoría (FICHA-MERCADO §1).
 
 ## Dirección de Arte — pendiente (Sesión 2)
-- FICHA-ARTE.md: NO. Referencia visual del usuario: sin preguntar aún.
+- FICHA-ARTE.md: NO. Ruta de diseño: propuesta propia (el usuario NO tiene referencia). Brief: minimalista, sencilla, intuitiva. Comparativa: direcciones-abc.html — pendiente de elección.
 - Pista del doc: minimalista radical, neutros/blancos/grises suaves, acentos sutiles, SIN rojos.
 
 ## Avatar y venta
-- FICHA-AVATAR.md: BORRADOR escrito el 2026-11-21 (aprobación del usuario pendiente).
+- FICHA-AVATAR.md: APROBADA por el usuario 2026-11-21 (VoC a cotejar en Sesión 3).
 - Avatar Lucía, 28, freelance · dolor #1: lista en rojo → ansiedad/parálisis · deseo #1: pizarra limpia · consciencia 3 · sofisticación 3-4.
 - Landing: placeholders en el carrusel hasta que exista la app · páginas legales: pendientes.
 
@@ -54,7 +54,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 
 ## Sesiones completadas ✅
 - Paso 0: SO instalado, git activo.
-- Sesión 1: fichas de modelo, avatar y mercado + monetización/arquitectura decididas (falta OK del usuario).
+- Sesión 1: fichas de modelo, avatar y mercado + monetización/arquitectura decididas — aprobada por el usuario 2026-11-21.
 
 ## Próximas sesiones 📋
 - 2 Identidad visual · 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
@@ -64,7 +64,7 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - VoC del avatar sin enlaces: cotejar con reseñas reales en Sesión 3.
 
 ## Pendientes del usuario
-- [ ] Confirmar cliente ideal, precio/modelo (sin plan gratis permanente) y seguir a Sesión 2.
+- [ ] Responder la pregunta de referencia visual (Sesión 2).
 
 ## Notas para la próxima sesión
 - Usuario no técnico. Español neutro, tuteo. Sesión 2 arranca con LA PREGUNTA DE REFERENCIA (¿propongo yo estilos o tienes capturas?).

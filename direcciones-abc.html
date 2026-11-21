@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="es" data-kit="abc-v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direcciones de arte A/B/C — RESPIRO</title>
+
+<!-- ============================================================================
+  KIT-ABC-V2 — PLANTILLA DEL PROTOCOLO A/B/C (54, Regla Dura #0 + gate del CLAUDE.md)
+  ⚠️ EL MARCADOR data-kit="abc-v2" DEL <html> NO SE BORRA: el hook pre-stop lo
+  verifica. Una comparativa sin ese marcador se trata como escrita desde cero
+  (prohibido). Este archivo se COPIA y se TEMATIZA — nunca se reescribe a mano.
+  Comparativa AUTOCONTENIDA: 3 layouts ESTRUCTURALMENTE DISTINTOS de la MISMA
+  pantalla clave, cada uno con su dirección de arte completa. El usuario la ABRE
+  y VE — prohibido presentar direcciones solo con texto.
+
+  CÓMO USARLA:
+  1. Reemplazar los tokens de .op-a / .op-b / .op-c (marcados "← reemplazar") con
+     las 3 direcciones derivadas (16 PASO 0.2bis + banco del 54). La paleta del
+     líder/banco se toma TAL CUAL — la divergencia va en composición y dispositivo.
+  2. Reemplazar los DATOS SEMILLA por datos del dominio REAL del avatar (nunca
+     lorem ipsum, nunca pantallas a medias — el mockup ES la promesa de calidad).
+  3. Llenar la "Hipótesis de conversión" de cada opción (1 línea).
+  4. EMBEBER LAS FUENTES (obligatorio antes de mostrar — ver bloque de abajo).
+  5. Verificar el TEST DE DIVERGENCIA (54): en escala de grises deben verse 3
+     diseños distintos; si solo cambia el acento, NO son 3 opciones — rehacer.
+
+  ── CÓMO EMBEBER LAS FUENTES (elegir UNA vía según el vehículo) ──────────────
+  FALLBACK-TRAMPA: cada familia se declara `font-family: "X", monospace` — si la
+  fuente no carga, el monospace GRITA y el fallo no pasa desapercibido. NO quitar
+  el monospace "para que se vea mejor": es el detector.
+
+  VÍA A — data-URI (artifacts / CSP estricta que bloquea hosts externos):
+  descargar el .woff2 (solo los pesos usados), convertir a base64 y pegar:
+
+    @font-face {
+      font-family: 'NombreFamilia';
+      font-style: normal;
+      font-weight: 400 700;            /* variable font: rango */
+      font-display: swap;
+      src: url(data:font/woff2;base64,AAAA...) format('woff2');
+    }
+
+  (un @font-face por familia; los subsets latin bastan; vigilar el peso total —
+  el vehículo de artifacts admite hasta 16MB por página)
+
+  VÍA B — Google Fonts (solo si el vehículo permite red — p. ej. /dev/direcciones
+  servido por el dev server del proyecto): descomentar y ajustar familias:
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Mulish:wght@400..700&family=Geologica:wght@400..700&family=Wix+Madefor+Text:wght@400..700&family=EB+Garamond:wght@400..700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+
+  VERIFICACIÓN: el ESPÉCIMEN de cada opción muestra el nombre de la familia EN su
+  propia fuente. Si ahí se ve letra de máquina (monospace), la fuente NO está
+  embebida — no mostrar la comparativa así.
+============================================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Geist:wght@400..800&family=Sora:wght@400..800&family=Mulish:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  /* ── Shell neutro de la comparativa (no compite con las opciones) ── */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    /* fondo con PROFUNDIDAD (54): banda con mesh sutil, nunca un fill plano */
+    background:
+      radial-gradient(1100px 520px at 12% -6%, #f7f7f9, transparent 62%),
+      radial-gradient(900px 460px at 92% 4%, #e2e2e9, transparent 58%),
+      linear-gradient(180deg, #ededf0, #e4e4e9);
+    color: #1c1c1f;
+    font-family: 'Segoe UI', system-ui, sans-serif; /* shell utilitario — las OPCIONES llevan sus fuentes */
+    padding: 32px 20px 64px;
+  }
+  .cabecera { max-width: 1180px; margin: 0 auto 12px; }
+  .cabecera h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .cabecera p.sub { margin-top: 6px; font-size: 14px; color: #55555c; max-width: 70ch; }
+
+  /* Las 4 SALIDAS del usuario (protocolo del 54): elegir · combinar · otras 3 · ajustar */
+  .salidas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .salidas span {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #c9c9cf; border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 600; color: #3a3a40;
+    background: #f7f7f8;
+  }
+  .salidas b { color: #1c1c1f; }
+  .aviso-fuentes {
+    max-width: 1180px; margin: 10px auto 28px; font-size: 12.5px; color: #6a6a72;
+  }
+
+  .opciones { max-width: 1180px; margin: 0 auto; display: grid; gap: 40px;
+              grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+  .opcion { display: flex; flex-direction: column; gap: 18px; }
+
+  /* ── Panel meta por opción ── */
+  .meta { background: #f7f7f8; border: 1px solid #d9d9de; border-radius: 14px; padding: 18px; }
+  .meta .letra {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 15px;
+    color: #f7f7f8; background: #1c1c1f; margin-right: 8px;
+  }
+  .meta h2 { display: flex; align-items: center; font-size: 17px; font-weight: 700; }
+  .meta .direccion { margin-top: 4px; font-size: 13px; color: #55555c; }
+  .hipotesis { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #3a3a40; }
+  .hipotesis .slot {
+    background: #fff3c7; border-radius: 4px; padding: 1px 4px; font-style: italic;
+  }
+  .meta ul.tokens { margin-top: 10px; list-style: none; font-size: 12px; color: #6a6a72;
+                    font-family: ui-monospace, monospace; line-height: 1.7; }
+
+  /* Espécimen tipográfico: el NOMBRE de la familia EN su fuente + fallback-trampa */
+  .especimen { margin-top: 12px; border-top: 1px solid #d9d9de; padding-top: 12px; }
+  .especimen .esp-display { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .especimen .esp-body { margin-top: 4px; font-size: 13.5px; color: #3a3a40; }
+
+  /* ── Chasis de teléfono REAL ── */
+  .telefono {
+    width: 310px; margin: 0 auto;
+    aspect-ratio: 9 / 19.5;
+    border: 10px solid #101014;
+    border-radius: 46px;
+    box-shadow: 0 24px 60px rgb(20 18 24 / 0.28);
+    overflow: hidden;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .statusbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px 6px; font-size: 13px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .statusbar .der { display: flex; align-items: center; gap: 5px; }
+  .statusbar svg { display: block; }
+  .home-indicator {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    width: 116px; height: 5px; border-radius: 999px; opacity: 0.85;
+  }
+  .pantalla { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Utilidades compartidas de los mockups */
+  .chip-icono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; flex-shrink: 0;
+  }
+  .cta {
+    display: flex; align-items: center; justify-content: center;
+    height: 48px; font-size: 15px; font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Tab bar del teléfono (mockup LLENO = nav visible — 54 Regla #3) ── */
+  .tabbar {
+    display: flex; align-items: stretch; justify-content: space-around;
+    margin: 12px -18px 0; padding: 8px 8px 16px;
+    border-top: 1px solid color-mix(in oklab, var(--text-2) 18%, transparent);
+    background: color-mix(in oklab, var(--surface) 88%, transparent);
+  }
+  .op-c .tabbar { margin-inline: -20px; }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 9.5px; font-weight: 600; color: var(--text-2); text-decoration: none;
+  }
+  .tabbar .tab-chip {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 26px; border-radius: 9px;
+  }
+  .tabbar a.activa { color: var(--accent); }
+  .tabbar a.activa .tab-chip { background: color-mix(in oklab, var(--accent) 14%, transparent); }
+
+  /* ── Muestra de paleta (54: 4-6 círculos con los colores reales) ── */
+  .paleta { display: flex; gap: 8px; margin-top: 10px; }
+  .paleta span {
+    width: 26px; height: 26px; border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.10), 0 1px 3px rgb(0 0 0 / 0.12);
+  }
+
+  /* ── HERO DE LANDING por opción (54: la dirección se elige mirando TAMBIÉN la
+       pantalla que vende — y aquí vive el MOMENTO DE COLOR VALIENTE) ── */
+  .rotulo-frame {
+    text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #85858e; margin-top: 2px;
+  }
+  .hero-landing {
+    width: 310px; margin: 6px auto 0; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 0.10);
+    box-shadow: 0 16px 40px rgb(20 18 24 / 0.16);
+    background: var(--bg); color: var(--text-1);
+    font-family: var(--font-body); padding: 22px 18px 18px;
+  }
+  .hero-landing .hl-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .hero-landing h4 {
+    font-family: var(--font-display); font-size: 24px; font-weight: 700;
+    line-height: 1.14; letter-spacing: -0.01em; margin-top: 10px;
+  }
+  .hero-landing h4 em { font-style: normal; color: var(--accent); } /* la palabra que VENDE, en acento */
+  .hero-landing .hl-sub { margin-top: 8px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .hero-landing .hl-sub b { color: var(--text-1); font-weight: 600; }
+  .hero-landing .hl-cta {
+    margin-top: 14px; display: flex; align-items: center; justify-content: center;
+    height: 46px; border-radius: var(--radius-btn); font-size: 14.5px; font-weight: 700;
+    color: var(--bg);
+    /* botón VALIENTE: degradé tonal + luz interior + sombra TINTADA del propio acento (29) */
+    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 86%, white), var(--accent));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35),
+                0 10px 24px -6px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .hero-landing .hl-prueba { margin-top: 10px; font-size: 11.5px; color: var(--text-2); text-align: center; }
+
+  /* ===================== OPCIÓN A — Calma de salvia ===================== */
+  .op-a { --bg:#F6F3EC; --surface:#FDFBF7; --text-1:#232B27; --text-2:#66706A; --accent:#3F7461;
+          --radius-card:20px; --radius-btn:16px; --font-display:'DM Sans', monospace; --font-body:'DM Sans', monospace; --shadow-tinta: 40 60 50; }
+  .op-a .especimen .esp-display { font-family: var(--font-display); }
+  .op-a .especimen .esp-body { font-family: var(--font-body); }
+  .op-a .telefono { background: var(--bg); }
+  .op-a .pantalla { font-family: var(--font-body); color: var(--text-1); padding: 0 18px; }
+  .op-a .statusbar { color: var(--text-1); } .op-a .home-indicator { background: var(--text-1); }
+  .op-a .saludo { margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .op-a h3.titulo-a { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+  .op-a .energia { margin-top: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: color-mix(in oklab, var(--accent) 9%, transparent); }
+  .op-a .energia span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0; border-radius: 14px; font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+  .op-a .energia span.on { background: var(--surface); color: var(--accent); box-shadow: 0 6px 14px -6px rgb(var(--shadow-tinta) / 0.35), inset 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent); }
+  .op-a .sub-a { margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .op-a .tarea { margin-top: 8px; border-radius: var(--radius-card); padding: 11px 12px; display: flex; gap: 11px; align-items: center;
+                 border: 1.5px solid transparent;
+                 background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, color-mix(in oklab, var(--accent) 35%, transparent), transparent 60%) border-box;
+                 box-shadow: 0 10px 22px -12px rgb(var(--shadow-tinta) / 0.28); }
+  .op-a .tarea .num { width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--accent); background: color-mix(in oklab, var(--accent) 11%, transparent); }
+  .op-a .tarea h4 { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .op-a .tarea p { margin-top: 1px; font-size: 11.5px; color: var(--text-2); }
+  .op-a .ia { margin-top: 5px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--accent); background: color-mix(in oklab, var(--accent) 11%, transparent); border-radius: 999px; padding: 3px 9px; }
+  .op-a .espera { margin-top: 10px; font-size: 11.5px; color: var(--text-2); text-align: center; }
+  .op-a .espera b { color: var(--text-1); font-weight: 600; }
+  .op-a .cta { margin-top: auto; border-radius: var(--radius-btn); color: #fff; background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 86%, white), var(--accent)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 10px 22px -8px color-mix(in oklab, var(--accent) 50%, transparent); }
+  .op-a .hl-cta { color: #fff; }
+
+  /* ===================== OPCIÓN B — Hoja en limpio ===================== */
+  .op-b { --bg:#F5F6F8; --surface:#FFFFFF; --text-1:#15181E; --text-2:#5E6572; --accent:#3B6FD8;
+          --radius-card:12px; --radius-btn:10px; --font-display:'Geist', monospace; --font-body:'Geist', monospace; --shadow-tinta: 30 40 70; }
+  .op-b .especimen .esp-display { font-family: var(--font-display); }
+  .op-b .especimen .esp-body { font-family: var(--font-body); }
+  .op-b .telefono { background: var(--bg); }
+  .op-b .pantalla { font-family: var(--font-body); color: var(--text-1); padding: 0 18px; }
+  .op-b .statusbar { color: var(--text-1); } .op-b .home-indicator { background: var(--text-1); }
+  .op-b .cab-b { margin-top: 8px; display: flex; align-items: baseline; justify-content: space-between; }
+  .op-b h3.titulo-b { font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+  .op-b .fecha-b { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  .op-b .pista { margin-top: 12px; }
+  .op-b .pista .lbl { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text-2); }
+  .op-b .pista .lbl b { color: var(--accent); }
+  .op-b .pista .riel { margin-top: 7px; height: 6px; border-radius: 999px; background: #E2E5EB; position: relative; }
+  .op-b .pista .riel i { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 999px; background: var(--accent); }
+  .op-b .pista .riel em { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 999px; background: #fff; border: 2px solid var(--accent); box-shadow: 0 3px 8px rgb(var(--shadow-tinta) / 0.25); }
+  .op-b .lista { margin-top: 12px; background: var(--surface); border-radius: var(--radius-card); border: 1px solid #E4E7EC; box-shadow: 0 8px 20px -14px rgb(var(--shadow-tinta) / 0.35); }
+  .op-b .fila { display: flex; gap: 11px; align-items: center; padding: 12px 12px; border-bottom: 1px solid #ECEEF2; }
+  .op-b .fila:last-child { border-bottom: 0; }
+  .op-b .chk { width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0; border: 1.6px solid #B9BFCB; display: flex; align-items: center; justify-content: center; }
+  .op-b .fila.hecha .chk { background: var(--accent); border-color: var(--accent); }
+  .op-b .fila.hecha h4 { color: var(--text-2); text-decoration: line-through; text-decoration-color: #B9BFCB; }
+  .op-b .fila h4 { font-size: 13.5px; font-weight: 600; }
+  .op-b .fila p { margin-top: 1px; font-size: 11.5px; color: var(--text-2); }
+  .op-b .prog { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+  .op-b .prog .barra { flex: 1; height: 4px; border-radius: 999px; background: #E2E5EB; position: relative; }
+  .op-b .prog .barra i { position: absolute; inset: 0 auto 0 0; width: 33%; background: var(--accent); border-radius: 999px; }
+  .op-b .sug { margin-top: 12px; display: flex; gap: 10px; align-items: center; padding: 11px 12px; border-radius: var(--radius-card); background: color-mix(in oklab, var(--accent) 7%, #fff); border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent); }
+  .op-b .sug svg { flex-shrink: 0; }
+  .op-b .sug h4 { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+  .op-b .sug b { color: var(--accent); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+  .op-b .nota-b { margin-top: 10px; font-size: 11.5px; color: var(--text-2); }
+  .op-b .nota-b b { color: var(--text-1); font-weight: 600; }
+  .op-b .cta { margin-top: auto; border-radius: var(--radius-btn); color: #fff; background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 86%, white), var(--accent)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 10px 22px -8px color-mix(in oklab, var(--accent) 50%, transparent); }
+  .op-b .hl-cta { color: #fff; }
+
+  /* ===================== OPCIÓN C — Un paso a la vez ===================== */
+  .op-c { --bg:#FBF5EC; --surface:#FFFDF9; --text-1:#2A221C; --text-2:#75675A; --accent:#A85A1F; --fill:#EDA25E;
+          --radius-card:24px; --radius-btn:18px; --font-display:'Sora', monospace; --font-body:'Mulish', monospace; --shadow-tinta: 90 60 30; }
+  .op-c .especimen .esp-display { font-family: var(--font-display); }
+  .op-c .especimen .esp-body { font-family: var(--font-body); }
+  .op-c .telefono { background: var(--bg); }
+  .op-c .pantalla { font-family: var(--font-body); color: var(--text-1); padding: 0 18px; }
+  .op-c .statusbar { color: var(--text-1); } .op-c .home-indicator { background: var(--text-1); }
+  .op-c .tabbar { margin-inline: -18px; }
+  .op-c .cab-c { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .op-c .chip-e { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--accent); background: color-mix(in oklab, var(--fill) 25%, transparent); border-radius: 999px; padding: 5px 11px; }
+  .op-c .fecha-c { font-size: 11.5px; color: var(--text-2); font-weight: 600; }
+  .op-c .ahora { margin-top: 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .op-c .foco { margin-top: 8px; border-radius: var(--radius-card); padding: 16px; border: 1.5px solid transparent;
+                background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, color-mix(in oklab, var(--fill) 70%, transparent), transparent 60%) border-box;
+                box-shadow: 0 16px 30px -16px rgb(var(--shadow-tinta) / 0.35); }
+  .op-c .foco h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; }
+  .op-c .foco .meta-c { margin-top: 6px; font-size: 11.5px; color: var(--text-2); display: flex; align-items: center; gap: 5px; }
+  .op-c .paso { margin-top: 10px; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; }
+  .op-c .paso .chk { width: 20px; height: 20px; border-radius: 7px; flex-shrink: 0; border: 1.6px solid #D6C6B2; display: flex; align-items: center; justify-content: center; }
+  .op-c .paso.hecho { color: var(--text-2); text-decoration: line-through; text-decoration-color: #D6C6B2; }
+  .op-c .paso.hecho .chk { background: var(--fill); border-color: var(--fill); }
+  .op-c .paso.sig .chk { border-color: var(--accent); }
+  .op-c .despues { margin-top: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .op-c .peq { margin-top: 7px; font-size: 12.5px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .op-c .peq i { width: 6px; height: 6px; border-radius: 999px; background: #D6C6B2; }
+  .op-c .cta { margin-top: auto; border-radius: var(--radius-btn); color: var(--text-1); font-weight: 800; background: linear-gradient(180deg, color-mix(in oklab, var(--fill) 80%, white), var(--fill)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 22px -8px color-mix(in oklab, var(--fill) 70%, transparent); }
+  .op-c .hl-cta { color: var(--text-1); background: linear-gradient(180deg, color-mix(in oklab, var(--fill) 80%, white), var(--fill)); }
+  .op-c .hero-landing .hl-badge { color: var(--accent); }
+  .op-c .hero-landing h4 em { color: var(--accent); }
+
+  .pie { max-width: 1180px; margin: 40px auto 0; font-size: 12.5px; color: #6a6a72; border-top: 1px solid #d0d0d6; padding-top: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>Dirección de arte — 3 opciones para RESPIRO</h1>
+  <p class="sub">
+    La misma pantalla, "Hoy", resuelta en tres estilos distintos, todos minimalistas, claros y sin una sola marca roja.
+    Ninguno es un borrador: cualquiera de las tres puede ser la app final.
+  </p>
+  <div class="salidas" role="list">
+    <span role="listitem"><b>1 · Elegir</b> A, B o C</span>
+    <span role="listitem"><b>2 · Combinar</b> («la B pero con los colores de la A»)</span>
+    <span role="listitem"><b>3 · Pedir otras 3</b> direcciones nuevas</span>
+    <span role="listitem"><b>4 · Ajustar un detalle</b> («la A con el verde más suave»)</span>
+  </div>
+</header>
+<p class="aviso-fuentes">
+  Verificación de fuentes: el nombre de cada familia (en cada panel) se muestra EN su propia fuente.
+  Si se ve letra de máquina de escribir, esa fuente no cargó — no evalúes la opción así.
+</p>
+
+<div class="opciones">
+
+  <!-- ═══════════ OPCIÓN A — Calma de salvia: tus 3 del día en tarjetas ═══════════ -->
+  <section class="opcion op-a" aria-label="Opción A">
+    <div class="meta">
+      <h2><span class="letra">A</span> Calma de salvia</h2>
+      <p class="direccion">Suave y cálida, como una libreta bonita: eliges tu energía con un toque y te muestra solo 3 tarjetas amables.</p>
+      <p class="hipotesis"><strong>Hipótesis de conversión:</strong>
+        Lucía llega con ansiedad: el verde salvia y las tarjetas redondeadas bajan el pulso y hacen que el primer toque (la energía) se sienta seguro.
+      </p>
+      <ul class="tokens">
+        <li>fondo #F6F3EC · acento #3F7461 · texto #232B27</li>
+        <li>bordes muy redondeados 20/16 · sombra verde suave</li>
+      </ul>
+      <div class="paleta" aria-hidden="true">
+        <span style="background:#f6f3ec"></span><span style="background:#fdfbf7"></span>
+        <span style="background:#232b27"></span><span style="background:#66706a"></span>
+        <span style="background:#3f7461"></span>
+      </div>
+      <div class="especimen">
+        <p class="esp-display">DM Sans — AaBbÑñ 0123</p>
+        <p class="esp-body">DM Sans — El veloz murciélago hindú comía feliz cardillo y kiwi.</p>
+      </div>
+    </div>
+
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <p class="saludo">Lunes 23 de noviembre</p>
+        <h3 class="titulo-a">Buenos días, Lucía</h3>
+        <div class="energia" role="group" aria-label="Tu energía de hoy">
+          <span><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4"/></svg>Baja</span>
+          <span class="on"><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4M8 5v4M12 5v4"/></svg>Media</span>
+          <span><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4M8 5v4M12 5v4M16 5v4"/></svg>Alta</span>
+        </div>
+        <p class="sub-a">Tus 3 para hoy</p>
+        <div class="tarea"><span class="num">1</span><div><h4>Enviar la propuesta a Marcos</h4><p>30 min · mejor por la mañana</p></div></div>
+        <div class="tarea"><span class="num">2</span><div><h4>Escribir el guion del reel</h4><p>20 min</p></div></div>
+        <div class="tarea"><span class="num">3</span><div><h4>Ordenar mis finanzas del mes</h4>
+          <span class="ia"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/></svg>Desglosar con IA</span></div></div>
+        <p class="espera"><b>11 tareas descansan</b> en tu Sala de espera, sin prisa</p>
+        <div class="cta">Empezar con la primera</div>
+        <nav class="tabbar" aria-label="Navegación">
+          <a class="activa" href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>Hoy</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></svg></span>Espera</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>Semana</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil</a>
+        </nav>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+
+    <p class="rotulo-frame">Así se vería la página que vende tu app</p>
+    <div class="hero-landing">
+      <span class="hl-badge">Cero rojo</span>
+      <h4>Empieza el día <em>sin culpa</em>, con solo 3 cosas</h4>
+      <p class="hl-sub"><b>Dinos tu energía de hoy.</b> RESPIRO te muestra lo que sí puedes hacer y guarda el resto sin regañarte.</p>
+      <div class="hl-cta">Probar 7 días</div>
+      <p class="hl-prueba">7 días de prueba · cancela cuando quieras</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ OPCIÓN B — Hoja en limpio: una lista limpia con casillas ═══════════ -->
+  <section class="opcion op-b" aria-label="Opción B">
+    <div class="meta">
+      <h2><span class="letra">B</span> Hoja en limpio</h2>
+      <p class="direccion">Ordenada y ligera, como una hoja recién abierta: una sola lista con casillas y una barrita para marcar tu energía.</p>
+      <p class="hipotesis"><strong>Hipótesis de conversión:</strong>
+        Para quien odia que las apps lo abrumen: casi no hay adornos, se entiende en 3 segundos y el azul transmite foco sin ansiedad.
+      </p>
+      <ul class="tokens">
+        <li>fondo #F5F6F8 · acento #3B6FD8 · texto #15181E</li>
+        <li>esquinas suaves 12/10 · sombra azul-gris tenue</li>
+      </ul>
+      <div class="paleta" aria-hidden="true">
+        <span style="background:#f5f6f8"></span><span style="background:#ffffff"></span>
+        <span style="background:#15181e"></span><span style="background:#5e6572"></span>
+        <span style="background:#3b6fd8"></span>
+      </div>
+      <div class="especimen">
+        <p class="esp-display">Geist — AaBbÑñ 0123</p>
+        <p class="esp-body">Geist — El veloz murciélago hindú comía feliz cardillo y kiwi.</p>
+      </div>
+    </div>
+
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <div class="cab-b"><h3 class="titulo-b">Hoy</h3><span class="fecha-b">Lun 23 nov</span></div>
+        <div class="pista">
+          <div class="lbl"><span>Tu energía</span><b>Media</b></div>
+          <div class="riel"><i></i><em></em></div>
+          <div class="lbl" style="margin-top:6px"><span>Baja</span><span>Media</span><span>Alta</span></div>
+        </div>
+        <div class="lista">
+          <div class="fila hecha"><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Pagar la factura de internet</h4><p>5 min · hecha a las 9:12</p></div></div>
+          <div class="fila"><span class="chk"></span><div><h4>Enviar la propuesta a Marcos</h4><p>30 min · mañana</p></div></div>
+          <div class="fila"><span class="chk"></span><div><h4>Escribir el guion del reel</h4><p>20 min · tarde</p></div></div>
+        </div>
+        <div class="prog"><span>1 de 3</span><div class="barra"><i></i></div></div>
+        <div class="sug"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3B6FD8"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/></svg><h4>¿Te cuesta empezar con «Ordenar mis finanzas»?</h4><b>Partir en pasos</b></div>
+        <p class="nota-b"><b>11 tareas</b> descansan en tu Sala de espera. Sin prisa.</p>
+        <div class="cta">Cerrar mi día</div>
+        <nav class="tabbar" aria-label="Navegación">
+          <a class="activa" href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>Hoy</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></svg></span>Espera</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>Semana</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil</a>
+        </nav>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+
+    <p class="rotulo-frame">Así se vería la página que vende tu app</p>
+    <div class="hero-landing">
+      <span class="hl-badge">Cero rojo</span>
+      <h4>Una lista del día que <em>nunca te regaña</em></h4>
+      <p class="hl-sub"><b>Tres tareas según tu energía.</b> Lo que no alcanzas pasa a una sala de espera, sin marcas rojas ni contadores.</p>
+      <div class="hl-cta">Probar 7 días</div>
+      <p class="hl-prueba">7 días de prueba · cancela cuando quieras</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ OPCIÓN C — Un paso a la vez: una sola cosa en foco ═══════════ -->
+  <section class="opcion op-c" aria-label="Opción C">
+    <div class="meta">
+      <h2><span class="letra">C</span> Un paso a la vez</h2>
+      <p class="direccion">Cálida y muy enfocada: te muestra solo UNA tarea con sus pasos pequeños; lo demás queda atrás, apagado.</p>
+      <p class="hipotesis"><strong>Hipótesis de conversión:</strong>
+        La parálisis se rompe con un solo paso visible: este estilo hace que la IA (los micro-pasos) sea la protagonista desde el primer vistazo.
+      </p>
+      <ul class="tokens">
+        <li>fondo #FBF5EC · acento #A85A1F · botón #EDA25E</li>
+        <li>formas muy redondeadas 24/18 · sombra durazno</li>
+      </ul>
+      <div class="paleta" aria-hidden="true">
+        <span style="background:#fbf5ec"></span><span style="background:#fffdf9"></span>
+        <span style="background:#2a221c"></span><span style="background:#a85a1f"></span>
+        <span style="background:#eda25e"></span>
+      </div>
+      <div class="especimen">
+        <p class="esp-display">Sora — AaBbÑñ 0123</p>
+        <p class="esp-body">Mulish — El veloz murciélago hindú comía feliz cardillo y kiwi.</p>
+      </div>
+    </div>
+
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <div class="cab-c">
+          <span class="chip-e"><svg width="18" height="11" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4M8 5v4M12 5v4"/></svg>Energía media</span>
+          <span class="fecha-c">Lun 23 nov</span>
+        </div>
+        <p class="ahora">Ahora</p>
+        <div class="foco">
+          <h3>Enviar la propuesta a Marcos</h3>
+          <p class="meta-c"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/></svg>3 pasos de 2 minutos</p>
+          <div class="paso hecho"><span class="chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2A221C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Abrir el borrador</div>
+          <div class="paso sig"><span class="chk"></span>Revisar el precio final</div>
+          <div class="paso"><span class="chk"></span>Enviar el correo</div>
+        </div>
+        <p class="despues">Después</p>
+        <p class="peq"><i></i>Escribir el guion del reel</p>
+        <p class="peq"><i></i>Ordenar mis finanzas del mes</p>
+        <p class="peq" style="margin-top:14px;justify-content:center;font-size:11.5px"><b style="color:var(--text-1);font-weight:700">11 tareas</b> descansan en tu Sala de espera</p>
+        <div class="cta">Seguir con el paso 2</div>
+        <nav class="tabbar" aria-label="Navegación">
+          <a class="activa" href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>Hoy</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></svg></span>Espera</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>Semana</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil</a>
+        </nav>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+
+    <p class="rotulo-frame">Así se vería la página que vende tu app</p>
+    <div class="hero-landing">
+      <span class="hl-badge">Cero rojo</span>
+      <h4>Tu tarea imposible, en pasos de <em>2 minutos</em></h4>
+      <p class="hl-sub"><b>Toca un botón y la IA la parte por ti.</b> Haces un paso, respiras y sigues. Sin listas infinitas.</p>
+      <div class="hl-cta">Probar 7 días</div>
+      <p class="hl-prueba">7 días de prueba · cancela cuando quieras</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="pie">
+  Las tres usan modo claro, sin ningún rojo, y se ven distintas aun en blanco y negro: A = tarjetas
+  redondeadas con selector de energía; B = lista con casillas y barra de energía; C = una sola tarea en foco con sus micro-pasos.
+  Fuentes de Google Fonts (necesitan internet al abrir el archivo).
+</footer>
+
+</body>
+</html>
