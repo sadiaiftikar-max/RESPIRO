@@ -22,7 +22,8 @@
 
 ## 4. PRUEBA Y GARANTÍA
 - Plazos admitidos por Hotmart: NO VERIFICADO (se confirma en Sesión 6, 18).
-- Prueba elegida: 7 días (el aha llega en minutos; la idea del usuario también pide 7) · Garantía: DEBE ser mayor que 7 días (regla 18); se fija al verificar Hotmart. Hasta entonces NO se publica garantía en la landing.
+- Prueba elegida: 7 días (el aha llega en minutos; la idea del usuario también pide 7)
+- Garantía elegida: 7 días (garantía estándar de Hotmart; confirmado por el usuario el 2026-11-21). ⚠️ Es igual a la prueba (7 días): la regla 18 pide garantía MAYOR que la prueba. Se publica sin fijar fecha de inicio ("garantía de 7 días de Hotmart"), cierto si cuenta desde el cobro; verificar en el panel de Hotmart (Sesión 6) desde cuándo cuenta.
 
 ## 5. CONVERSIÓN ESPERABLE
 - NO ENCONTRADO para el nicho. Referencia general (02C): paywall con preview 10,7% hard / 2,1% freemium (no es promesa).

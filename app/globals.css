@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "../components/landing/tokens.css";
+
+@keyframes respiro {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.energia-dial { animation: respiro 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .energia-dial { animation: none; } }

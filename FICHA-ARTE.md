@@ -21,11 +21,12 @@ Cerrada: 2026-11-21 · Aprobada por el usuario: SÍ (tour aprobado con "Me encan
 
 ## Brand kit final (valores para globals.css / @theme — archivo: docs/tokens-salvia-clara.css)
 - Modo: CLARO (derivado: avatar con ansiedad matinal, pide calma y pantalla "limpia"; el usuario aprobó la versión clara). Variante oscura "Salvia de noche" aprobada como secundaria futura (NO se construye en MVP).
-- Fondo #F6F3EC · Superficie #FDFBF7 · Hundido #EDE9DF · Texto 1º #232B27 · Texto 2º #66706A · Línea #E4E0D6
+- Fondo #F6F3EC · Superficie #FDFBF7 · Hundido #EDE9DF · Texto 1º #232B27 · Texto 2º #5A645E · Línea #E4E0D6
 - Acento #3F7461 (SOLO en: botón principal, círculo de energía, selección, dibujos, enlaces) · 2ª nota: ninguna
 - Semánticos (SIN ROJO, regla del producto): éxito #3F7461 · aviso/error técnico #9A5B1F (ámbar tostado) · info #66706A
 - Display: Geologica (500-700) · Body: Wix Madefor Text (400-700) · Escala móvil: display 24-30 / title 19-22 / body 13-14 / label 11-12 px
 - Radio: tarjetas 18px · botones 16px · chips 999px · Profundidad: borde fino translúcido + sombra tintada verde (40·60·50) en 2 capas; hairline degradada solo en la tarjeta destacada · Espaciado: escala 4·8·12·16·24·32·48·64
+- EXCEPCIONES DE LA LANDING (marketing, decididas en Sesión 3): titular hasta 40px y cuerpo 15-17px (la escala de 24-30/13-14 es de la app); acento también en kickers, badges y ahorro; hairline degradada en mecanismo, plan recomendado y prueba (55); ilustraciones de línea (amanecer, atardecer) en Solución y cierre. Texto secundario de tokens: #5A645E (contraste ≥4.5 sobre hundido).
 - Motion signature: easing cubic-bezier(0.22,1,0.36,1) · 340ms · stagger 60ms · firma: el círculo de energía "respira" (escala 1→1.03→1 cada 4s; se apaga con prefers-reduced-motion)
 
 ## Trazabilidad y vetos

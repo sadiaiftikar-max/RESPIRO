@@ -1,0 +1,29 @@
+/* RESPIRO — tokens de la landing (fuente: FICHA-ARTE.md "Salvia clara", aprobada 2026-11-21).
+   Único archivo de estilo tematizado del kit. Contraste verificado con audit-conversion. */
+:root {
+  --bg: #f6f3ec;
+  --surface: #fdfbf7;
+  --surface-2: #ede9df;
+
+  --text-primary: #232b27;
+  --text-secondary: #4f5a54;
+  --text-tertiary: #5a645e;
+
+  --accent: #3f7461;
+  --accent-2: #3f7461; /* FICHA-ARTE: sin 2ª nota */
+
+  --radius-card: 18px;
+  --radius-button: 16px;
+
+  --font-display: var(--font-geologica), 'Geologica', system-ui, sans-serif;
+  --font-body: var(--font-wix), 'Wix Madefor Text', system-ui, sans-serif;
+
+  --shadow-1: 0 1px 2px rgb(40 60 50 / 0.07);
+  --shadow-2: 0 12px 32px -12px rgb(40 60 50 / 0.2);
+
+  --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--text-primary); font-family: var(--font-body); }
