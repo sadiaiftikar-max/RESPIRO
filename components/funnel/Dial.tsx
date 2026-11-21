@@ -1,0 +1,51 @@
+"use client";
+
+// Ruleta de energía del funnel (dispositivo ownable de FICHA-ARTE.md). Misma geometría que el medidor de la landing:
+// arco de 270° con marcas; `progreso` de 0 a 1. `duracion` > 0 anima el llenado (pantalla "Armando tu primer día").
+
+import { motion, useReducedMotion } from "motion/react";
+
+const CX = 130;
+const CY = 130;
+const R = 104;
+const punto = (grados: number, radio = R) => {
+  const a = (grados * Math.PI) / 180;
+  return { x: CX + radio * Math.cos(a), y: CY + radio * Math.sin(a) };
+};
+const INICIO = punto(135);
+const FIN = punto(405);
+const ARCO = `M${INICIO.x} ${INICIO.y} A${R} ${R} 0 1 1 ${FIN.x} ${FIN.y}`;
+const MARCAS = Array.from({ length: 28 }, (_, i) => i / 27);
+
+export function Dial({ progreso, duracion = 0, etiqueta, className = "w-40" }: { progreso: number; duracion?: number; etiqueta?: string; className?: string }) {
+  const reducir = useReducedMotion();
+  const transicion = reducir ? { duration: 0 } : duracion > 0 ? { duration: duracion, ease: "easeInOut" as const } : { type: "spring" as const, stiffness: 120, damping: 18 };
+  const knob = punto(135 + 270 * progreso);
+  return (
+    <svg viewBox="0 0 260 260" role="img" aria-label={etiqueta ?? "Medidor de energía"} className={`mx-auto h-auto overflow-visible ${className}`}>
+      {MARCAS.map((t, i) => {
+        const g = 135 + 270 * t;
+        const a = punto(g, 122);
+        const b = punto(g, i % 9 === 0 ? 136 : 130);
+        const activa = t <= progreso + 0.001;
+        return (
+          <line
+            key={i}
+            x1={a.x}
+            y1={a.y}
+            x2={b.x}
+            y2={b.y}
+            stroke={activa ? "var(--accent)" : "var(--text-tertiary)"}
+            strokeOpacity={activa ? 0.9 : 0.35}
+            strokeWidth={i % 9 === 0 ? 3 : 2}
+            strokeLinecap="round"
+          />
+        );
+      })}
+      <path d={ARCO} fill="none" stroke="var(--surface-2)" strokeWidth="16" strokeLinecap="round" />
+      <motion.path d={ARCO} fill="none" stroke="var(--accent)" strokeWidth="16" strokeLinecap="round" initial={duracion > 0 ? { pathLength: 0 } : false} animate={{ pathLength: Math.max(progreso, 0.001) }} transition={transicion} />
+      <motion.circle r="20" fill="var(--accent)" fillOpacity="0.16" className="energia-dial" style={{ transformBox: "fill-box", transformOrigin: "center" }} initial={false} animate={{ cx: knob.x, cy: knob.y }} transition={transicion} />
+      <motion.circle r="11" fill="var(--surface)" stroke="var(--accent)" strokeWidth="4" initial={false} animate={{ cx: knob.x, cy: knob.y }} transition={transicion} />
+    </svg>
+  );
+}

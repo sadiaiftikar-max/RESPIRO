@@ -9,7 +9,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { Leaf, Loader2, MailCheck, Info } from "lucide-react";
-import { BarraSuperior, BotonPrimario, BotonSecundario, Marco, Titular } from "@/components/funnel/ui";
+import { BarraSuperior, BORDE_DEGRADE, BotonPrimario, BotonSecundario, Marco, Titular } from "@/components/funnel/ui";
+import { Amanecer } from "@/components/landing/Ilustraciones";
 import { PRECIOS, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
 import { registrar } from "@/lib/events";
 
@@ -22,7 +23,6 @@ export function Contenido() {
   const [estado, setEstado] = useState<Estado>("reposo");
   const [plan] = useState<Plan>(() => planDesdeTexto(params.get("plan")) ?? leerRespuestas().plan);
   const [espera, setEspera] = useState(0);
-  const [avisoGoogle, setAvisoGoogle] = useState(false);
 
   useEffect(() => {
     guardarRespuestas({ plan });
@@ -66,6 +66,13 @@ export function Contenido() {
           <p className="mt-4 text-base text-[var(--text-secondary)]">Si no lo ves, mira en spam o en promociones.</p>
           <button
             type="button"
+            onClick={() => setEstado("reposo")}
+            className="mt-2 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4"
+          >
+            Usar otro correo
+          </button>
+          <button
+            type="button"
             disabled={espera > 0}
             onClick={() => {
               setEstado("enviando");
@@ -95,12 +102,16 @@ export function Contenido() {
           noValidate
           className="flex flex-1 flex-col"
         >
+          <div className="mt-2 flex justify-center">
+            <Amanecer />
+          </div>
           <Titular marcado="Entra a tu [acento]primer día[/acento]" sub="Para guardarlo y verlo en cualquier dispositivo." />
           <p className="mt-3 w-fit rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent)]">
             Plan {d.nombre.toLowerCase()} · 7 días gratis
           </p>
 
-          <label htmlFor="correo" className="mt-6 block text-lg font-semibold">
+          <div className="mt-4 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
+          <label htmlFor="correo" className="block text-lg font-semibold">
             Tu correo
           </label>
           <input
@@ -120,13 +131,11 @@ export function Contenido() {
             placeholder="tu@correo.com"
             className="mt-2 h-14 w-full rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-xl outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] aria-[invalid=true]:border-[var(--aviso)]"
           />
-          {estado === "error" && (
-            <p id="error-correo" role="alert" className="mt-2 text-base text-[var(--aviso)]">
-              No pudimos enviar el enlace. Revisa el correo e inténtalo de nuevo.
-            </p>
-          )}
+          <p id="error-correo" role={estado === "error" ? "alert" : undefined} className="mt-2 min-h-8 text-base leading-snug text-[var(--aviso)]">
+            {estado === "error" ? "Ese correo parece incompleto. Ejemplo: tu@correo.com" : ""}
+          </p>
 
-          <div className="mt-4 flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <BotonPrimario onClick={enviar} deshabilitado={estado === "enviando"}>
               {estado === "enviando" ? (
                 <>
@@ -136,15 +145,7 @@ export function Contenido() {
                 "Enviarme mi enlace de acceso"
               )}
             </BotonPrimario>
-            <BotonSecundario onClick={() => setAvisoGoogle(true)}>
-              <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-full border border-[var(--text-tertiary)] text-base font-bold">G</span>
-              Continuar con Google
-            </BotonSecundario>
-            {avisoGoogle && (
-              <p role="status" className="text-base text-[var(--text-secondary)]">
-                Google se conecta en una próxima etapa. Por ahora usa tu correo.
-              </p>
-            )}
+            <BotonSecundario pronto>Google · pronto</BotonSecundario>
           </div>
 
           <p className="mt-4 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
@@ -152,6 +153,7 @@ export function Contenido() {
             Al continuar aceptas los <Link href="/terminos" className="underline underline-offset-4">Términos</Link> y la{" "}
             <Link href="/privacidad" className="underline underline-offset-4">Política de Privacidad</Link>.
           </p>
+          </div>
           <Aviso />
         </motion.form>
       )}

@@ -5,10 +5,17 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ChevronLeft, X } from "lucide-react";
+import { ChevronLeft, Leaf, X } from "lucide-react";
 import { MarkedCopy } from "@/components/landing/MarkedCopy";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
+const MotionLink = motion.create(Link);
+
+/** Borde degradé de la ficha de arte: se usa SOLO en el elemento clave de cada pantalla. */
+export const BORDE_DEGRADE = {
+  border: "1.5px solid transparent",
+  background: "linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 22%, transparent)) border-box",
+} as const;
 
 /** Marco de pantalla: ocupa todo el alto, contenido centrado a 480px, botón fijo abajo opcional. */
 export function Marco({ children, pie }: { children: ReactNode; pie?: ReactNode }) {
@@ -72,6 +79,9 @@ export function BarraSuperior({
           />
         </div>
       )}
+      <Link href="/" aria-label="RESPIRO, ir al inicio" className="-mr-2 ml-auto flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--accent)]">
+        <Leaf size={22} aria-hidden="true" />
+      </Link>
     </div>
   );
 }
@@ -99,27 +109,29 @@ export function BotonPrimario({
   deshabilitado?: boolean;
 }) {
   const clases =
-    "flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-xl font-semibold text-[var(--bg)] shadow-[var(--shadow-2)] transition-opacity duration-200 [touch-action:manipulation] disabled:opacity-60";
+    "flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--bg)] shadow-[var(--shadow-2)] transition-opacity duration-200 [touch-action:manipulation] disabled:opacity-60";
   if (href && !deshabilitado) {
     return (
-      <Link href={href} onClick={onClick} className={clases}>
+      <MotionLink href={href} onClick={onClick} whileTap={{ scale: 0.97 }} className={clases}>
         {children}
-      </Link>
+      </MotionLink>
     );
   }
   return (
-    <button type="button" onClick={onClick} disabled={deshabilitado} className={clases}>
+    <motion.button type="button" onClick={onClick} disabled={deshabilitado} whileTap={{ scale: 0.97 }} className={clases}>
       {children}
-    </button>
+    </motion.button>
   );
 }
 
-export function BotonSecundario({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
+export function BotonSecundario({ children, onClick, pronto }: { children: ReactNode; onClick?: () => void; pronto?: boolean }) {
   return (
     <button
       type="button"
-      onClick={onClick}
-      className="flex h-14 w-full items-center justify-center gap-3 rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-xl font-semibold text-[var(--text-primary)] [touch-action:manipulation]"
+      onClick={pronto ? undefined : onClick}
+      disabled={pronto}
+      aria-disabled={pronto}
+      className="flex h-14 w-full items-center justify-center gap-3 rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--text-primary)] [touch-action:manipulation] disabled:border-dashed disabled:text-[var(--text-secondary)]"
     >
       {children}
     </button>
@@ -150,9 +162,9 @@ export function OpcionChip({
       disabled={deshabilitada && !seleccionada}
       whileTap={{ scale: 0.98 }}
       onClick={onElegir}
-      className={`flex min-h-16 w-full items-center gap-4 rounded-[var(--radius-card)] border px-4 py-3 text-left transition-colors duration-200 [touch-action:manipulation] ${
+      className={`flex min-h-16 w-full items-center gap-4 rounded-[var(--radius-card)] border-2 px-4 py-3 text-left transition-colors duration-200 [touch-action:manipulation] ${
         seleccionada
-          ? "border-2 border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_10%,var(--surface))]"
+          ? "border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_10%,var(--surface))]"
           : "border-[var(--surface-2)] bg-[var(--surface)]"
       }`}
     >
