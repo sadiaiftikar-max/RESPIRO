@@ -13,7 +13,7 @@ const MotionLink = motion.create(Link);
 
 /** Borde degradé de la ficha de arte: se usa SOLO en el elemento clave de cada pantalla. */
 export const BORDE_DEGRADE = {
-  border: "1.5px solid transparent",
+  border: "2px solid transparent",
   background: "linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 22%, transparent)) border-box",
 } as const;
 

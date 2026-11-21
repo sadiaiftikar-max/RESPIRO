@@ -28,6 +28,8 @@ export function Dial({ progreso, duracion = 0, etiqueta, className = "w-40" }: {
         const a = punto(g, 122);
         const b = punto(g, i % 9 === 0 ? 136 : 130);
         const activa = t <= progreso + 0.001;
+        // sin marcas pegadas a la perilla: así no parece una lupa
+        if (Math.abs(t - progreso) < 0.045) return null;
         return (
           <line
             key={i}

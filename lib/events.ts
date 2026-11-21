@@ -5,6 +5,8 @@ export type EventoFunnel =
   | "landing_vista"
   | "onboarding_iniciado"
   | "onboarding_paso_completado"
+  | "espejo_visto"
+  | "primer_paso_hecho"
   | "resultado_visto"
   | "paywall_visto"
   | "plan_elegido"

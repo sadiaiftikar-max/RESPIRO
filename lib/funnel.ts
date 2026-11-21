@@ -1,13 +1,17 @@
 // Estado del funnel (onboarding → paywall → entrada). Vive en el navegador hasta que exista la cuenta (Sesión 6).
 
 export type Energia = "baja" | "media" | "alta";
-export type Dolor = "lista" | "empezar" | "culpa" | "otra";
+export type Dolor = "lista" | "empezar" | "cierre" | "abandono" | "otra";
+export type Friccion = "culpa" | "ritmo" | "regano";
+export type Momento = "despertar" | "trabajo" | "mediodia";
 export type Plan = "mensual" | "anual";
 
 export interface Respuestas {
   energia: Energia | null;
   dolor: Dolor | null;
   dolorTexto: string;
+  friccion: Friccion | null;
+  momento: Momento | null;
   tarea: string;
   plan: Plan;
 }
@@ -21,7 +25,7 @@ export const PRECIOS: Record<Plan, { nombre: string; precio: string; sufijo: str
 
 const CLAVE = "respiro:respuestas";
 
-export const VACIAS: Respuestas = { energia: null, dolor: null, dolorTexto: "", tarea: "", plan: "mensual" };
+export const VACIAS: Respuestas = { energia: null, dolor: null, dolorTexto: "", friccion: null, momento: null, tarea: "", plan: "mensual" };
 
 export function leerRespuestas(): Respuestas {
   try {
