@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
 Última actualización: 2026-11-21 | Sesión actual: 2 (identidad visual)
 
-⏸️ CHECKPOINT — Última acción completada: usuario pidió estilo E (círculo de energía) con colores de A (crema + salvia #3F7461); creado direcciones-fusion.html con versión clara (1) y oscura (2), imagen docs/revisiones/estilo-fusion-E-A.png / Siguiente acción exacta: usuario aprueba clara u oscura (o ajusta) → tour de la app (vista-previa-app.html) → FICHA-ARTE.md
+⏸️ CHECKPOINT — Última acción completada: usuario aprobó "Salvia clara" (estilo E + paleta A, versión clara); creado vista-previa-app.html (6 vistas) + docs/revisiones/tour-app.png / Siguiente acción exacta: usuario aprueba el tour (o ajusta) → llenar FICHA-ARTE.md + tokens + registrar anti-repetición → cerrar Sesión 2
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.

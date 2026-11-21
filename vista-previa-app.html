@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es" data-kit="abc-v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour de RESPIRO — Salvia clara</title>
+
+<!-- ============================================================================
+  KIT-ABC-V2 — PLANTILLA DEL PROTOCOLO A/B/C (54, Regla Dura #0 + gate del CLAUDE.md)
+  ⚠️ EL MARCADOR data-kit="abc-v2" DEL <html> NO SE BORRA: el hook pre-stop lo
+  verifica. Una comparativa sin ese marcador se trata como escrita desde cero
+  (prohibido). Este archivo se COPIA y se TEMATIZA — nunca se reescribe a mano.
+  Comparativa AUTOCONTENIDA: 3 layouts ESTRUCTURALMENTE DISTINTOS de la MISMA
+  pantalla clave, cada uno con su dirección de arte completa. El usuario la ABRE
+  y VE — prohibido presentar direcciones solo con texto.
+
+  CÓMO USARLA:
+  1. Reemplazar los tokens de .op-a / .op-b / .op-c (marcados "← reemplazar") con
+     las 3 direcciones derivadas (16 PASO 0.2bis + banco del 54). La paleta del
+     líder/banco se toma TAL CUAL — la divergencia va en composición y dispositivo.
+  2. Reemplazar los DATOS SEMILLA por datos del dominio REAL del avatar (nunca
+     lorem ipsum, nunca pantallas a medias — el mockup ES la promesa de calidad).
+  3. Llenar la "Hipótesis de conversión" de cada opción (1 línea).
+  4. EMBEBER LAS FUENTES (obligatorio antes de mostrar — ver bloque de abajo).
+  5. Verificar el TEST DE DIVERGENCIA (54): en escala de grises deben verse 3
+     diseños distintos; si solo cambia el acento, NO son 3 opciones — rehacer.
+
+  ── CÓMO EMBEBER LAS FUENTES (elegir UNA vía según el vehículo) ──────────────
+  FALLBACK-TRAMPA: cada familia se declara `font-family: "X", monospace` — si la
+  fuente no carga, el monospace GRITA y el fallo no pasa desapercibido. NO quitar
+  el monospace "para que se vea mejor": es el detector.
+
+  VÍA A — data-URI (artifacts / CSP estricta que bloquea hosts externos):
+  descargar el .woff2 (solo los pesos usados), convertir a base64 y pegar:
+
+    @font-face {
+      font-family: 'NombreFamilia';
+      font-style: normal;
+      font-weight: 400 700;            /* variable font: rango */
+      font-display: swap;
+      src: url(data:font/woff2;base64,AAAA...) format('woff2');
+    }
+
+  (un @font-face por familia; los subsets latin bastan; vigilar el peso total —
+  el vehículo de artifacts admite hasta 16MB por página)
+
+  VÍA B — Google Fonts (solo si el vehículo permite red — p. ej. /dev/direcciones
+  servido por el dev server del proyecto): descomentar y ajustar familias:
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Mulish:wght@400..700&family=Geologica:wght@400..700&family=Wix+Madefor+Text:wght@400..700&family=EB+Garamond:wght@400..700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+
+  VERIFICACIÓN: el ESPÉCIMEN de cada opción muestra el nombre de la familia EN su
+  propia fuente. Si ahí se ve letra de máquina (monospace), la fuente NO está
+  embebida — no mostrar la comparativa así.
+============================================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter+Tight:wght@400..700&family=Geologica:wght@400..700&family=Wix+Madefor+Text:wght@400..700&family=Sora:wght@400..800&family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<style>
+  /* ── Shell neutro de la comparativa (no compite con las opciones) ── */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    /* fondo con PROFUNDIDAD (54): banda con mesh sutil, nunca un fill plano */
+    background:
+      radial-gradient(1100px 520px at 12% -6%, #f7f7f9, transparent 62%),
+      radial-gradient(900px 460px at 92% 4%, #e2e2e9, transparent 58%),
+      linear-gradient(180deg, #ededf0, #e4e4e9);
+    color: #1c1c1f;
+    font-family: 'Segoe UI', system-ui, sans-serif; /* shell utilitario — las OPCIONES llevan sus fuentes */
+    padding: 32px 20px 64px;
+  }
+  .cabecera { max-width: 1180px; margin: 0 auto 12px; }
+  .cabecera h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .cabecera p.sub { margin-top: 6px; font-size: 14px; color: #55555c; max-width: 70ch; }
+
+  /* Las 4 SALIDAS del usuario (protocolo del 54): elegir · combinar · otras 3 · ajustar */
+  .salidas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .salidas span {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #c9c9cf; border-radius: 999px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 600; color: #3a3a40;
+    background: #f7f7f8;
+  }
+  .salidas b { color: #1c1c1f; }
+  .aviso-fuentes {
+    max-width: 1180px; margin: 10px auto 28px; font-size: 12.5px; color: #6a6a72;
+  }
+
+  .opciones { max-width: 1180px; margin: 0 auto; display: grid; gap: 40px;
+              grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+  .opcion { display: flex; flex-direction: column; gap: 18px; }
+
+  /* ── Panel meta por opción ── */
+  .meta { background: #f7f7f8; border: 1px solid #d9d9de; border-radius: 14px; padding: 18px; }
+  .meta .letra {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 15px;
+    color: #f7f7f8; background: #1c1c1f; margin-right: 8px;
+  }
+  .meta h2 { display: flex; align-items: center; font-size: 17px; font-weight: 700; }
+  .meta .direccion { margin-top: 4px; font-size: 13px; color: #55555c; }
+  .hipotesis { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #3a3a40; }
+  .hipotesis .slot {
+    background: #fff3c7; border-radius: 4px; padding: 1px 4px; font-style: italic;
+  }
+  .meta ul.tokens { margin-top: 10px; list-style: none; font-size: 12px; color: #6a6a72;
+                    font-family: ui-monospace, monospace; line-height: 1.7; }
+
+  /* Espécimen tipográfico: el NOMBRE de la familia EN su fuente + fallback-trampa */
+  .especimen { margin-top: 12px; border-top: 1px solid #d9d9de; padding-top: 12px; }
+  .especimen .esp-display { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .especimen .esp-body { margin-top: 4px; font-size: 13.5px; color: #3a3a40; }
+
+  /* ── Chasis de teléfono REAL ── */
+  .telefono {
+    width: 310px; margin: 0 auto;
+    aspect-ratio: 9 / 19.5;
+    border: 10px solid #101014;
+    border-radius: 46px;
+    box-shadow: 0 24px 60px rgb(20 18 24 / 0.28);
+    overflow: hidden;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .statusbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px 6px; font-size: 13px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .statusbar .der { display: flex; align-items: center; gap: 5px; }
+  .statusbar svg { display: block; }
+  .home-indicator {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    width: 116px; height: 5px; border-radius: 999px; opacity: 0.85;
+  }
+  .pantalla { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Utilidades compartidas de los mockups */
+  .chip-icono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; flex-shrink: 0;
+  }
+  .cta {
+    display: flex; align-items: center; justify-content: center;
+    height: 48px; font-size: 15px; font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Tab bar del teléfono (mockup LLENO = nav visible — 54 Regla #3) ── */
+  .tabbar {
+    display: flex; align-items: stretch; justify-content: space-around;
+    margin: 12px -18px 0; padding: 8px 8px 16px;
+    border-top: 1px solid color-mix(in oklab, var(--text-2) 18%, transparent);
+    background: color-mix(in oklab, var(--surface) 88%, transparent);
+  }
+  .op-c .tabbar { margin-inline: -20px; }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 9.5px; font-weight: 600; color: var(--text-2); text-decoration: none;
+  }
+  .tabbar .tab-chip {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 26px; border-radius: 9px;
+  }
+  .tabbar a.activa { color: var(--accent); }
+  .tabbar a.activa .tab-chip { background: color-mix(in oklab, var(--accent) 14%, transparent); }
+
+  /* ── Muestra de paleta (54: 4-6 círculos con los colores reales) ── */
+  .paleta { display: flex; gap: 8px; margin-top: 10px; }
+  .paleta span {
+    width: 26px; height: 26px; border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.10), 0 1px 3px rgb(0 0 0 / 0.12);
+  }
+
+  /* ── HERO DE LANDING por opción (54: la dirección se elige mirando TAMBIÉN la
+       pantalla que vende — y aquí vive el MOMENTO DE COLOR VALIENTE) ── */
+  .rotulo-frame {
+    text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #85858e; margin-top: 2px;
+  }
+  .hero-landing {
+    width: 310px; margin: 6px auto 0; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 0.10);
+    box-shadow: 0 16px 40px rgb(20 18 24 / 0.16);
+    background: var(--bg); color: var(--text-1);
+    font-family: var(--font-body); padding: 22px 18px 18px;
+  }
+  .hero-landing .hl-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .hero-landing h4 {
+    font-family: var(--font-display); font-size: 24px; font-weight: 700;
+    line-height: 1.14; letter-spacing: -0.01em; margin-top: 10px;
+  }
+  .hero-landing h4 em { font-style: normal; color: var(--accent); } /* la palabra que VENDE, en acento */
+  .hero-landing .hl-sub { margin-top: 8px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .hero-landing .hl-sub b { color: var(--text-1); font-weight: 600; }
+  .hero-landing .hl-cta {
+    margin-top: 14px; display: flex; align-items: center; justify-content: center;
+    height: 46px; border-radius: var(--radius-btn); font-size: 14.5px; font-weight: 700;
+    color: var(--bg);
+    /* botón VALIENTE: degradé tonal + luz interior + sombra TINTADA del propio acento (29) */
+    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 86%, white), var(--accent));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35),
+                0 10px 24px -6px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .hero-landing .hl-prueba { margin-top: 10px; font-size: 11.5px; color: var(--text-2); text-align: center; }
+
+  /* ===== TOUR — Salvia clara (E + paleta A), aprobada por el usuario ===== */
+  .op-g { --radius-card:18px; --radius-btn:16px; --font-display:'Geologica', monospace; --font-body:'Wix Madefor Text', monospace;
+          --bg:#F6F3EC; --surface:#FDFBF7; --text-1:#232B27; --text-2:#66706A; --accent:#3F7461; --track:#DCE4DD; --shadow-tinta: 40 60 50; --cta-text:#fff; --hair: rgb(35 43 39 / 0.08); }
+  .tour { max-width: 1180px; margin: 0 auto; display: grid; gap: 44px 28px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+  .vista { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .vista .rotulo { font-size: 14px; font-weight: 700; color: #2a2a30; text-align: center; max-width: 300px; }
+  .vista .rotulo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #6a6a72; }
+  .fus .telefono { margin: 0; }
+  .fus .cab-e { margin-top: 8px; text-align: center; font-size: 11.5px; color: var(--text-2); font-weight: 500; }
+  .fus h3.titulo-e { text-align: center; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
+  .fus .dial { position: relative; width: 150px; height: 150px; margin: 12px auto 0; }
+  .fus .dial circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .fus .arc-on { stroke: var(--accent); } .fus .arc-off { stroke: var(--track); }
+  .fus .dial .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .fus .dial .gran { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .fus .dial .peq { font-size: 10.5px; color: var(--text-2); font-weight: 600; }
+  .fus .etiq { display: flex; justify-content: space-between; margin-top: 2px; padding: 0 8px; font-size: 10.5px; font-weight: 600; color: var(--text-2); }
+  .fus .etiq b { color: var(--accent); }
+  .fus .fila-e { margin-top: 8px; display: flex; gap: 11px; align-items: center; background: var(--surface); border-radius: var(--radius-card); padding: 11px 12px; border: 1px solid var(--hair); }
+  .fus .fila-e.dest { border: 1.5px solid transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, color-mix(in oklab, var(--accent) 55%, transparent), transparent 60%) border-box; box-shadow: 0 10px 22px -14px rgb(var(--shadow-tinta) / 0.3); }
+  .fus .pt { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
+  .fus .fila-e h4 { font-size: 13px; font-weight: 600; line-height: 1.25; }
+  .fus .fila-e p { margin-top: 1px; font-size: 11px; color: var(--text-2); }
+  .fus .nota-e { margin-top: 10px; text-align: center; font-size: 11px; color: var(--text-2); }
+  .fus .nota-e b { color: var(--text-1); font-weight: 600; }
+  .fus .cta { margin-top: auto; border-radius: var(--radius-btn); color: var(--cta-text); font-weight: 700; background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 86%, white), var(--accent)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 10px 22px -8px color-mix(in oklab, var(--accent) 50%, transparent); }
+  .fus .cta.sin-tab { margin-bottom: 26px; }
+  .fus .enlace { margin-top: 10px; margin-bottom: 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-2); }
+
+  /* onboarding */
+  .fus .barra-prog { margin-top: 10px; display: flex; gap: 6px; }
+  .fus .barra-prog i { flex: 1; height: 4px; border-radius: 999px; background: var(--track); }
+  .fus .barra-prog i.on { background: var(--accent); }
+  .fus .atras { margin-top: 14px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .fus h2.pregunta { margin-top: 14px; font-family: var(--font-display); font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  .fus .pregunta-sub { margin-top: 6px; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+  .fus .opcion-o { margin-top: 10px; display: flex; gap: 12px; align-items: center; padding: 13px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--hair); }
+  .fus .opcion-o.sel { border: 1.5px solid transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 30%, transparent)) border-box; box-shadow: 0 12px 24px -14px rgb(var(--shadow-tinta) / 0.4); }
+  .fus .opcion-o .ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); background: color-mix(in oklab, var(--accent) 11%, transparent); }
+  .fus .opcion-o h4 { font-size: 14px; font-weight: 700; }
+  .fus .opcion-o p { margin-top: 1px; font-size: 11.5px; color: var(--text-2); }
+  .fus .opcion-o .radio { margin-left: auto; width: 20px; height: 20px; border-radius: 999px; border: 1.6px solid #C5CEC8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .fus .opcion-o.sel .radio { background: var(--accent); border-color: var(--accent); }
+
+  /* desglose IA */
+  .fus .etiqueta-ia { margin: 12px auto 0; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--accent); background: color-mix(in oklab, var(--accent) 11%, transparent); border-radius: 999px; padding: 4px 10px; }
+  .fus .centrar { display: flex; justify-content: center; }
+  .fus h3.t-grande { text-align: center; font-family: var(--font-display); font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin-top: 8px; }
+  .fus .paso-card { margin-top: 9px; display: flex; gap: 11px; align-items: center; padding: 12px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--hair); }
+  .fus .paso-card .chk { width: 24px; height: 24px; border-radius: 9px; flex-shrink: 0; border: 1.6px solid #BCC7C0; display: flex; align-items: center; justify-content: center; }
+  .fus .paso-card.hecho .chk { background: var(--accent); border-color: var(--accent); }
+  .fus .paso-card.hecho h4 { color: var(--text-2); text-decoration: line-through; text-decoration-color: #BCC7C0; }
+  .fus .paso-card.ahora { border: 1.5px solid transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 30%, transparent)) border-box; box-shadow: 0 12px 24px -14px rgb(var(--shadow-tinta) / 0.4); }
+  .fus .paso-card h4 { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+  .fus .paso-card p { margin-top: 1px; font-size: 11px; color: var(--text-2); }
+
+  /* sala de espera */
+  .fus .pestanas { margin-top: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in oklab, var(--accent) 9%, transparent); }
+  .fus .pestanas span { flex: 1; text-align: center; padding: 7px 0; border-radius: 11px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .fus .pestanas span.on { background: var(--surface); color: var(--accent); box-shadow: 0 5px 12px -6px rgb(var(--shadow-tinta) / 0.35); }
+  .fus .viernes { margin-top: 12px; display: flex; gap: 10px; align-items: center; padding: 11px 12px; border-radius: var(--radius-card); background: color-mix(in oklab, var(--accent) 9%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent); }
+  .fus .viernes p { font-size: 11.5px; line-height: 1.35; color: var(--text-2); }
+  .fus .viernes p b { color: var(--text-1); font-weight: 700; }
+  .fus .viernes .btn-s { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .fus .espera-fila { margin-top: 8px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); }
+  .fus .espera-fila h4 { font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+  .fus .espera-fila p { margin-top: 1px; font-size: 10.5px; color: var(--text-2); }
+  .fus .espera-fila .traer { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  /* cierre del día */
+  .fus .sello { margin: 18px auto 0; width: 112px; height: 112px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: var(--accent);
+                background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 16%, var(--surface)), color-mix(in oklab, var(--accent) 7%, transparent)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 30%, transparent); }
+  .fus .cierre-tit { margin-top: 14px; text-align: center; font-family: var(--font-display); font-size: 22px; line-height: 1.18; font-weight: 600; letter-spacing: -0.02em; }
+  .fus .cierre-sub { margin-top: 8px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--text-2); padding: 0 6px; }
+  .fus .resumen { margin-top: 14px; display: flex; gap: 8px; }
+  .fus .resumen div { flex: 1; text-align: center; padding: 10px 4px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); }
+  .fus .resumen b { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+  .fus .resumen span { font-size: 10.5px; color: var(--text-2); font-weight: 600; }
+
+  /* paywall */
+  .fus .pw-tit { margin-top: 14px; font-family: var(--font-display); font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-align: center; }
+  .fus .pw-lista { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .fus .pw-lista div { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.35; color: var(--text-1); }
+  .fus .pw-lista svg { flex-shrink: 0; margin-top: 1px; }
+  .fus .plan { margin-top: 10px; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--hair); }
+  .fus .plan h4 { font-size: 13.5px; font-weight: 700; }
+  .fus .plan p { margin-top: 1px; font-size: 11px; color: var(--text-2); }
+  .fus .plan .precio { font-family: var(--font-display); font-size: 16px; font-weight: 600; text-align: right; }
+  .fus .plan .precio small { display: block; font-family: var(--font-body); font-size: 10.5px; font-weight: 500; color: var(--text-2); }
+  .fus .plan.rec { border: 1.5px solid transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 30%, transparent)) border-box; box-shadow: 0 12px 24px -14px rgb(var(--shadow-tinta) / 0.4); }
+  .fus .plan .sello-rec { position: absolute; top: -9px; left: 12px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .fus .micro { margin-top: 8px; text-align: center; font-size: 10.5px; color: var(--text-2); line-height: 1.4; }
+
+  .fus .telefono { background: var(--bg); }
+  .fus .pantalla { font-family: var(--font-body); color: var(--text-1); padding: 0 18px; }
+  .fus .statusbar { color: var(--text-1); } .fus .home-indicator { background: var(--text-1); }
+  .fus .tabbar { margin-inline: -18px; }
+  .fus .especimen .esp-display { font-family: var(--font-display); }
+  .fus .plan.rec { margin-top: 20px; }
+  .fus .enlace.fin { margin-bottom: 22px; }
+  .pie { max-width: 1180px; margin: 40px auto 0; font-size: 12.5px; color: #6a6a72; border-top: 1px solid #d0d0d6; padding-top: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <h1>RESPIRO por dentro — Salvia clara</h1>
+  <p class="sub">
+    Así se vería tu app con el estilo que elegiste, en 6 momentos: cuando empiezas, tu día, cuando algo te bloquea,
+    dónde descansa lo pendiente, cuando cierras el día y cuando eliges tu plan. Todo con datos de ejemplo.
+  </p>
+  <div class="salidas" role="list">
+    <span role="listitem"><b>1 · Me encanta</b> fijo este estilo</span>
+    <span role="listitem"><b>2 · Ajustar un detalle</b> («más aire», «otro verde»)</span>
+    <span role="listitem"><b>3 · Repensar</b> el estilo</span>
+  </div>
+</header>
+<p class="aviso-fuentes">Letras: Geologica y Wix Madefor Text. Si se ven como máquina de escribir, no cargaron. Los precios del último cuadro son de ejemplo.</p>
+
+<div class="tour">
+
+  <!-- 1. Onboarding -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Así te pregunta al empezar<small>Tu primera decisión, en un toque</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <div class="barra-prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="atras"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Atrás</p>
+        <h2 class="pregunta">¿Cómo amaneciste hoy?</h2>
+        <p class="pregunta-sub">No hay respuesta mala. Con esto elijo cuántas cosas caben en tu día.</p>
+        <div class="opcion-o"><span class="ic"><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4"/></svg></span><div><h4>Con poca energía</h4><p>Hoy voy despacio</p></div><span class="radio"></span></div>
+        <div class="opcion-o sel"><span class="ic"><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4M8 5v4M12 5v4"/></svg></span><div><h4>Con energía normal</h4><p>Puedo con lo de siempre</p></div><span class="radio"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+        <div class="opcion-o"><span class="ic"><svg width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="2" width="19" height="10" rx="3"/><path d="M22.5 5.5v3"/><path d="M4 5v4M8 5v4M12 5v4M16 5v4"/></svg></span><div><h4>Con muchas ganas</h4><p>Hoy me siento imparable</p></div><span class="radio"></span></div>
+        <div class="cta sin-tab">Continuar</div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- 2. Hoy -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Tu pantalla de cada día<small>Solo 3 cosas, según tu energía</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <p class="cab-e">Lunes 23 de noviembre</p>
+        <h3 class="titulo-e">¿Cómo está tu energía?</h3>
+        <div class="dial">
+          <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Energía media">
+            <g transform="rotate(-90 75 75)">
+              <circle class="arc-on" cx="75" cy="75" r="62" stroke-dasharray="104 285.6" stroke-dashoffset="-5"/>
+              <circle class="arc-on" cx="75" cy="75" r="62" stroke-dasharray="104 285.6" stroke-dashoffset="-134.8"/>
+              <circle class="arc-off" cx="75" cy="75" r="62" stroke-dasharray="104 285.6" stroke-dashoffset="-264.6"/>
+            </g>
+          </svg>
+          <div class="centro"><span class="gran">Media</span><span class="peq">tu energía de hoy</span></div>
+        </div>
+        <div class="etiq"><span>Baja</span><b>Media</b><span>Alta</span></div>
+        <div class="fila-e dest"><span class="pt"></span><div><h4>Enviar la propuesta a Marcos</h4><p>30 min</p></div></div>
+        <div class="fila-e"><span class="pt"></span><div><h4>Escribir el guion del reel</h4><p>20 min</p></div></div>
+        <div class="fila-e"><span class="pt"></span><div><h4>Ordenar mis finanzas del mes</h4><p>Partir con IA</p></div></div>
+        <p class="nota-e"><b>11 tareas</b> descansan en tu Sala de espera</p>
+        <div class="cta">Empezar</div>
+        <nav class="tabbar" aria-label="Navegación">
+          <a class="activa" href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>Hoy</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></svg></span>Espera</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>Semana</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil</a>
+        </nav>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- 3. Desglose IA -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Cuando algo te bloquea<small>La IA lo parte en pasos de 2 minutos</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <p class="atras"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Hoy</p>
+        <div class="centrar"><span class="etiqueta-ia"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9Z"/></svg>Partido con IA</span></div>
+        <h3 class="t-grande">Ordenar mis finanzas del mes</h3>
+        <p class="nota-e" style="margin-top:4px">3 pasos de 2 minutos cada uno</p>
+        <div class="paso-card hecho"><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Abrir la app de tu banco</h4><p>Hecho a las 9:41</p></div></div>
+        <div class="paso-card ahora"><span class="chk"></span><div><h4>Anotar cuánto gastaste en comida</h4><p>Solo el total, sin detalle</p></div></div>
+        <div class="paso-card"><span class="chk"></span><div><h4>Anotar lo que pagas de alquiler</h4><p>Un número y listo</p></div></div>
+        <p class="enlace">¿No te sirven? Pedir otros pasos</p>
+        <div class="cta sin-tab">Seguir con el paso 2</div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- 4. Sala de espera -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Donde descansa lo pendiente<small>Sin rojo, sin contador, sin culpa</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <p class="cab-e">Nada se pierde</p>
+        <h3 class="titulo-e">Sala de espera</h3>
+        <div class="pestanas"><span class="on">Esta semana</span><span>Antes</span></div>
+        <div class="viernes"><p><b>Los viernes lo revisamos juntas.</b> Eliges qué traer de vuelta.</p><span class="btn-s">Ver</span></div>
+        <div class="espera-fila"><div><h4>Responder a Valeria</h4><p>Guardada el lunes</p></div><span class="traer">Traer a hoy</span></div>
+        <div class="espera-fila"><div><h4>Revisar la factura de octubre</h4><p>Guardada el lunes</p></div><span class="traer">Traer a hoy</span></div>
+        <div class="espera-fila"><div><h4>Actualizar mi portafolio</h4><p>Guardada el domingo</p></div><span class="traer">Traer a hoy</span></div>
+        <div class="espera-fila"><div><h4>Llamar al dentista</h4><p>Guardada el domingo</p></div><span class="traer">Traer a hoy</span></div>
+        <div class="espera-fila"><div><h4>Ordenar fotos del viaje</h4><p>Guardada el sábado</p></div><span class="traer">Traer a hoy</span></div>
+        <div class="cta" style="margin-top:auto">Elegir qué traer</div>
+        <nav class="tabbar" aria-label="Navegación">
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>Hoy</a>
+          <a class="activa" href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 13 7 5h10l2 8v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/></svg></span>Espera</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>Semana</a>
+          <a href="#"><span class="tab-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil</a>
+        </nav>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- 5. Cierre del día -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Cuando cierras el día<small>Una pizarra limpia para mañana</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <p class="cab-e">Lunes 23 de noviembre</p>
+        <div class="sello"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 class="cierre-tit">Hoy avanzaste en lo importante</h3>
+        <p class="cierre-sub">Lo que quedó no se pierde: descansa en tu Sala de espera. Mañana empiezas con la pizarra limpia.</p>
+        <div class="resumen">
+          <div><b>2 de 3</b><span>hechas hoy</span></div>
+          <div><b>5</b><span>pasos dados</span></div>
+          <div><b>1</b><span>a descansar</span></div>
+        </div>
+        <div class="cta sin-tab">Cerrar el día</div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- 6. Paywall -->
+  <div class="vista fus op-g">
+    <p class="rotulo">Aquí eliges tu plan<small>7 días de prueba, cancela cuando quieras</small></p>
+    <div class="telefono">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="der">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="3" width="3" height="8" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="10.5" rx="0.8"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M3.8 6.6a6.2 6.2 0 0 1 8.4 0"/><path d="M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><rect x="22.5" y="3.8" width="2" height="4.4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+        </span>
+      </div>
+      <div class="pantalla">
+        <h2 class="pw-tit">Un día sin culpa, todos los días</h2>
+        <div class="pw-lista">
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7461" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Tus 3 cosas del día, según tu energía</span></div>
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7461" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>IA sin límite para partir lo que te bloquea</span></div>
+          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F7461" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sala de espera completa, con revisión de los viernes</span></div>
+        </div>
+        <div class="plan rec"><span class="sello-rec">Más elegido</span><div><h4>Anual</h4><p>7 días gratis · ahorras 33%</p></div><div class="precio">US$3,33<small>al mes · US$39,99 al año</small></div></div>
+        <div class="plan"><div><h4>Mensual</h4><p>7 días gratis</p></div><div class="precio">US$4,99<small>al mes</small></div></div>
+        <p class="micro">Te avisamos antes del primer cobro. Cancelas cuando quieras.</p>
+        <div class="cta">Empezar mis 7 días gratis</div>
+        <p class="enlace fin">Ahora no</p>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="pie">
+  Mismo sistema en todas las vistas: crema y verde salvia, círculo de energía, tarjetas redondeadas y letras Geologica + Wix Madefor Text.
+  Es un modelo para decidir el estilo; las pantallas reales se construyen después.
+</footer>
+
+</body>
+</html>
