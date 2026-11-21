@@ -1,7 +1,7 @@
 # ESTADO — RESPIRO
-Última actualización: 2026-11-21 | Sesión actual: 2 (identidad visual)
+Última actualización: 2026-11-21 | Sesión actual: 3 (página de ventas)
 
-⏸️ CHECKPOINT — Última acción completada: tour con ilustraciones de línea en verde salvia (a pedido del usuario: "que no se vea sosa") / Siguiente acción exacta: usuario aprueba el tour → llenar FICHA-ARTE.md (incluir dispositivo ownable = ilustraciones de línea salvia) + tokens → cerrar Sesión 2
+⏸️ CHECKPOINT — Última acción completada: Sesión 2 cerrada (FICHA-ARTE aprobada, tokens, evidencia en docs/revisiones/) / Siguiente acción exacta: pedir OK al usuario para Sesión 3 (página de ventas): antes mirar Meta Ads Library y reseñas reales (pendientes de FICHA-MODELO/AVATAR), luego landing de 10 secciones
 
 ## Qué es esta app
 Planificador diario minimalista en español: adapta tus 3 prioridades a tu energía (Baja/Media/Alta), desglosa tareas bloqueadas con IA en micro-pasos de 2 min y archiva lo no hecho en una "Sala de espera" sin rojo ni culpa. Suscripción con prueba de 7 días. Idea completa: `IDEA-VALIDADA.md`.
@@ -15,9 +15,13 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 - Brecha: ⚠️ Tiimo ya existe en español; la brecha real es el ÁNGULO anticulpa/cero rojo + energía, no el idioma.
 - Precio de referencia: ~US$8-10/mes en la categoría (FICHA-MERCADO §1).
 
-## Dirección de Arte — pendiente (Sesión 2)
-- FICHA-ARTE.md: NO. Ruta de diseño: propuesta propia (el usuario NO tiene referencia). Brief: minimalista, sencilla, intuitiva. Comparativa: direcciones-abc.html — pendiente de elección.
-- Pista del doc: minimalista radical, neutros/blancos/grises suaves, acentos sutiles, SIN rojos.
+## Dirección de Arte — CERRADA 2026-11-21 (NO cambiar sin OK del usuario)
+- FICHA-ARTE.md: SÍ, aprobada 2026-11-21 · tokens: docs/tokens-salvia-clara.css
+- Referencia del usuario: NO (brief: minimalista, sencilla, intuitiva). Ruta: propuesta propia → fusión E (círculo de energía) + A (paleta), versión clara "Salvia clara".
+- Resumen: fondo #F6F3EC · acento #3F7461 · Display Geologica · Body Wix Madefor Text · radio 18/16px · sin rojo jamás (aviso #9A5B1F)
+- Personalidad: Sereno · Cálido · Minimal (voz: mentor sereno, 0 exclamaciones, sin confetti)
+- Dispositivo ownable: círculo de energía que "respira" + ilustraciones de línea salvia (atardecer, amanecer, brote, nube, camino de piedras)
+- REGISTRO ANTI-REPETICIÓN: crema #F6F3EC + salvia #3F7461 y par Geologica + Wix Madefor Text vetados para el próximo proyecto.
 
 ## Avatar y venta
 - FICHA-AVATAR.md: APROBADA por el usuario 2026-11-21 (VoC a cotejar en Sesión 3).
@@ -54,10 +58,11 @@ Nombre: RESPIRO. "Cero Rojo" queda como tagline/ángulo.
 
 ## Sesiones completadas ✅
 - Paso 0: SO instalado, git activo.
+- Sesión 2: identidad visual Salvia clara — FICHA-ARTE + tokens + tour aprobado 2026-11-21.
 - Sesión 1: fichas de modelo, avatar y mercado + monetización/arquitectura decididas — aprobada por el usuario 2026-11-21.
 
 ## Próximas sesiones 📋
-- 2 Identidad visual · 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
+- 3 Landing · 4 Onboarding+paywall+login · 5 App interna · 6 Integraciones · 7 Pulido · 8 Adquisición
 
 ## Problemas conocidos ⚠️
 - Datos NO ENCONTRADOS en las fichas (Meta Ads Library, onboarding real de Tiimo, medios de pago Hotmart, plazos de garantía): se verifican con navegador en Sesión 3/4/6.
