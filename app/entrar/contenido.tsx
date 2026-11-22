@@ -126,8 +126,8 @@ export function Contenido() {
           <div className="mt-8 flex size-16 items-center justify-center rounded-full bg-[var(--chip-bg)]">
             <MailCheck size={32} color="var(--accent)" aria-hidden="true" />
           </div>
-          <Titular marcado="Revisa tu [acento]correo[/acento]" sub={`Te enviamos un enlace y un código a ${correo.trim()}.`} />
-          <p className="mt-4 text-xl leading-snug text-[var(--text-secondary)]">Abre el enlace desde este mismo navegador, o escribe aquí el código del correo.</p>
+          <Titular marcado="Revisa tu [acento]correo[/acento]" sub={`Te enviamos tu acceso a ${correo.trim()}.`} />
+          <p className="mt-4 text-xl leading-snug text-[var(--text-secondary)]">Abre el enlace desde este mismo navegador. Si tu correo trae un código, escríbelo aquí.</p>
 
           <div className="mt-6 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
             <label htmlFor="codigo" className="block text-lg font-semibold">
@@ -242,7 +242,7 @@ export function Contenido() {
               <BotonSecundario pronto>Google · pronto</BotonSecundario>
             </div>
 
-            <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso y un código.</p>
+            <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
             <p className="mt-2 text-center text-sm text-[var(--text-tertiary)]">
               Al continuar aceptas los{" "}
               <Link href="/terminos" className="underline underline-offset-4">

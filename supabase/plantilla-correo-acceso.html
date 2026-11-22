@@ -1,0 +1,15 @@
+<!-- Plantilla del correo de acceso de RESPIRO (se pega en el panel de Supabase, en las plantillas "Magic link" y "Confirm signup").
+     Trae el enlace Y el código de 6 dígitos: el enlace solo funciona en el navegador donde se pidió; el código sirve en cualquier sitio. -->
+
+<!-- Asunto del correo: Tu acceso a RESPIRO -->
+
+<div style="font-family: Arial, Helvetica, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; color: #1f2a24; background: #f5faf6;">
+  <h2 style="margin: 0 0 16px; font-size: 24px;">Tu acceso a RESPIRO</h2>
+  <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.5;">Abre este enlace desde el mismo navegador donde lo pediste:</p>
+  <p style="margin: 0 0 28px;">
+    <a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #3f7461; color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-size: 18px; font-weight: bold;">Entrar a RESPIRO</a>
+  </p>
+  <p style="margin: 0 0 8px; font-size: 18px; line-height: 1.5;">O escribe este código en la pantalla de entrada:</p>
+  <p style="margin: 0 0 28px; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #2f5e4e;">{{ .Token }}</p>
+  <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #55655c;">El enlace y el código funcionan una sola vez y caducan pronto. Si no los pediste tú, ignora este correo: nadie entra sin ellos.</p>
+</div>
