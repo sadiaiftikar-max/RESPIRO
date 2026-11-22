@@ -70,12 +70,12 @@ export function Hero({
       <div className="mx-auto w-full max-w-[1140px] px-5">
         {/* Header 64px: marca a la izquierda, SOLO "Entrar" terciario a la derecha (19) */}
         <header className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-[16px] font-semibold text-[var(--text-primary)]">
+          <Link href="/" className="flex items-center gap-2 text-[14px] font-semibold text-[var(--text-primary)]">
             {logo ?? <span aria-hidden="true" className="size-6 rounded-[8px] bg-[var(--accent)]" />}
             {appName}
           </Link>
           {loginHref && (
-            <a href={loginHref} className="px-2 py-3 text-[14px] font-medium text-[var(--text-tertiary)]">
+            <a href={loginHref} className="px-2 py-3 text-[12px] font-medium text-[var(--text-tertiary)]">
               {loginLabel}
             </a>
           )}
@@ -89,11 +89,11 @@ export function Hero({
           className="mx-auto flex max-w-[820px] flex-col items-center pt-10 text-center md:pt-16"
         >
           {/* H1: bold completo por defecto; el acento lo pone el [acento] del copy */}
-          <h1 className="text-balance text-[40px] font-bold leading-[1.08] tracking-[-0.01em] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[60px]">
+          <h1 className="text-balance text-[34px] font-bold leading-[1.08] tracking-[-0.01em] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[51px]">
             <MarkedCopy text={h1Marked} />
           </h1>
 
-          <p className="mt-4 max-w-[560px] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-[18px]">
+          <p className="mt-4 max-w-[560px] text-[14px] leading-relaxed text-[var(--text-secondary)] md:text-[15px]">
             <MarkedCopy text={subtitulo} />
           </p>
 
@@ -103,7 +103,7 @@ export function Hero({
 
           {/* Franja de prueba social: 8-12px bajo el CTA — SOLO números reales */}
           {socialProof && (
-            <div className="mt-3 text-[13px] text-[var(--text-secondary)]">{socialProof}</div>
+            <div className="mt-3 text-[12px] text-[var(--text-secondary)]">{socialProof}</div>
           )}
 
           {/* Visual del producto: asoma en el primer viewport e invita al scroll */}
@@ -117,7 +117,7 @@ export function Hero({
                  Queda anotado como pendiente en ESTADO.md hasta montar el visual real. */
               <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-[color-mix(in_oklab,var(--text-tertiary)_45%,transparent)] bg-[color-mix(in_oklab,var(--accent)_5%,transparent)] px-8">
                 <Camera size={20} color="var(--text-secondary)" aria-hidden="true" />
-                <p className="max-w-[36ch] text-center text-[14px] font-medium leading-snug text-[var(--text-secondary)]">
+                <p className="max-w-[36ch] text-center text-[12px] font-medium leading-snug text-[var(--text-secondary)]">
                   Sugerencia: {visualPlaceholderSugerencia}
                 </p>
               </div>

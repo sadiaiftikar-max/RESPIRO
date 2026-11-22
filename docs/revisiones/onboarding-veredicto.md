@@ -1,53 +1,61 @@
-# VEREDICTO revisor-visual — onboarding (2ª revisión)
-Fecha: 2026-11-21 15:00
+# VEREDICTO revisor-visual — onboarding (v3, 5ª ronda)
+Fecha: 2026-11-21 18:00
 Screenshot: docs/revisiones/onboarding-375.png
 Usabilidad: 31/40
-Craft: 14/20
-Copy (si vende): 14/20
+Craft: 15/20
+Copy (si vende): 15/20
 Fidelidad (si hubo referencia): N-A
 Veredicto: NO LISTA
-Top defectos: (1) ruleta: el pomo cae siempre sobre una marca larga con su halo y se lee como lupa; en "Armando" el pomo ya está al final y las 28 marcas ya encendidas mientras solo el arco se llena (llenado no sincronizado); (2) CTA del resultado "Desbloquear mi primer día" no dice prueba gratis ni nada del cobro: el paywall llega de sorpresa (eje oferta <=2); (3) resultado sin atrás ni "cambiar mi tarea" (callejón); (4) paso 2: chips de alturas desiguales con huérfanas ("día", "pantalla") por el check reservado; (5) resultado: filas de tareas con la etiqueta en posición distinta, rótulo "PASOS DE EJEMPLO · VISTA PREVIA" partido con huérfana y chip de acento a 4,27:1.
-
-## Equivalencia para el gate del proyecto (mismas cifras, nomenclatura pedida por el dueño)
-Veredicto: NECESITA CORRECCIÓN
-Usabilidad: 31/40
-Craft: 14/20
-Copy: 14/20
+Top defectos: (1) pantalla de resultado: el pago de la energía ("Tu día": 1/2/3 tareas) queda bajo el pliegue, tapado por el pie sticky y sin pista de scroll; ninguna captura entregada lo muestra (qa-onb-baja-tesis y qa-onb-alta son solo viewport; onb-8-resultado-completo.png tiene el pie sticky a mitad de página, artefacto), (2) pasos de ejemplo: orden de reglas hace que "Enviar la factura al cliente" salga con pasos de banco, el paso 3 genérico "Anota cuál es el siguiente paso, y para" parece errata y "Pensado para «…»" encabeza pasos genéricos (justo la objeción 3 de la ficha), (3) botón atrás: la historia del navegador y el botón de la UI se desincronizan (desde el resultado, atrás x2 cae en el aviso; el atrás de la UI no consume historia), (4) "Otra cosa" abre el campo debajo de 5 opciones: por cálculo queda detrás del pie sticky "Continuar" a 375x812 y sin captura que lo pruebe, (5) pantalla de resultado: 6 tamaños de texto, la tarea aparece dos veces, 2 de 3 tareas de "Tu día" son inventadas, y "Guardar mi primer día" aterriza en planes.
 
 ## Detalle
 USABILIDAD 31/40 (h1:3 h2:3 h3:3 h4:3 h5:4 h6:3 h7:3 h8:3 h9:3 h10:3)
-CRAFT 14/20 (jerarquía:3 profundidad:3 identidad:3 movimiento:3 encaje:2)
-COPY 14/20 (idea:3 especificidad:3 emoción:3 oferta:2 acción:3). Se puntúa como pantalla de conversión (el resultado es el puente al paywall). Eje oferta <=2 -> se corrige aunque el total subiera.
-Gate de carga cognitiva: pasa (<=4 opciones, 1 acción, 1 decisión por pantalla). Un elemento que parece interactivo y no lo es: la ruleta del paso 1 (parece slider).
-CTA héroe vivo: contraste ~4,9:1 OK; tap whileTap scale .97 en BotonPrimario (código) OK; "Continuar" ya no nace deshabilitado y rellena sugerencia + aviso (onb-3c) OK; 56 px y ancho completo OK. Los 4 se cumplen.
-FICHA-ARTE: paleta #EAF2EC / acento #3F7461, Cormorant Garamond única y radios 18/16/999 coinciden con lo visible. Desvío menor: la ficha define el dispositivo como círculo de 3 arcos que respira; lo construido es ruleta de 1 arco de 270° con marcas (el halo sí respira). Actualizar la ficha o el dibujo.
-Anti-clon: no coincide con "Capítulo" ni "Umbral" (sin veto).
-Verificaciones en código (contenido.tsx, ui.tsx, Dial.tsx, SoloCliente.tsx): h3/h7 y eje 4 realizadas. Reduced-motion global vía MotionConfig reducedMotion="user" (SoloCliente) + useReducedMotion en pasos/Dial + media query del halo: OK. Enter envía en pasos 2-3 (form onSubmit). Sin navegación con flechas en los role="radio". SoloCliente devuelve null hasta hidratar: pantalla en blanco sin skeleton en móvil lento.
-Límites de evidencia: onb-5-resultado-completo.png es una captura con pie sticky superpuesto a mitad de página (artefacto): el paso 1 de los "pasos de ejemplo" queda tapado en ambas capturas del resultado, verificado solo en código. onb-4 capta a mitad (1 de 3 líneas).
+CRAFT 15/20 (jerarquía:3 profundidad:3 identidad:3 movimiento:3 encaje:3)
+COPY 15/20 (idea:3 especificidad:3 emoción:3 oferta:3 acción:3). Ningún eje <=2, pero total <16.
+Gate doble: usabilidad 31 (<36) y craft 15 (<16) y copy 15 (<16) -> NO LISTA.
+Gate de carga cognitiva: fallos = (a) texto por bloque: el espejo tiene un bloque centrado de 6 líneas y un párrafo de 4; (b) la pantalla de resultado reúne 3 tarjetas, 3 pasos tocables, enlace "Cambiar mi tarea" y CTA. 2 fallos, bajo el umbral crítico (4).
+FICHA-ARTE: salvia #EAF2EC, acento #3F7461, Cormorant única, radios 16-18 coinciden con lo visible. Test anti-clon: fondo menta fría y Cormorant, no es "Capítulo" (papel cálido + Petrona/Karla) ni "Umbral"; cercano en familia (claro + verde profundo + serif), sin llegar a clon.
+CTA héroe vivo: cumple los 4 en código y captura (h-14 = 56 px, ancho completo, whileTap .97, nunca deshabilitado; en tarea vacía valida al toque con sugerencia). Contraste #3F7461 vs texto claro ~4,9:1.
+Verificado en código: reduced-motion global (MotionConfig reducedMotion="user" en SoloCliente + useReducedMotion + animate-pulse condicionado + .energia-dial apagado); stagger 60 ms (Cascada/Aparece); check con spring; barra de progreso animada; Dial se dibuja con rAF; transición de paso con AnimatePresence. Faltan de las 7 baseline: conteo de número héroe (no hay número héroe), modales (no aplica); celebración solo calmada (N1/N2), coherente con la ficha.
+
+## Lo que mejoró (verificado)
+- Aviso honesto ("Elige cuándo y lo dejo guardado"), sin "¡Listo!", sin autoFocus, placeholder legible.
+- OpcionChip: el check sustituye al ícono; el texto ya no se estrecha.
+- Tarea genérica rotulada ("Así se empieza cualquier tarea"), regex con \b y sin tildes; tarea vacía no deja botón muerto.
+- Energía cambia el plan en código (CUPO baja 1, media 2, alta 3 + frase).
+- Atrás del navegador vuelve un paso (en el caso simple).
 
 ## Fallas por gravedad
 CRÍTICAS
-1. [Resultado, CTA fijo] "Desbloquear mi primer día" implica candado pero no anuncia que lo siguiente es una prueba gratis de 7 días ni un cobro: el usuario que llega con confianza se topa con un paywall inesperado (objeción 2 y 5 de la ficha). Fix: "Guardar mi primer día · 7 días gratis" o línea bajo el CTA "Pruébalo 7 días gratis; te avisamos antes de cobrar".
-2. [Ruleta, paso 1 y Armando] El pomo (r=104, halo 20) cae siempre sobre las marcas largas de 135°/225°/315°/405° (r 122-136): el trazo sobresale y se lee como lupa (visible en onboarding-375.png y onb-4). En Armando el pomo se pinta ya en el extremo final (initial={false} con progreso=1) y las marcas nacen todas encendidas, mientras solo el arco se llena: el "llenado real" se contradice a simple vista. Fix: no dibujar marcas largas bajo el pomo (o r mayor) y derivar pomo y marcas del mismo valor animado que pathLength.
-3. [Resultado, sin atrás] BarraSuperior no muestra flecha en el paso 4 (atras solo en 1-2): quien ve su tarea mal escrita no puede corregirla sin salir por la hoja (que lleva a "/" y reinicia en el paso 0). Fix: enlace "Cambiar mi tarea" bajo la tarjeta o flecha atrás al paso 3.
+(ninguna que rompa el flujo)
+
 ALTAS
-4. [Paso 2, chips] Alturas desiguales (≈105/130/105/75 px) y huérfanas ("... el / día", "... la / pantalla") porque el check invisible de 24 px sigue reservado. Es el defecto 7 de la 1ª revisión, sin corregir. Fix: check en posición absoluta o ancho del texto completo.
-5. [Resultado, tarjeta "Tus 3 de hoy"] La etiqueta "Tu tarea, en pasos" cae a una 2ª línea mientras "Ejemplo" va a la derecha: tres filas, dos layouts. Además el encabezado dice "TUS 3" y 2 de las 3 son ejemplos: se contradice. Fix: título "Tu día, así de ligero" o "1 tuya + 2 de ejemplo", etiqueta siempre a la derecha con el texto truncado a 2 líneas.
-6. [Resultado, rótulo 2ª tarjeta] "PASOS DE EJEMPLO · VISTA PREVIA" parte en 2 líneas con huérfana "PREVIA" y el ícono centrado entre ambas; el pie sticky lo corta justo ahí. Fix: "Pasos de ejemplo" en una línea.
-7. [Armando] Estado "activa" vs "pendiente": text-tertiary = text-secondary (#5A645E): solo cambia el círculo pulsando; en onb-4 la línea pendiente se ve más marcada (anillo oscuro) que la activa (anillo pálido en pulso). Fix: pendiente a 55% de opacidad, activa en texto primario con punto lleno.
+1. [Resultado, bajo el pliegue] La promesa del paso 4 ("decido cuántas cosas caben en tu día") se cumple en la tarjeta "Tu día", que a 375x812 queda tapada por el pie sticky; la zona visible solo muestra la tarjeta de pasos. El usuario no ve que su energía cambió nada salvo que haga scroll sin pista. Evidencia insuficiente: ninguna captura entregada demuestra 1 tarea (baja) vs 3 (alta); solo el código. Fix: subir una línea resumen sobre la tarjeta de pasos ("Hoy cabe 1 cosa: tu tarea. Lo demás espera sin culpa") o mover "Tu día" antes de los pasos; recapturar baja/alta con scroll al final (sin artefacto de pie sticky).
+2. [Pasos de ejemplo, código] Las reglas se evalúan en orden fijo y las financieras (factura, banco, pagar) van antes de las de enviar/responder: "Enviar la factura al cliente" (el caso típico del avatar freelance) o "Contestar el correo del banco" recibe "Abre tu app del banco...". Fix: ordenar por verbo de acción (enviar/responder/llamar) antes que por sustantivo, o puntuar coincidencias y elegir la mayor.
+3. [Pasos genéricos] Paso 3 "Anota cuál es el siguiente paso, y para" se lee como errata (captura qa-onb-media-generica). Además el subtítulo "Pensado para «no saber por dónde empezar»" encabeza pasos que no son para esa tarea: es la objeción 3 de FICHA-AVATAR ("¿texto genérico?") hecha visible en el momento de mayor atención. Fix: "…y detente ahí"; si generico, no mostrar "Pensado para" y rotular el bloque en el encabezado, no en el pie pequeño.
+4. [Botón atrás, código] ir() hace pushState al avanzar, pero el atrás de la UI llama ir(...,-1) sin consumir historia, y popstate mapea 6->4. Resultado: tras atrás de UI, el del navegador "no hace nada" una vez; desde el resultado el navegador vuelve a la tarea y una segunda pulsación cae en el aviso (paso 5, posterior), no en energía. Fix: el atrás de la UI debe llamar history.back(), y popstate debe saltar el estado 6 (y 7) hacia el 4 sin dejar el 5 en el camino.
+5. [Paso 1, "Otra cosa"] El campo aparece debajo de 5 opciones (~y 732-788 px) y el pie sticky "Continuar" (~92 px) ocupa desde ~y 720: el campo nace tapado y, al quitar autoFocus, nadie lo trae a la vista; el usuario toca Continuar y recién entonces recibe el aviso y el foco. No hay captura del estado. Fix: scrollIntoView del campo al elegir "Otra cosa" (sin abrir teclado) o mostrar el campo dentro de la propia opción; añadir captura.
+
 MEDIAS
-8. [Resultado, jerga] "Sala de espera" y "la IA" aparecen sin definir en todo el funnel. Fix: "Lo que no alcances esta noche queda a salvo, sin rojo, para mañana" o una frase que explique la Sala de espera.
-9. [Contraste] "Tu tarea, en pasos" (14 px, acento sobre chip) ≈4,27:1 <4,5 (defecto 10 de la 1ª revisión, sin corregir). Fix: texto acento al 85% más oscuro.
-10. [Pasos 1-3] 25-45% inferior vacío sin pie; paso 3 tiene un hueco central de ~420 px. Fix: subir bloque o anclar sugerencias cerca del teclado.
-11. [Movimiento] Sin stagger de opciones ni entrada escalonada del resultado; sin celebración al llegar al resultado (spec N2 anillo que se completa / banner). Lo que sí hay: ruleta que reacciona, llenado 3,8 s, transición lateral de pasos, whileTap, reduced-motion global.
-12. [Encaje] Barra de progreso arranca en x=72 en paso 1/Armando/resultado y en x=120 en pasos 2-3 (salto visible entre capturas).
-13. [Input] Placeholder "Ej.: ordenar mis finanzas" ≈3:1.
+6. [Resultado] Seis tamaños de texto (3xl, xl, lg, base, sm, etiqueta con uppercase), la tarea repetida (título de tarjeta y primera fila de "Tu día"), y 2 de 3 tareas de "Tu día" en alta son inventadas ("Responder a Valeria"), etiquetadas "Ejemplo": relleno que enseña a ignorar. Hueco de ~28 px entre el último paso y el aviso por min-h-7 reservado. Fix: reducir a 4 tamaños; en baja, ocultar "Tu día" o mostrarlo como una línea.
+7. [CTA final] "Guardar mi primer día" lleva a la pantalla de planes (paywall), donde se cobra/elige plan; el microcopy "7 días gratis · hoy no pagas nada" está en 16 px secundario. "Guardar" promete algo que no ocurre aún. Fix: "Seguir y guardar mi primer día" o "Guardar mi primer día · 7 días gratis", y verbo consistente con el resto (Seguir / Continuar / Partir).
+8. [Paso 4] Ruleta + 3 opciones duplican la misma decisión (h8); la ruleta es role="img" con onClick, sin foco por teclado; el toque cuenta cualquier punto del recuadro, incluido el hueco central. Además "ruleta" (de casino) no nombra un medidor y el titular habla de "batería": tres metáforas. Fix: llamarla "el círculo" o quitar la instrucción "Toca la ruleta o elige abajo".
+9. [Léxico, ficha] Mezcla "móvil" (España) con "computador" (Chile/Colombia); la ficha exige decidir ordenador/computadora por país (52) y el aviso usa uno fuera de esa lista. "Planificador" en Armando y "IA" en el pie del resultado son jerga sin traducir; "Media" capitalizada suelta ("energía: Media"). Fix: "computadora" y "celular"/"móvil" (uno de cada par decidido), "tu plan del día", "inteligencia artificial" solo si se explica.
+10. [Espejo] Bloque final centrado de 6 líneas + párrafo de 4: excede 3-4 líneas por bloque; para "otra cosa" el eco literal queda torpe ("«me da pereza» pesa") y "mucha gente lo siente igual" no tiene fuente. Fix: partir el bloque, alinear a la izquierda, quitar la frase sin respaldo.
+11. [Armando] 4,3 s sin salida ni atrás; la línea 3 baja a opacity-50 y su contraste cae ~2:1 mientras no se activa. Fix: permitir tocar para saltar tras 2 s, o dejar la 3ª línea a opacity-70.
+
 BAJAS
-14. [SoloCliente] Sin skeleton antes de hidratar: pantalla en blanco en Android lento.
+12. [Pasos 2 y 6] 190-260 px vacíos al pie con solo 3 opciones: se perciben como aire muerto frente al pie fijo que sí tienen los demás.
+13. [Paso 5] Las 3 sugerencias no marcan estado seleccionada tras tocarlas; el input trunca en 80 caracteres sin contador.
+14. [Identidad] Los dibujos de línea de la ficha solo aparecen en 2 de 8 pasos (espejo y aviso); los pasos 1, 2, 4 y 5 usan tarjetas estándar con chip de ícono: el dispositivo ownable se reparte poco.
+15. [Cormorant] Etiquetas pequeñas (Ejemplo, uppercase del encabezado de "Tu día") siguen siendo el punto flaco que la ficha pide confirmar en legibilidad.
 
-## Corregido desde la 1ª revisión (verificado)
-Ruleta y amanecer presentes; "Continuar" nunca deshabilitado con rellenado + aviso; "Ejemplo" rotulado; pasos por tipo de tarea (finanzas verificado en capturas); dolor devuelto en el subtítulo; whileTap; hoja de salida en todas las barras; Armando con 3 estados y 3,8 s; chip seleccionado sin salto de 1 px; Enter avanza.
+## Pendientes
+- Recapturar resultado (media/baja/alta) con scroll al final sin artefacto de pie sticky; capturar el estado "Otra cosa" y el error "Cuéntame con tus palabras".
+- Probar el historial del navegador en la secuencia completa 1-7 (incluido atrás de UI + atrás del navegador).
+- Subir copy a >=16 (especificidad: escena concreta del avatar, 8:30 a.m. y "35 pendientes", en vez de "decenas"; resolver 2 y 3) y usabilidad a >=36 (hallazgos 1, 4, 5, 6, 8).
+- La IA real de los pasos (Sesión 6) sustituirá las plantillas: mientras tanto el rótulo "ejemplo" debe seguir visible.
+- Hallazgos del paywall (31/40, 12/20, 14/20) siguen vigentes como destino del flujo.
 
-## NOTAS (sin restar puntos, decisiones del dueño)
-- La pregunta de dolor ahora se devuelve en el resultado: justifica su fricción. Mantener.
-- Cormorant única: el 16 px de detalles y rótulos en mayúsculas con tracking amplio sigue leyéndose fino; la ficha ya marca "confirmar en Sesión 5".
+## Límite de evidencia
+Las capturas son viewport 375x812 @2x; el comportamiento de historial, foco del campo "Otra cosa" y animaciones se evalúa por lectura de código, no por captura. El screenshot onb-8-resultado-completo.png contiene el pie sticky a mitad de página (artefacto de captura completa) y no sirve como evidencia de la tarjeta "Tu día".

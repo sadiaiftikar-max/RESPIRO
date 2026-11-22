@@ -58,7 +58,7 @@ export interface OfertaProps {
 
 function TrialBadge({ dias }: { dias: number }) {
   return (
-    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--accent)_13%,transparent)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
+    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--accent)_13%,transparent)] px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
       <Star size={12} strokeWidth={2.5} aria-hidden="true" />
       {dias} días gratis
     </span>
@@ -69,13 +69,13 @@ function Precio({ plan }: { plan: PlanOferta }) {
   return (
     <div>
       <p className="flex items-baseline gap-1">
-        <span className="text-[36px] font-bold leading-none tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
+        <span className="text-[31px] font-bold leading-none tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
           {plan.precioMes}
         </span>
-        <span className="text-[14px] text-[var(--text-secondary)]">{plan.sufijo ?? '/mes'}</span>
+        <span className="text-[12px] text-[var(--text-secondary)]">{plan.sufijo ?? '/mes'}</span>
       </p>
       {plan.descomposicionDia && (
-        <p className="mt-1 text-[13px] text-[var(--text-secondary)]">{plan.descomposicionDia}</p>
+        <p className="mt-1 text-[12px] text-[var(--text-secondary)]">{plan.descomposicionDia}</p>
       )}
     </div>
   );
@@ -87,7 +87,7 @@ function Features({ items, origen }: { items: string[]; origen: string }) {
   return (
     <ul className="mt-5 flex flex-col gap-3">
       {items.map((f, i) => (
-        <li key={i} className="flex items-start gap-3 text-[15px] leading-snug text-[var(--text-primary)]">
+        <li key={i} className="flex items-start gap-3 text-[13px] leading-snug text-[var(--text-primary)]">
           <CheckCustom />
           <span>{f}</span>
         </li>
@@ -115,7 +115,7 @@ export function Oferta({
         <motion.div variants={item} className="mx-auto max-w-[620px] text-center">
           {ilustracion && <div className="mb-4 flex justify-center">{ilustracion}</div>}
           <Kicker>{kicker}</Kicker>
-          <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <h2 className="text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             <MarkedCopy text={tituloMarked} />
           </h2>
         </motion.div>
@@ -129,7 +129,7 @@ export function Oferta({
           >
             <ul className="flex flex-col gap-3">
               {stack.lineas.map((l, i) => (
-                <li key={i} className="flex items-start justify-between gap-4 text-[15px]">
+                <li key={i} className="flex items-start justify-between gap-4 text-[13px]">
                   <span className="flex items-start gap-3 text-[var(--text-primary)]">
                     <CheckCustom />
                     <span>{l.resultado}</span>
@@ -139,11 +139,11 @@ export function Oferta({
               ))}
             </ul>
             <div className="mt-4 border-t border-[color-mix(in_oklab,var(--text-tertiary)_25%,transparent)] pt-4 text-right">
-              <p className="text-[14px] text-[var(--text-secondary)]">
+              <p className="text-[12px] text-[var(--text-secondary)]">
                 Valor total: <span className="tabular-nums line-through">{stack.totalTachado}</span>
               </p>
               {stack.nota && (
-                <p className="mt-1 text-[16px] font-semibold text-[var(--text-primary)]">{stack.nota}</p>
+                <p className="mt-1 text-[14px] font-semibold text-[var(--text-primary)]">{stack.nota}</p>
               )}
             </div>
           </motion.div>
@@ -162,13 +162,13 @@ export function Oferta({
               className="flex h-full flex-col rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)] p-6 shadow-[var(--shadow-1)] md:p-7"
             >
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-[18px] font-semibold text-[var(--text-primary)]">{plan.nombre}</h3>
+                <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">{plan.nombre}</h3>
                 {trialDias !== undefined && <TrialBadge dias={trialDias} />}
               </div>
               <div className="mt-4">
                 <Precio plan={plan} />
-                {total && <p className="mt-1 text-[14px] text-[var(--text-secondary)]">{total}</p>}
-                {ahorro && <p className="mt-2 text-[15px] font-semibold text-[var(--accent)]">{ahorro}</p>}
+                {total && <p className="mt-1 text-[12px] text-[var(--text-secondary)]">{total}</p>}
+                {ahorro && <p className="mt-2 text-[13px] font-semibold text-[var(--accent)]">{ahorro}</p>}
               </div>
               <Features items={plan.features} origen={origen} />
               <div className="mt-auto pt-6">

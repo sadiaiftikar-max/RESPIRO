@@ -35,7 +35,7 @@ export function Resultados({ kicker = 'LO QUE VAS A CONSEGUIR', tituloMarked, re
       <motion.div variants={contenedor} initial="hidden" whileInView="visible" viewport={VIEWPORT_ONCE} className="mx-auto max-w-[880px]">
         <motion.div variants={item} className="text-center">
           <Kicker>{kicker}</Kicker>
-          <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <h2 className="text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             <MarkedCopy text={tituloMarked} />
           </h2>
         </motion.div>
@@ -49,8 +49,8 @@ export function Resultados({ kicker = 'LO QUE VAS A CONSEGUIR', tituloMarked, re
             >
               <IconChip icon={r.icon} />
               <div className="pt-0.5">
-                <h3 className="text-[17px] font-semibold leading-snug text-[var(--text-primary)]">{r.titulo}</h3>
-                <p className="mt-1 text-[15px] leading-snug text-[var(--text-secondary)]">
+                <h3 className="text-[14px] font-semibold leading-snug text-[var(--text-primary)]">{r.titulo}</h3>
+                <p className="mt-1 text-[13px] leading-snug text-[var(--text-secondary)]">
                   <MarkedCopy text={r.detalleMarked} />
                 </p>
               </div>

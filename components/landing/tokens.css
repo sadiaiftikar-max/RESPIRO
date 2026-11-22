@@ -12,20 +12,24 @@
   --accent: #3f7461;
   --aviso: #8a4f17; /* ámbar tostado: avisos y errores (FICHA-ARTE: nunca rojo) */
   --accent-2: #3f7461; /* FICHA-ARTE: sin 2ª nota */
+  --accent-strong: #2f5e4e; /* el acento para TEXTO sobre fondos tintados (chip-bg): contraste ≥5:1; el acento puro queda para botones, dibujos y texto sobre el fondo base */
 
   --radius-card: 18px;
   --radius-button: 16px;
+  --radius-pill: 999px; /* botones en forma de píldora y flotantes (pedido del dueño 2026-11-21) */
 
-  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  --font-body: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-display: var(--font-dm-sans), 'DM Sans', ui-sans-serif, sans-serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', ui-sans-serif, sans-serif;
 
   --shadow-1: 0 1px 2px rgb(40 60 50 / 0.07);
   --shadow-2: 0 12px 32px -12px rgb(40 60 50 / 0.2);
+  --shadow-float: 0 18px 32px -12px rgb(30 50 42 / 0.5), 0 4px 10px -2px rgb(30 50 42 / 0.22); /* sombra de un botón que flota sobre el contenido */
+  --brillo-boton: inset 0 1px 0 color-mix(in oklab, var(--bg) 28%, transparent); /* luz suave en el borde superior del botón */
 
   --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
 }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: radial-gradient(900px 520px at 50% -8%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%), var(--bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 500; font-size-adjust: 0.47; font-feature-settings: "lnum" 1; }
-h1, h2, h3 { font-size-adjust: none; } /* Cormorant tiene poca altura de x: el texto corrido se compensa, los titulares no */ /* números alineados con la línea (Cormorant usa números caídos por defecto) */
+body { background: radial-gradient(900px 520px at 50% -8%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%), var(--bg); color: var(--text-primary); font-family: var(--font-body); font-weight: 400; line-height: 1.5; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; } /* titulares con peso 600: DM Sans en 700 se siente pesada para una app serena */

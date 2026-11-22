@@ -73,7 +73,7 @@ export function Solucion({
         <motion.div variants={item}>
           {ilustracion && <div className="mb-4">{ilustracion}</div>}
           <Kicker>{kicker}</Kicker>
-          <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <h2 className="text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             <MarkedCopy text={tituloMarked} />
           </h2>
         </motion.div>
@@ -81,13 +81,13 @@ export function Solucion({
         {/* El chip del mecanismo bautizado — hairline + <Accent> (55 §4) */}
         <motion.div variants={item} className="mt-4">
           <Hairline surface="bg" className="w-fit">
-            <span className="block px-4 py-2 text-[15px] font-semibold">
+            <span className="block px-4 py-2 text-[13px] font-semibold">
               <Accent>{mecanismo}</Accent>
             </span>
           </Hairline>
         </motion.div>
 
-        <motion.p variants={item} className="mt-5 max-w-[620px] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-[18px]">
+        <motion.p variants={item} className="mt-5 max-w-[620px] text-[14px] leading-relaxed text-[var(--text-secondary)] md:text-[15px]">
           <MarkedCopy text={bigIdeaMarked} />
         </motion.p>
 
@@ -97,14 +97,14 @@ export function Solucion({
             <motion.li key={i} variants={item} className="flex items-start gap-4 md:flex-col">
               <span
                 aria-hidden="true"
-                className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)] text-[17px] font-bold tabular-nums text-[var(--accent)]"
+                className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)] text-[14px] font-bold tabular-nums text-[var(--accent)]"
               >
                 {p.icon ? <p.icon size={22} strokeWidth={2} /> : String(i + 1).padStart(2, '0')}
               </span>
               <div className="pt-1 md:pt-0">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">Paso {i + 1}</p>
-                <h3 className="text-[16px] font-semibold text-[var(--text-primary)]">{p.titulo}</h3>
-                <p className="mt-1 text-[15px] leading-snug text-[var(--text-secondary)]">{p.detalle}</p>
+                <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">{p.titulo}</h3>
+                <p className="mt-1 text-[13px] leading-snug text-[var(--text-secondary)]">{p.detalle}</p>
               </div>
             </motion.li>
           ))}
@@ -117,7 +117,7 @@ export function Solucion({
                 <Inbox size={16} strokeWidth={2} aria-hidden="true" />
                 {antesDespues.labelAntes}
               </p>
-              <p className="mt-2 text-[15px] leading-snug text-[var(--text-secondary)]">{antesDespues.antes}</p>
+              <p className="mt-2 text-[13px] leading-snug text-[var(--text-secondary)]">{antesDespues.antes}</p>
             </div>
             {/* El "después" con acento sutil de fondo (4-6%) */}
             <div className="rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--accent)_6%,transparent)] p-5">
@@ -125,7 +125,7 @@ export function Solucion({
                 <Sparkles size={16} strokeWidth={2} aria-hidden="true" />
                 {antesDespues.labelDespues}
               </p>
-              <p className="mt-2 text-[15px] font-medium leading-snug text-[var(--text-primary)]">
+              <p className="mt-2 text-[13px] font-medium leading-snug text-[var(--text-primary)]">
                 {antesDespues.despues}
               </p>
             </div>

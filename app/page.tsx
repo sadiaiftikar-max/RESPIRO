@@ -18,7 +18,6 @@ import {
   Gift,
   Hourglass,
   Inbox,
-  Leaf,
   ListChecks,
   ListPlus,
   Moon,
@@ -29,6 +28,7 @@ import {
   Sparkles,
   Timer,
 } from "lucide-react";
+import { Isotipo } from "@/components/brand/Isotipo";
 import { Hero } from "@/components/landing/Hero";
 import { Problema } from "@/components/landing/Problema";
 import { Agitacion } from "@/components/landing/Agitacion";
@@ -58,7 +58,7 @@ function Confianza() {
   return (
     <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2">
       {items.map(({ icon: Icono, texto }) => (
-        <li key={texto} className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)]">
+        <li key={texto} className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)]">
           <Icono size={16} strokeWidth={2} color="var(--accent)" aria-hidden="true" />
           {texto}
         </li>
@@ -72,7 +72,7 @@ export default function Landing() {
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
       <Hero
         appName="RESPIRO"
-        logo={<Leaf aria-hidden="true" size={24} strokeWidth={2} color="var(--accent)" />}
+        logo={<Isotipo alto={30} className="text-[var(--accent)]" />}
         h1Marked="Tu día en [acento]3 tareas[/acento] y cero rojo"
         subtitleMarked="Dinos tu energía: RESPIRO elige 3 tareas y la [b]Amnistía Diaria[/b] guarda el resto."
         ctaLabel={CTA_LABEL}
@@ -230,7 +230,7 @@ export default function Landing() {
 
       <FooterLegal
         appName="RESPIRO"
-        logo={<Leaf aria-hidden="true" size={24} strokeWidth={2} color="var(--accent)" />}
+        logo={<Isotipo alto={26} className="text-[var(--accent)]" />}
         anio={2026}
         enlaces={[
           { label: "Privacidad", href: "/privacidad" },

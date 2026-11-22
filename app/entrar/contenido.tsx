@@ -8,7 +8,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
-import { Leaf, Loader2, MailCheck, Info } from "lucide-react";
+import { Loader2, MailCheck, Info } from "lucide-react";
+import { Logo } from "@/components/brand/Isotipo";
 import { BarraSuperior, BORDE_DEGRADE, BotonPrimario, BotonSecundario, Marco, Titular } from "@/components/funnel/ui";
 import { Amanecer } from "@/components/landing/Ilustraciones";
 import { PRECIOS, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
@@ -53,8 +54,8 @@ export function Contenido() {
   return (
     <Marco>
       <BarraSuperior cerrarHref="/paywall" />
-      <Link href="/" className="flex items-center gap-2 text-xl font-semibold" aria-label="RESPIRO, ir al inicio">
-        <Leaf size={24} color="var(--accent)" aria-hidden="true" /> RESPIRO
+      <Link href="/" className="flex w-fit items-center" aria-label="RESPIRO, ir al inicio">
+        <Logo alto={30} />
       </Link>
 
       {estado === "enviado" ? (
@@ -63,7 +64,7 @@ export function Contenido() {
             <MailCheck size={32} color="var(--accent)" aria-hidden="true" />
           </div>
           <Titular marcado="Revisa tu [acento]correo[/acento]" sub={`Te enviamos el enlace a ${correo.trim()}. Ábrelo desde este dispositivo para entrar.`} />
-          <p className="mt-4 text-base text-[var(--text-secondary)]">Si no lo ves, mira en spam o en promociones.</p>
+          <p className="mt-6 text-base text-[var(--text-secondary)]">Si no lo ves, mira en spam o en promociones.</p>
           <button
             type="button"
             onClick={() => setEstado("reposo")}
@@ -81,7 +82,7 @@ export function Contenido() {
                 setEspera(60);
               }, 700);
             }}
-            className="mt-4 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 disabled:text-[var(--text-tertiary)] disabled:no-underline"
+            className="mt-6 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 disabled:text-[var(--text-tertiary)] disabled:no-underline"
           >
             {espera > 0 ? `Reenviar en ${espera}s` : "Reenviar enlace"}
           </button>
@@ -110,7 +111,7 @@ export function Contenido() {
             Plan {d.nombre.toLowerCase()} · 7 días gratis
           </p>
 
-          <div className="mt-4 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
+          <div className="mt-6 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
           <label htmlFor="correo" className="block text-lg font-semibold">
             Tu correo
           </label>
@@ -135,7 +136,7 @@ export function Contenido() {
             {estado === "error" ? "Ese correo parece incompleto. Ejemplo: tu@correo.com" : ""}
           </p>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             <BotonPrimario onClick={enviar} deshabilitado={estado === "enviando"}>
               {estado === "enviando" ? (
                 <>
@@ -148,7 +149,7 @@ export function Contenido() {
             <BotonSecundario pronto>Google · pronto</BotonSecundario>
           </div>
 
-          <p className="mt-4 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
+          <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
           <p className="mt-2 text-center text-sm text-[var(--text-tertiary)]">
             Al continuar aceptas los <Link href="/terminos" className="underline underline-offset-4">Términos</Link> y la{" "}
             <Link href="/privacidad" className="underline underline-offset-4">Política de Privacidad</Link>.

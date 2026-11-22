@@ -84,7 +84,7 @@ export function AppPorDentro({
       <motion.div variants={contenedor} initial="hidden" whileInView="visible" viewport={VIEWPORT_ONCE}>
         <motion.div variants={item} className="mx-auto max-w-[620px] text-center">
           <Kicker>{kicker}</Kicker>
-          <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <h2 className="text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             <MarkedCopy text={tituloMarked} />
           </h2>
         </motion.div>
@@ -117,13 +117,13 @@ export function AppPorDentro({
                     /* Placeholder honesto (55 §5.2): gris elevado + nombre + dashed —
                        nunca un frame que finja producto terminado */
                     <div className="flex h-full w-full items-center justify-center border-2 border-dashed border-[color-mix(in_oklab,var(--text-tertiary)_40%,transparent)] bg-[var(--surface-2)] px-4">
-                      <span className="text-center text-[14px] font-medium text-[var(--text-secondary)]">
+                      <span className="text-center text-[12px] font-medium text-[var(--text-secondary)]">
                         {f.nombrePantalla ?? f.label}
                       </span>
                     </div>
                   )}
                 </div>
-                <p className="mt-3 text-center text-[13px] font-medium text-[var(--text-secondary)]">
+                <p className="mt-3 text-center text-[12px] font-medium text-[var(--text-secondary)]">
                   {f.label}
                 </p>
               </div>

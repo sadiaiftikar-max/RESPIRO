@@ -5,7 +5,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ChevronLeft, Leaf, X } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
+import { Isotipo } from "@/components/brand/Isotipo";
 import { MarkedCopy } from "@/components/landing/MarkedCopy";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
@@ -17,13 +18,33 @@ export const BORDE_DEGRADE = {
   background: "linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 22%, transparent)) border-box",
 } as const;
 
+/** Entrada escalonada (60 ms entre elementos): la mejora más barata de "estático" a "vivo". */
+const CASCADA = { oculto: {}, visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } };
+const ITEM = { oculto: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } };
+
+export function Cascada({ children, className, role, label }: { children: ReactNode; className?: string; role?: string; label?: string }) {
+  return (
+    <motion.div variants={CASCADA} initial="oculto" animate="visible" className={className} role={role} aria-label={label}>
+      {children}
+    </motion.div>
+  );
+}
+
+export function Aparece({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div variants={ITEM} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
 /** Marco de pantalla: ocupa todo el alto, contenido centrado a 480px, botón fijo abajo opcional. */
 export function Marco({ children, pie }: { children: ReactNode; pie?: ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-transparent px-4 text-[var(--text-primary)] [font-family:var(--font-body)]">
       <div className="flex flex-1 flex-col pb-6">{children}</div>
       {pie && (
-        <div className="sticky bottom-0 z-30 -mx-4 border-t border-[var(--surface-2)] bg-[var(--bg)] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <div className="pointer-events-none sticky bottom-0 z-30 -mx-4 bg-[linear-gradient(to_top,var(--bg)_55%,transparent)] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 [&>*]:pointer-events-auto">
           {pie}
         </div>
       )}
@@ -61,7 +82,7 @@ export function BarraSuperior({
           <X size={22} aria-hidden="true" />
         </Link>
       ) : (
-        <span className="size-3 shrink-0" />
+        <span aria-hidden="true" className="-ml-2 size-11 shrink-0" />
       )}
       {progreso !== undefined && (
         <div
@@ -80,7 +101,7 @@ export function BarraSuperior({
         </div>
       )}
       <Link href="/" aria-label="RESPIRO, ir al inicio" className="-mr-2 ml-auto flex size-11 shrink-0 items-center justify-center rounded-full text-[var(--accent)]">
-        <Leaf size={22} aria-hidden="true" />
+        <Isotipo alto={26} />
       </Link>
     </div>
   );
@@ -109,7 +130,7 @@ export function BotonPrimario({
   deshabilitado?: boolean;
 }) {
   const clases =
-    "flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--accent)] px-4 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--bg)] shadow-[var(--shadow-2)] transition-opacity duration-200 [touch-action:manipulation] disabled:opacity-60";
+    "flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-pill)] bg-[var(--accent)] px-6 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--bg)] shadow-[var(--shadow-float),var(--brillo-boton)] transition-opacity duration-200 [touch-action:manipulation] disabled:opacity-60";
   if (href && !deshabilitado) {
     return (
       <MotionLink href={href} onClick={onClick} whileTap={{ scale: 0.97 }} className={clases}>
@@ -131,7 +152,7 @@ export function BotonSecundario({ children, onClick, pronto }: { children: React
       onClick={pronto ? undefined : onClick}
       disabled={pronto}
       aria-disabled={pronto}
-      className="flex h-14 w-full items-center justify-center gap-3 rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--text-primary)] [touch-action:manipulation] disabled:border-dashed disabled:text-[var(--text-secondary)]"
+      className="flex h-14 w-full items-center justify-center gap-3 rounded-[var(--radius-pill)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-6 text-2xl font-semibold whitespace-nowrap [font-size-adjust:none] text-[var(--text-primary)] [touch-action:manipulation] disabled:border-dashed disabled:text-[var(--text-secondary)]"
     >
       {children}
     </button>
@@ -168,27 +189,37 @@ export function OpcionChip({
           : "border-[var(--surface-2)] bg-[var(--surface)]"
       }`}
     >
+      {/* El check sustituye al ícono al elegir: así el texto conserva todo el ancho. */}
       <span
         aria-hidden="true"
-        className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--chip-bg)] text-[var(--accent)]"
+        className={`flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] transition-colors duration-200 ${
+          seleccionada ? "bg-[var(--accent)] text-[var(--bg)]" : "bg-[var(--chip-bg)] text-[var(--accent)]"
+        }`}
       >
-        {icono}
+        {seleccionada ? (
+          <motion.svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </motion.svg>
+        ) : (
+          icono
+        )}
       </span>
       <span className="flex-1">
-        <span className="block text-xl font-semibold leading-snug">{titulo}</span>
+        <span className="block text-pretty text-xl font-semibold leading-snug">{titulo}</span>
         {detalle && <span className="block text-base text-[var(--text-secondary)]">{detalle}</span>}
       </span>
-      <motion.span
-        aria-hidden="true"
-        initial={false}
-        animate={{ scale: seleccionada ? 1 : 0.5, opacity: seleccionada ? 1 : 0 }}
-        transition={{ type: "spring", stiffness: 400, damping: 20 }}
-        className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--bg)]"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-      </motion.span>
     </motion.button>
   );
 }

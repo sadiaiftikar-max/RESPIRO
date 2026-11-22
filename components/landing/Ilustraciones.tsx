@@ -67,3 +67,30 @@ export function Nube({ tono = "claro", className }: { tono?: Tono; className?: s
     </svg>
   );
 }
+
+/** Camino de piedras (desglose de una tarea): una piedra por paso; las hechas se llenan, la actual lleva anillo. */
+export function CaminoPiedras({ hechos, total, tono = "claro", className }: { hechos: number; total: number; tono?: Tono; className?: string }) {
+  const c = colores(tono);
+  const n = Math.max(1, Math.min(total, 5));
+  const ancho = 40 + (n - 1) * 56;
+  const xs = Array.from({ length: n }, (_, i) => 20 + i * 56);
+  return (
+    <svg className={className} width={ancho} height="44" viewBox={`0 0 ${ancho} 44`} role="img" aria-label={`Camino de ${n} pasos, ${Math.min(hechos, n)} hechos`} style={{ overflow: "visible" }}>
+      {xs.slice(1).map((x, i) => (
+        <path key={x} d={`M${xs[i] + 12} ${i % 2 ? 26 : 18}Q${(xs[i] + x) / 2} ${i % 2 ? 10 : 34} ${x - 12} ${(i + 1) % 2 ? 26 : 18}`} fill="none" stroke={c.fuerte} strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6" />
+      ))}
+      {xs.map((x, i) => {
+        const y = i % 2 ? 18 : 26;
+        const hecho = i < hechos;
+        const actual = i === hechos;
+        return (
+          <g key={x}>
+            {actual && <circle className="energia-dial" style={{ transformBox: "fill-box", transformOrigin: "center" }} cx={x} cy={y} r="17" fill={c.suave} />}
+            <circle cx={x} cy={y} r="11" fill={hecho ? c.fuerte : "none"} stroke={c.fuerte} strokeWidth="2" />
+            {hecho && <path d={`M${x - 4} ${y}l3 3 5-6`} fill="none" stroke="var(--surface)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

@@ -1,3 +1,4 @@
+/* NOTA 2026-11-21: la tipografía vigente es DM Sans (ver FICHA-ARTE.md y components/landing/tokens.css, que es la fuente real de tokens). Este archivo es histórico. */
 /* RESPIRO — tokens "Salvia clara" (fuente: FICHA-ARTE.md). Copiar a globals.css (@theme) en la Sesión 3. */
 :root {
   --bg: #EAF2EC; /* verde muy suave, decisión del dueño 2026-11-21 */

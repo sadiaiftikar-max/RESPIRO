@@ -78,7 +78,7 @@ export function CtaFinal({
         )}
         <motion.h2
           variants={item}
-          className="text-balance text-[30px] font-bold leading-[1.15] [font-family:var(--font-display)] md:text-[44px]"
+          className="text-balance text-[26px] font-bold leading-[1.15] [font-family:var(--font-display)] md:text-[37px]"
           style={{ color: 'var(--bg)' }}
         >
           <MarkedCopy text={h2Marked} />
@@ -86,7 +86,7 @@ export function CtaFinal({
 
         <motion.p
           variants={item}
-          className="mt-4 max-w-[520px] text-[17px] leading-relaxed"
+          className="mt-4 max-w-[520px] text-[14px] leading-relaxed"
           style={{ color: 'color-mix(in oklab, var(--bg) 78%, transparent)' }}
         >
           <MarkedCopy text={futurePacingMarked} />
@@ -102,7 +102,7 @@ export function CtaFinal({
         {recap && (
           <motion.p
             variants={item}
-            className="mt-3 text-[13px]"
+            className="mt-3 text-[12px]"
             style={{ color: 'color-mix(in oklab, var(--bg) 65%, transparent)' }}
           >
             {recap}
@@ -112,7 +112,7 @@ export function CtaFinal({
         {psMarked !== undefined && (
           <motion.p
             variants={item}
-            className="mt-10 max-w-[520px] border-l-2 pl-4 text-left text-[15px] italic leading-[1.6]"
+            className="mt-10 max-w-[520px] border-l-2 pl-4 text-left text-[13px] italic leading-[1.6]"
             style={{
               borderColor: 'var(--accent)',
               color: 'color-mix(in oklab, var(--bg) 80%, transparent)',

@@ -11,12 +11,17 @@ export type EventoFunnel =
   | "paywall_visto"
   | "plan_elegido"
   | "checkout_iniciado"
-  | "login_enlace_solicitado";
+  | "login_enlace_solicitado"
+  | "app_checkin_hecho"
+  | "app_tarea_hecha"
+  | "app_desglose_pedido"
+  | "app_traida_de_espera"
+  | "app_dia_cerrado";
 
 const CLAVE_SESION = "respiro:sesion";
 const CLAVE_COLA = "respiro:eventos";
 
-function sesionAnonima(): string {
+export function sesionAnonima(): string {
   try {
     let id = localStorage.getItem(CLAVE_SESION);
     if (!id) {

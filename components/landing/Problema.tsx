@@ -47,7 +47,7 @@ export function Problema({ titulo, ilustracion, preguntas, id }: ProblemaProps) 
         {titulo && (
           <motion.h2
             variants={item}
-            className="mb-8 text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]"
+            className="mb-8 text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]"
           >
             {titulo}
           </motion.h2>
@@ -60,7 +60,7 @@ export function Problema({ titulo, ilustracion, preguntas, id }: ProblemaProps) 
               className="flex items-start gap-4 rounded-[var(--radius-card)] bg-[var(--bg)] p-4 shadow-[var(--shadow-1)]"
             >
               <IconChip icon={p.icon} tone="muted" />
-              <p className="pt-2 text-[17px] font-medium leading-snug text-[var(--text-primary)]">
+              <p className="pt-2 text-[14px] font-medium leading-snug text-[var(--text-primary)]">
                 <MarkedCopy text={p.textoMarked} />
               </p>
             </motion.li>

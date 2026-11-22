@@ -14,6 +14,9 @@ export interface Respuestas {
   momento: Momento | null;
   tarea: string;
   plan: Plan;
+  /** Los 3 pasos que se le mostraron en la primera victoria (de la IA real o de plantilla): pasan a la app. */
+  pasos: string[] | null;
+  pasosOrigen: "ia" | "plantilla" | null;
 }
 
 export const ENERGIA_ETIQUETA: Record<Energia, string> = { baja: "Baja", media: "Media", alta: "Alta" };
@@ -25,7 +28,7 @@ export const PRECIOS: Record<Plan, { nombre: string; precio: string; sufijo: str
 
 const CLAVE = "respiro:respuestas";
 
-export const VACIAS: Respuestas = { energia: null, dolor: null, dolorTexto: "", friccion: null, momento: null, tarea: "", plan: "mensual" };
+export const VACIAS: Respuestas = { energia: null, dolor: null, dolorTexto: "", friccion: null, momento: null, tarea: "", plan: "mensual", pasos: null, pasosOrigen: null };
 
 export function leerRespuestas(): Respuestas {
   try {

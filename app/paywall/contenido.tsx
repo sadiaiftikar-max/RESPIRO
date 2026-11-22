@@ -9,16 +9,19 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { CircleCheck } from "lucide-react";
-import { BarraSuperior, BORDE_DEGRADE, BotonPrimario, EASE, Marco, Titular } from "@/components/funnel/ui";
-import { PRECIOS, fechaEn, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
+import { BatteryMedium, CircleCheck, ListChecks, Moon } from "lucide-react";
+import { Aparece, BarraSuperior, BORDE_DEGRADE, BotonPrimario, Cascada, EASE, Marco, Titular } from "@/components/funnel/ui";
+import { ENERGIA_ETIQUETA, PRECIOS, fechaEn, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
 import { registrar } from "@/lib/events";
 
 export function Contenido() {
   const params = useSearchParams();
   const reducir = useReducedMotion();
   const [plan, setPlan] = useState<Plan>(() => planDesdeTexto(params.get("plan")) ?? leerRespuestas().plan);
-  const [tarea] = useState(() => leerRespuestas().tarea);
+  const [{ tarea, energia }] = useState(() => {
+    const r = leerRespuestas();
+    return { tarea: r.tarea, energia: r.energia };
+  });
   const fechas = useMemo(() => ({ d5: fechaEn(5), d7: fechaEn(7) }), []);
 
   useEffect(() => {
@@ -34,9 +37,15 @@ export function Contenido() {
 
   const cobro = PRECIOS[plan];
   const nodos = [
-    { titulo: "Hoy: acceso completo", detalle: "3 tareas al día, IA que parte lo difícil y Sala de espera", activo: true },
-    { titulo: `Día 5 (${fechas.d5}): te avisamos`, detalle: "Un correo antes de cualquier cobro", activo: true },
-    { titulo: `Día 7 (${fechas.d7}): primer cobro`, detalle: `${cobro.cobro}${cobro.sufijo} · cancela antes y no pagas`, activo: false },
+    { titulo: "Hoy · acceso completo", detalle: "Pruebas todo gratis. No pagas nada hoy.", activo: true },
+    { titulo: `Día 5 · ${fechas.d5}`, detalle: "Te avisamos por correo antes de cualquier cobro.", activo: true },
+    { titulo: `Día 7 · ${fechas.d7}`, detalle: `Primer cobro: ${cobro.cobro}${cobro.sufijo}. Si cancelas antes, no pagas.`, activo: false },
+  ];
+
+  const beneficios = [
+    { Icono: BatteryMedium, texto: "Tu día según tu energía" },
+    { Icono: ListChecks, texto: "Lo difícil, en pasos de 2 minutos" },
+    { Icono: Moon, texto: "Lo pendiente descansa, sin rojo" },
   ];
 
   const pie = (
@@ -47,7 +56,7 @@ export function Contenido() {
       <p className="text-center text-lg leading-snug text-[var(--text-primary)]">
         Hoy no pagas nada. Primer cobro el {fechas.d7}: <strong className="tabular-nums">{cobro.cobro}{cobro.sufijo}</strong>
       </p>
-      <p className="text-center text-base text-[var(--text-secondary)]">Cancelas cuando quieras · Garantía de 7 días de Hotmart</p>
+      <p className="text-center text-base text-[var(--text-secondary)]">Cancelas cuando quieras · Si no te sirve, garantía de 7 días de Hotmart</p>
     </div>
   );
 
@@ -56,19 +65,34 @@ export function Contenido() {
       <BarraSuperior cerrarHref="/" />
       <Titular
         marcado="Guarda tu primer día y empieza [acento]sin culpa[/acento]"
-        sub={tarea ? `Tus 3 de hoy y «${tarea}» quedan guardados, sin lista en rojo.` : "Tus 3 de hoy se quedan guardados, sin la lista en rojo."}
+        sub={
+          tarea
+            ? `Tu día con energía ${energia ? ENERGIA_ETIQUETA[energia].toLowerCase() : "a tu medida"} y «${tarea}» quedan guardados.`
+            : "Tu día según tu energía se queda guardado."
+        }
         compacto
       />
 
-      <fieldset className="mt-4">
+      <Cascada className="mt-6 flex flex-col gap-2">
+        {beneficios.map(({ Icono, texto }) => (
+          <Aparece key={texto} className="flex items-center gap-3 text-lg leading-snug">
+            <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--chip-bg)] text-[var(--accent)]">
+              <Icono size={18} />
+            </span>
+            {texto}
+          </Aparece>
+        ))}
+      </Cascada>
+
+      <fieldset className="mt-6">
         <legend className="mb-2 text-base font-semibold uppercase tracking-widest text-[var(--text-secondary)]">Elige tu plan</legend>
-        <div role="radiogroup" aria-label="Plan" className="flex flex-col gap-3">
+        <Cascada role="radiogroup" label="Plan" className="flex flex-col gap-4">
           {(["mensual", "anual"] as Plan[]).map((p) => {
             const sel = plan === p;
             const d = PRECIOS[p];
             return (
+              <Aparece key={p}>
               <motion.button
-                key={p}
                 type="button"
                 role="radio"
                 aria-checked={sel}
@@ -76,12 +100,12 @@ export function Contenido() {
                 onClick={() => elegir(p)}
                 style={sel ? BORDE_DEGRADE : undefined}
                 className={`flex min-h-20 w-full items-center gap-3 rounded-[var(--radius-card)] border-2 px-4 py-3 text-left transition-colors duration-200 [touch-action:manipulation] ${
-                  sel ? "" : "border-[var(--surface-2)] bg-[var(--surface)]"
+                  sel ? "" : "border-[color-mix(in_oklab,var(--text-tertiary)_45%,var(--surface-2))] bg-[var(--surface)]"
                 }`}
               >
                 <span className="flex-1">
                   <span className="block text-xl font-semibold">{d.nombre}</span>
-                  <span className="block text-base text-[var(--text-secondary)]">{p === "mensual" ? "Se cobra cada mes" : "Un pago al año"}</span>
+                  <span className="block whitespace-nowrap text-base text-[var(--text-secondary)]">{p === "mensual" ? "Cada mes" : "Un pago al año"}</span>
                 </span>
                 <span className="whitespace-nowrap text-right text-3xl font-bold tabular-nums [font-family:var(--font-display)]">
                   {d.precio}
@@ -89,9 +113,10 @@ export function Contenido() {
                 </span>
                 <CircleCheck aria-hidden="true" size={24} color="var(--accent)" className={`shrink-0 ${sel ? "opacity-100" : "opacity-0"}`} />
               </motion.button>
+              </Aparece>
             );
           })}
-        </div>
+        </Cascada>
       </fieldset>
 
       <section aria-label="Cómo funciona tu prueba" className="mt-5 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
@@ -115,7 +140,7 @@ export function Contenido() {
         </ol>
       </section>
 
-      <Link href="/" className="mt-4 flex min-h-11 items-center justify-center text-lg text-[var(--text-secondary)] underline underline-offset-4">
+      <Link href="/" className="mt-6 flex min-h-11 items-center justify-center text-lg text-[var(--text-secondary)] underline underline-offset-4">
         Ahora no
       </Link>
     </Marco>

@@ -44,7 +44,7 @@ export function Agitacion({ titulo, frases, iconos, contraste, id }: AgitacionPr
         className="mx-auto max-w-[620px]"
       >
         {titulo && (
-          <motion.h2 variants={item} className="mb-6 text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <motion.h2 variants={item} className="mb-6 text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             {titulo}
           </motion.h2>
         )}
@@ -56,7 +56,7 @@ export function Agitacion({ titulo, frases, iconos, contraste, id }: AgitacionPr
               className="flex items-center gap-4 rounded-[var(--radius-card)] bg-[var(--bg)] p-4"
             >
               {iconos?.[i] && <IconChip icon={iconos[i]} tone="muted" />}
-              <p className="text-[17px] leading-snug text-[var(--text-secondary)]">
+              <p className="text-[14px] leading-snug text-[var(--text-secondary)]">
                 <MarkedCopy text={f} />
               </p>
             </motion.div>
@@ -69,14 +69,14 @@ export function Agitacion({ titulo, frases, iconos, contraste, id }: AgitacionPr
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                 {contraste.labelHoy}
               </p>
-              <p className="mt-2 text-[15px] leading-snug text-[var(--text-primary)]">{contraste.hoy}</p>
+              <p className="mt-2 text-[13px] leading-snug text-[var(--text-primary)]">{contraste.hoy}</p>
             </div>
             {/* "si nada cambia": más apagado/frío — el peso lo pone el copy, no el rojo */}
             <div className="rounded-[var(--radius-card)] bg-[var(--surface-2)] p-5">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--text-tertiary)]">
                 {contraste.labelFuturo}
               </p>
-              <p className="mt-2 text-[15px] leading-snug text-[var(--text-secondary)]">{contraste.futuro}</p>
+              <p className="mt-2 text-[13px] leading-snug text-[var(--text-secondary)]">{contraste.futuro}</p>
             </div>
           </motion.div>
         )}

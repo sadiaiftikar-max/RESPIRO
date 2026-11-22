@@ -48,14 +48,14 @@ export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = Shi
               >
                 <Icono size={32} strokeWidth={1.8} color="var(--accent)" aria-hidden="true" />
               </span>
-              <h2 className="text-balance text-[22px] font-bold leading-tight [font-family:var(--font-display)]">
+              <h2 className="text-balance text-[19px] font-bold leading-tight [font-family:var(--font-display)]">
                 <Accent>{nombre}</Accent>
               </h2>
-              <p className="max-w-[44ch] text-[15px] leading-[1.6] text-[var(--text-secondary)]">
+              <p className="max-w-[44ch] text-[13px] leading-[1.6] text-[var(--text-secondary)]">
                 <MarkedCopy text={condicionMarked} />
               </p>
               {pisoLegal && (
-                <p className="flex items-center gap-1.5 text-[13px] text-[var(--text-tertiary)]">
+                <p className="flex items-center gap-1.5 text-[12px] text-[var(--text-tertiary)]">
                   <Lock size={14} aria-hidden="true" />
                   {pisoLegal}
                 </p>

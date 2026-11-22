@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "../components/landing/tokens.css";
 
+/* Escala de texto para DM Sans (más alta de x que la Cormorant con la que se dimensionó todo): ~85% de la escala por defecto. */
+@theme {
+  --text-sm: 0.75rem;
+  --text-base: 0.875rem;
+  --text-lg: 0.9375rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.9375rem;
+}
+
 @keyframes respiro {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.03); }

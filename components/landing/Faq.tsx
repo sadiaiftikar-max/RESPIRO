@@ -52,7 +52,7 @@ export function Faq({ kicker = 'PREGUNTAS', titulo = 'Lo que quizá te estás pr
       >
         <motion.div variants={item} className="mb-8">
           <Kicker>{kicker}</Kicker>
-          <h2 className="text-balance text-[30px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[40px]">
+          <h2 className="text-balance text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[34px]">
             {titulo}
           </h2>
         </motion.div>
@@ -76,7 +76,7 @@ export function Faq({ kicker = 'PREGUNTAS', titulo = 'Lo que quizá te estás pr
                   onClick={() => setAbierto(estaAbierto ? null : i)}
                   className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left [touch-action:manipulation]"
                 >
-                  <span className="flex items-center gap-3 text-[16px] font-semibold text-[var(--text-primary)]">
+                  <span className="flex items-center gap-3 text-[14px] font-semibold text-[var(--text-primary)]">
                     {it.icon && <it.icon size={20} strokeWidth={2} color="var(--accent)" aria-hidden="true" className="shrink-0" />}
                     {it.pregunta}
                   </span>
@@ -96,7 +96,7 @@ export function Faq({ kicker = 'PREGUNTAS', titulo = 'Lo que quizá te estás pr
                   transition={{ duration: reduce ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 pr-9 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                  <p className="pb-5 pr-9 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     <MarkedCopy text={it.respuestaMarked} />
                   </p>
                 </motion.div>
