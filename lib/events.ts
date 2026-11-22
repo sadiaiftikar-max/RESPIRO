@@ -12,6 +12,7 @@ export type EventoFunnel =
   | "plan_elegido"
   | "checkout_iniciado"
   | "login_enlace_solicitado"
+  | "login_completado"
   | "app_checkin_hecho"
   | "app_tarea_hecha"
   | "app_desglose_pedido"

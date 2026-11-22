@@ -1,6 +1,8 @@
-// Estado de la app interna (Hoy, Sala de espera, Semana, Perfil). Vive en el navegador hasta la Sesión 6,
-// cuando pasa a Supabase con RLS por usuario. El modelo ya es el definitivo (ver ESTADO.md → Decisiones técnicas):
-// tasks (estado hoy | espera | hecha), checkins (energía por día), nunca se borra: solo se archiva.
+// Estado de la app interna (Hoy, Sala de espera, Semana, Perfil). Dos modos:
+//  - "nube": persona con cuenta. Los datos viven en Supabase (con RLS por usuario) y este módulo es su caché instantánea:
+//    la pantalla responde al momento y los cambios se envían a la base en segundo plano (lib/nube.ts).
+//  - "demo": sin cuenta (?demo=1). Datos de ejemplo en este dispositivo; no se envía nada a ningún sitio.
+// El modelo (tareas con estado hoy | espera | hecha, y un resumen por día) nunca borra lo que la persona trabajó.
 //
 // Reglas de producto que este módulo hace cumplir:
 //  - Nunca rojo ni contadores de castigo: lo que no se hace pasa solo a la Sala de espera, sin marcas.
@@ -8,9 +10,12 @@
 //  - Los "días de respiro" solo suben: no hay racha que se rompa.
 
 import { useSyncExternalStore } from "react";
-import { leerRespuestas, type Energia, type Momento } from "@/lib/funnel";
+import { AuthError } from "@supabase/supabase-js";
+import { guardarRespuestas, leerRespuestas, type Energia, type Momento } from "@/lib/funnel";
 import { pasosPara } from "@/lib/pasos";
 import { registrar } from "@/lib/events";
+import { supabaseNavegador } from "@/lib/supabase/cliente";
+import { cargarNube, crearSincronizador, instantanea, remotoDesdeCarga, type CargaNube, type Sincronizador } from "@/lib/nube";
 
 export interface Paso {
   t: string;
@@ -209,8 +214,19 @@ function normalizar(e: EstadoApp): EstadoApp {
 let crudoAnterior: string | null | undefined;
 let cache: EstadoApp | null = null;
 const oyentes = new Set<() => void>();
+let modo: "demo" | "nube" | null = null;
 
+/** Lo que ven las pantallas: null mientras no hay datos (sin sesión, cargando o error). */
+function instantaneaApp(): EstadoApp | null {
+  return modo === "demo" ? leerDemo() : modo === "nube" ? cache : null;
+}
+
+/** Para las acciones (solo se llaman con datos ya cargados). */
 function leer(): EstadoApp {
+  return instantaneaApp() as EstadoApp;
+}
+
+function leerDemo(): EstadoApp {
   let crudo: string | null = null;
   try {
     crudo = localStorage.getItem(CLAVE);
@@ -233,13 +249,19 @@ function leer(): EstadoApp {
 }
 
 function escribir(nuevo: EstadoApp) {
+  if (!modo) return;
   cache = nuevo;
-  try {
-    const crudo = JSON.stringify(nuevo);
-    localStorage.setItem(CLAVE, crudo);
-    crudoAnterior = crudo;
-  } catch {
-    // sin almacenamiento: la app sigue funcionando en memoria
+  if (modo === "demo") {
+    try {
+      const crudo = JSON.stringify(nuevo);
+      localStorage.setItem(CLAVE, crudo);
+      crudoAnterior = crudo;
+    } catch {
+      // sin almacenamiento: la app sigue funcionando en memoria
+    }
+  } else {
+    espejar(nuevo);
+    sincro?.programar();
   }
   oyentes.forEach((f) => f());
 }
@@ -257,7 +279,258 @@ function suscribir(f: () => void) {
 }
 
 export function useApp(): EstadoApp | null {
-  return useSyncExternalStore(suscribir, leer, () => null);
+  return useSyncExternalStore(suscribir, instantaneaApp, () => null);
+}
+
+/* ---------------- sesión: demo, cuenta en la nube, o fuera ---------------- */
+
+export type Sesion = { fase: "cargando" } | { fase: "demo" } | { fase: "nube"; correo: string } | { fase: "fuera" } | { fase: "error" };
+
+const CARGANDO: Sesion = { fase: "cargando" };
+const CLAVE_DEMO = "respiro:demo";
+let sesion: Sesion = CARGANDO;
+let iniciando: Promise<void> | null = null;
+let sincro: Sincronizador | null = null;
+let uidActual: string | null = null;
+let enganchado = false;
+
+export function useSesion(): Sesion {
+  return useSyncExternalStore(suscribir, () => sesion, () => CARGANDO);
+}
+
+const avisar = () => oyentes.forEach((f) => f());
+
+function ponerSesion(s: Sesion) {
+  sesion = s;
+  avisar();
+}
+
+/** ¿Se abrió la app en modo demostración? (?demo=1 o ?qa=1; se recuerda mientras dure la pestaña) */
+function esDemo(): boolean {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("demo") === "1" || q.get("qa") === "1") {
+      sessionStorage.setItem(CLAVE_DEMO, "1");
+      return true;
+    }
+    return sessionStorage.getItem(CLAVE_DEMO) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function salirDeDemo() {
+  try {
+    sessionStorage.removeItem(CLAVE_DEMO);
+  } catch {
+    // nada que quitar
+  }
+}
+
+/** Copia de seguridad en el dispositivo mientras hay cambios sin enviar (por si se cierra la pestaña sin conexión). */
+const claveEspejo = (uid: string) => `respiro:nube:${uid}`;
+function espejar(e: EstadoApp) {
+  if (!uidActual) return;
+  try {
+    localStorage.setItem(claveEspejo(uidActual), JSON.stringify(e));
+  } catch {
+    // sin almacenamiento: los cambios siguen yendo a la nube
+  }
+}
+function quitarEspejo(uid: string) {
+  try {
+    localStorage.removeItem(claveEspejo(uid));
+  } catch {
+    // nada que quitar
+  }
+}
+function leerEspejo(uid: string): EstadoApp | null {
+  try {
+    const crudo = localStorage.getItem(claveEspejo(uid));
+    if (!crudo) return null;
+    const e = JSON.parse(crudo) as EstadoApp;
+    return e.v === 1 && Array.isArray(e.tareas) ? e : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Una cuenta nueva empieza vacía, con la tarea que la persona escribió en el recorrido de inicio (nunca datos de ejemplo). */
+function estadoNuevo(c: CargaNube, hoy: string): EstadoApp {
+  const r = leerRespuestas();
+  const tareas: Tarea[] = [];
+  if (r.tarea.trim()) {
+    const conPasos = r.pasos && r.pasos.length === 3;
+    tareas.push({
+      id: crypto.randomUUID(),
+      titulo: r.tarea.trim().slice(0, 200),
+      esfuerzo: "media",
+      min: 30,
+      estado: "hoy",
+      guardada: hoy,
+      pasos: (conPasos ? r.pasos! : pasosPara(r.tarea).pasos).map((t) => ({ t, hecho: false })),
+      variante: 0,
+      origenPasos: conPasos ? (r.pasosOrigen ?? undefined) : undefined,
+    });
+  }
+  const e: EstadoApp = {
+    v: 1,
+    hoy,
+    energiaHoy: r.energia,
+    elegidas: [],
+    cerrado: false,
+    tareas,
+    hist: [],
+    diasRespiro: 0,
+    iaHoy: c.iaHoy,
+    momento: r.momento ?? c.perfil.momento,
+    contado: null,
+  };
+  if (e.energiaHoy) e.elegidas = elegirPara(e, e.energiaHoy, []);
+  // lo del recorrido ya pasó a la cuenta: no se vuelve a usar con otra cuenta en este navegador
+  guardarRespuestas({ tarea: "", pasos: null, pasosOrigen: null });
+  return e;
+}
+
+/** El estado que se muestra, a partir de lo guardado en la nube. Si empezó un día nuevo, lo pendiente pasa solo a la Sala de espera. */
+function estadoDesdeNube(c: CargaNube, hoy: string): EstadoApp {
+  if (!c.hayFilas) return estadoNuevo(c, hoy);
+  const ultimo = c.hist.length ? c.hist[c.hist.length - 1].fecha : null;
+  const dia = c.diaHoy;
+  const tareas = dia ? c.tareas : c.tareas.map((t) => (t.estado === "hoy" ? { ...t, estado: "espera" as const, guardada: ultimo ?? t.guardada } : t));
+  const elegidas = (dia?.elegidas ?? []).filter((id) => tareas.some((t) => t.id === id));
+  return {
+    v: 1,
+    hoy,
+    energiaHoy: dia?.energia ?? null,
+    elegidas,
+    cerrado: dia?.cerrado ?? false,
+    tareas,
+    hist: c.hist,
+    diasRespiro: c.perfil.diasRespiro,
+    iaHoy: c.iaHoy,
+    momento: c.perfil.momento,
+    contado: c.perfil.contado,
+  };
+}
+
+async function cargarEnNube(uid: string, correo: string) {
+  const sb = supabaseNavegador();
+  const hoy = iso(new Date());
+  const c = await cargarNube(sb, uid, hoy, sumarDias(hoy, -60));
+  const espejo = leerEspejo(uid);
+  // si quedaron cambios sin enviar en este dispositivo, mandan ellos (son más recientes que lo guardado)
+  const estado = espejo ? normalizar({ ...espejo, contado: espejo.contado ?? null, iaHoy: c.iaHoy }) : estadoDesdeNube(c, hoy);
+
+  sincro?.parar();
+  uidActual = uid;
+  cache = estado;
+  modo = "nube";
+  sincro = crearSincronizador({
+    sb,
+    remoto: remotoDesdeCarga(uid, c, hoy),
+    obtener: () => {
+      const e = cache as EstadoApp;
+      return instantanea(uid, e, { hechas: hechasHoy(e), pasos: pasosHoy(e) });
+    },
+    alCambiarEstado: (s) => {
+      if (s === "al-dia" && sincro && !sincro.hayPendiente()) quitarEspejo(uid);
+    },
+  });
+  sincro.programar(0); // envía lo que cambió al abrir (día nuevo, cuenta nueva, cambios sin enviar)
+
+  if (!enganchado) {
+    enganchado = true;
+    const empujar = () => sincro?.programar(0);
+    window.addEventListener("online", empujar);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") empujar();
+    });
+    // Si la sesión se cierra en otra pestaña o caduca, esta vuelve a pedir el acceso.
+    supabaseNavegador().auth.onAuthStateChange((evento) => {
+      if (evento === "SIGNED_OUT" && modo === "nube") {
+        sincro?.parar();
+        sincro = null;
+        modo = null;
+        cache = null;
+        uidActual = null;
+        iniciando = null;
+        ponerSesion({ fase: "fuera" });
+      }
+    });
+  }
+  ponerSesion({ fase: "nube", correo });
+}
+
+/** Decide en qué modo está la app (demo / cuenta / fuera) y carga los datos. Se puede llamar muchas veces. */
+export function iniciarSesion(): Promise<void> {
+  iniciando ??= (async () => {
+    if (esDemo()) {
+      modo = "demo";
+      ponerSesion({ fase: "demo" });
+      return;
+    }
+    try {
+      const sb = supabaseNavegador();
+      const {
+        data: { session },
+      } = await sb.auth.getSession();
+      if (!session) return ponerSesion({ fase: "fuera" });
+      const { data, error } = await sb.auth.getUser();
+      if (error) {
+        const estado = error instanceof AuthError ? (error.status ?? 0) : 0;
+        if (estado >= 400 && estado < 500) return ponerSesion({ fase: "fuera" });
+        throw error;
+      }
+      await cargarEnNube(data.user.id, data.user.email ?? "");
+    } catch {
+      iniciando = null;
+      ponerSesion({ fase: "error" });
+    }
+  })();
+  return iniciando;
+}
+
+export function reintentarSesion() {
+  iniciando = null;
+  ponerSesion(CARGANDO);
+  void iniciarSesion();
+}
+
+/** Cierra la sesión: primero envía lo que falte; si no se pudo, los cambios quedan guardados en este dispositivo. */
+export async function cerrarSesion() {
+  try {
+    await sincro?.vaciar();
+  } catch {
+    // los cambios sin enviar se quedan en la copia del dispositivo
+  }
+  sincro?.parar();
+  try {
+    await supabaseNavegador().auth.signOut();
+  } catch {
+    // aunque falle la red, la sesión local se limpia abajo
+  }
+  salirDeDemo();
+  sincro = null;
+  modo = null;
+  cache = null;
+  uidActual = null;
+  iniciando = null;
+  ponerSesion({ fase: "fuera" });
+}
+
+/** Vuelve a leer cuántas partidas de IA lleva hoy (la cuenta la lleva la base de datos, no el navegador). */
+export async function refrescarUsoIA() {
+  if (modo !== "nube" || !cache) return;
+  try {
+    const { data } = await supabaseNavegador().from("uso_ia").select("llamadas").eq("dia", cache.hoy).maybeSingle();
+    if (modo === "nube" && cache) {
+      cache = { ...cache, iaHoy: data?.llamadas ?? 0 };
+      avisar();
+    }
+  } catch {
+    // se queda con el conteo local
+  }
 }
 
 function cambiar(fn: (e: EstadoApp) => EstadoApp) {
@@ -413,10 +686,11 @@ export const acciones = {
       ),
     }));
     registrar("app_desglose_pedido", { otros, origen });
+    void refrescarUsoIA(); // la cuenta de hoy la lleva la base de datos: se vuelve a leer (también si el servidor dijo "límite")
   },
   /** Captura sin fricción: si cabe hoy con tu energía entra a Hoy; si no, queda guardada en la Sala de espera. */
   crear(titulo: string): { donde: "hoy" | "espera"; id: string } {
-    const id = `t${Date.now().toString(36)}`;
+    const id = crypto.randomUUID();
     const e = leer();
     const cabe = !e.cerrado && !!e.energiaHoy && e.elegidas.length < CUPO[e.energiaHoy];
     cambiar((s) => ({
@@ -470,6 +744,7 @@ export const acciones = {
     cambiar((e) => ({ ...e, momento: m }));
   },
   reiniciarDemo() {
+    if (modo !== "demo") return; // solo existe en la demostración: una cuenta real nunca se reinicia
     try {
       localStorage.removeItem(CLAVE);
     } catch {

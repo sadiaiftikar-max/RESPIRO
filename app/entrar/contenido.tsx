@@ -1,27 +1,36 @@
 "use client";
 
 // ENTRADA (login/registro): el último paso del funnel, después del paywall (50 §E).
-// Método primario: enlace de acceso por correo, sin contraseñas (26). Estados: reposo, enviando, enviado, error.
-// MODO DEMOSTRACIÓN: todavía no se envían correos ni se crea cuenta; el aviso se quita al conectar Supabase (Sesión 6).
+// Método primario: correo con enlace de un solo uso Y código de 6 dígitos, sin contraseñas (26).
+// El código existe porque el enlace solo funciona si se abre en el mismo navegador donde se pidió: con el código se entra donde empezaste.
+// Estados: reposo, enviando, enviado (con código), verificando, error de correo, error de envío, límite, código incorrecto.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
-import { Loader2, MailCheck, Info } from "lucide-react";
+import { Loader2, MailCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Isotipo";
 import { BarraSuperior, BORDE_DEGRADE, BotonPrimario, BotonSecundario, Marco, Titular } from "@/components/funnel/ui";
 import { Amanecer } from "@/components/landing/Ilustraciones";
 import { PRECIOS, guardarRespuestas, leerRespuestas, planDesdeTexto, type Plan } from "@/lib/funnel";
 import { registrar } from "@/lib/events";
+import { salirDeDemo } from "@/lib/app-store";
+import { supabaseNavegador } from "@/lib/supabase/cliente";
 
-type Estado = "reposo" | "enviando" | "enviado" | "error";
 const ES_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ES_CODIGO = /^\d{6,8}$/;
+const CLASE_INPUT =
+  "mt-2 h-14 w-full rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-xl outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] aria-[invalid=true]:border-[var(--aviso)]";
 
 export function Contenido() {
+  const router = useRouter();
   const params = useSearchParams();
   const [correo, setCorreo] = useState("");
-  const [estado, setEstado] = useState<Estado>("reposo");
+  const [codigo, setCodigo] = useState("");
+  const [enviado, setEnviado] = useState(false);
+  const [trabajando, setTrabajando] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(params.get("error") === "enlace" ? "Ese enlace no se pudo abrir aquí. Pide uno nuevo y ábrelo en el mismo navegador, o escribe el código del correo." : null);
   const [plan] = useState<Plan>(() => planDesdeTexto(params.get("plan")) ?? leerRespuestas().plan);
   const [espera, setEspera] = useState(0);
 
@@ -29,24 +38,68 @@ export function Contenido() {
     guardarRespuestas({ plan });
   }, [plan]);
 
+  // Si ya hay una sesión abierta, no hace falta volver a entrar.
+  useEffect(() => {
+    let vivo = true;
+    supabaseNavegador()
+      .auth.getSession()
+      .then(({ data }) => {
+        if (vivo && data.session) router.replace("/app");
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [router]);
+
   useEffect(() => {
     if (espera <= 0) return;
     const t = setTimeout(() => setEspera((e) => e - 1), 1000);
     return () => clearTimeout(t);
   }, [espera]);
 
-  function enviar() {
-    if (estado === "enviando") return;
-    if (!ES_CORREO.test(correo.trim())) {
-      setEstado("error");
+  async function enviar() {
+    if (trabajando) return;
+    const email = correo.trim();
+    if (!ES_CORREO.test(email)) {
+      setAviso("Ese correo parece incompleto. Ejemplo: tu@correo.com");
       return;
     }
-    setEstado("enviando");
+    setAviso(null);
+    setTrabajando(true);
     registrar("login_enlace_solicitado", { plan });
-    setTimeout(() => {
-      setEstado("enviado");
-      setEspera(60);
-    }, 900);
+    const { error } = await supabaseNavegador().auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback`, shouldCreateUser: true },
+    });
+    setTrabajando(false);
+    if (error) {
+      const limite = error.status === 429 || /rate|seconds|after/i.test(error.message);
+      setAviso(limite ? "Pediste varios correos seguidos. Espera un minuto y vuelve a intentarlo." : "No pudimos enviar el correo. Revisa tu conexión y vuelve a intentarlo.");
+      return;
+    }
+    setEnviado(true);
+    setEspera(60);
+  }
+
+  async function entrarConCodigo() {
+    if (trabajando) return;
+    const token = codigo.replace(/\s/g, "");
+    if (!ES_CODIGO.test(token)) {
+      setAviso("El código tiene 6 números. Escríbelo tal como llegó al correo.");
+      return;
+    }
+    setAviso(null);
+    setTrabajando(true);
+    const { error } = await supabaseNavegador().auth.verifyOtp({ email: correo.trim(), token, type: "email" });
+    if (error) {
+      setTrabajando(false);
+      setAviso("Ese código no es correcto o ya caducó. Revisa el correo o pide uno nuevo.");
+      return;
+    }
+    salirDeDemo();
+    registrar("login_completado", { plan });
+    router.replace("/app");
   }
 
   const d = PRECIOS[plan];
@@ -58,39 +111,79 @@ export function Contenido() {
         <Logo alto={30} />
       </Link>
 
-      {estado === "enviado" ? (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="flex flex-1 flex-col">
+      {enviado ? (
+        <motion.form
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            void entrarConCodigo();
+          }}
+          noValidate
+          className="flex flex-1 flex-col"
+        >
           <div className="mt-8 flex size-16 items-center justify-center rounded-full bg-[var(--chip-bg)]">
             <MailCheck size={32} color="var(--accent)" aria-hidden="true" />
           </div>
-          <Titular marcado="Revisa tu [acento]correo[/acento]" sub={`Te enviamos el enlace a ${correo.trim()}. Ábrelo desde este dispositivo para entrar.`} />
+          <Titular marcado="Revisa tu [acento]correo[/acento]" sub={`Te enviamos un enlace y un código a ${correo.trim()}.`} />
+          <p className="mt-4 text-xl leading-snug text-[var(--text-secondary)]">Abre el enlace desde este mismo navegador, o escribe aquí el código del correo.</p>
+
+          <div className="mt-6 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
+            <label htmlFor="codigo" className="block text-lg font-semibold">
+              Código del correo
+            </label>
+            <input
+              id="codigo"
+              name="codigo"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={9}
+              value={codigo}
+              onChange={(e) => {
+                setCodigo(e.target.value.replace(/[^\d\s]/g, ""));
+                setAviso(null);
+              }}
+              aria-invalid={aviso !== null}
+              aria-describedby="aviso-entrar"
+              placeholder="123456"
+              className={`${CLASE_INPUT} tracking-[0.3em] tabular-nums`}
+            />
+            <p id="aviso-entrar" role={aviso ? "alert" : undefined} className="mt-2 min-h-8 text-base leading-snug text-[var(--aviso)]">
+              {aviso ?? ""}
+            </p>
+            <BotonPrimario onClick={() => void entrarConCodigo()} deshabilitado={trabajando}>
+              {trabajando ? (
+                <>
+                  <Loader2 size={22} className="animate-spin" aria-hidden="true" /> Entrando…
+                </>
+              ) : (
+                "Entrar"
+              )}
+            </BotonPrimario>
+          </div>
+
           <p className="mt-6 text-base text-[var(--text-secondary)]">Si no lo ves, mira en spam o en promociones.</p>
           <button
             type="button"
-            onClick={() => setEstado("reposo")}
+            onClick={() => {
+              setEnviado(false);
+              setCodigo("");
+              setAviso(null);
+            }}
             className="mt-2 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4"
           >
             Usar otro correo
           </button>
           <button
             type="button"
-            disabled={espera > 0}
-            onClick={() => {
-              setEstado("enviando");
-              setTimeout(() => {
-                setEstado("enviado");
-                setEspera(60);
-              }, 700);
-            }}
-            className="mt-6 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 disabled:text-[var(--text-tertiary)] disabled:no-underline"
+            disabled={espera > 0 || trabajando}
+            onClick={() => void enviar()}
+            className="mt-2 flex min-h-11 w-fit items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 disabled:text-[var(--text-tertiary)] disabled:no-underline"
           >
-            {espera > 0 ? `Reenviar en ${espera}s` : "Reenviar enlace"}
+            {espera > 0 ? `Reenviar en ${espera}s` : "Reenviar correo"}
           </button>
-          <Aviso />
-          <div className="mt-auto pt-6">
-            <BotonPrimario href="/app">Entrar a la app (demostración)</BotonPrimario>
-          </div>
-        </motion.div>
+        </motion.form>
       ) : (
         <motion.form
           initial={{ opacity: 0, y: 12 }}
@@ -98,7 +191,7 @@ export function Contenido() {
           transition={{ duration: 0.3 }}
           onSubmit={(e) => {
             e.preventDefault();
-            enviar();
+            void enviar();
           }}
           noValidate
           className="flex flex-1 flex-col"
@@ -112,63 +205,58 @@ export function Contenido() {
           </p>
 
           <div className="mt-6 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
-          <label htmlFor="correo" className="block text-lg font-semibold">
-            Tu correo
-          </label>
-          <input
-            id="correo"
-            name="correo"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            autoFocus
-            value={correo}
-            onChange={(e) => {
-              setCorreo(e.target.value);
-              if (estado === "error") setEstado("reposo");
-            }}
-            aria-invalid={estado === "error"}
-            aria-describedby={estado === "error" ? "error-correo" : undefined}
-            placeholder="tu@correo.com"
-            className="mt-2 h-14 w-full rounded-[var(--radius-button)] border border-[var(--text-tertiary)] bg-[var(--surface)] px-4 text-xl outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] aria-[invalid=true]:border-[var(--aviso)]"
-          />
-          <p id="error-correo" role={estado === "error" ? "alert" : undefined} className="mt-2 min-h-8 text-base leading-snug text-[var(--aviso)]">
-            {estado === "error" ? "Ese correo parece incompleto. Ejemplo: tu@correo.com" : ""}
-          </p>
+            <label htmlFor="correo" className="block text-lg font-semibold">
+              Tu correo
+            </label>
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoFocus
+              value={correo}
+              onChange={(e) => {
+                setCorreo(e.target.value);
+                setAviso(null);
+              }}
+              aria-invalid={aviso !== null}
+              aria-describedby="aviso-entrar"
+              placeholder="tu@correo.com"
+              className={CLASE_INPUT}
+            />
+            <p id="aviso-entrar" role={aviso ? "alert" : undefined} className="mt-2 min-h-8 text-base leading-snug text-[var(--aviso)]">
+              {aviso ?? ""}
+            </p>
 
-          <div className="flex flex-col gap-4">
-            <BotonPrimario onClick={enviar} deshabilitado={estado === "enviando"}>
-              {estado === "enviando" ? (
-                <>
-                  <Loader2 size={22} className="animate-spin" aria-hidden="true" /> Enviando…
-                </>
-              ) : (
-                "Enviarme mi enlace de acceso"
-              )}
-            </BotonPrimario>
-            <BotonSecundario pronto>Google · pronto</BotonSecundario>
-          </div>
+            <div className="flex flex-col gap-4">
+              <BotonPrimario onClick={() => void enviar()} deshabilitado={trabajando}>
+                {trabajando ? (
+                  <>
+                    <Loader2 size={22} className="animate-spin" aria-hidden="true" /> Enviando…
+                  </>
+                ) : (
+                  "Enviarme mi acceso"
+                )}
+              </BotonPrimario>
+              <BotonSecundario pronto>Google · pronto</BotonSecundario>
+            </div>
 
-          <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
-          <p className="mt-2 text-center text-sm text-[var(--text-tertiary)]">
-            Al continuar aceptas los <Link href="/terminos" className="underline underline-offset-4">Términos</Link> y la{" "}
-            <Link href="/privacidad" className="underline underline-offset-4">Política de Privacidad</Link>.
-          </p>
+            <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso y un código.</p>
+            <p className="mt-2 text-center text-sm text-[var(--text-tertiary)]">
+              Al continuar aceptas los{" "}
+              <Link href="/terminos" className="underline underline-offset-4">
+                Términos
+              </Link>{" "}
+              y la{" "}
+              <Link href="/privacidad" className="underline underline-offset-4">
+                Política de Privacidad
+              </Link>
+              .
+            </p>
           </div>
-          <Aviso />
         </motion.form>
       )}
     </Marco>
-  );
-}
-
-function Aviso() {
-  return (
-    <p className="mt-6 flex items-start gap-2 rounded-[var(--radius-button)] border border-dashed border-[var(--text-tertiary)] p-3 text-base text-[var(--text-secondary)]">
-      <Info size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
-      <span>
-        <strong className="text-[var(--text-primary)]">Modo demostración:</strong> todavía no se envían correos ni se crea tu cuenta. Es solo para ver cómo será.
-      </span>
-    </p>
   );
 }

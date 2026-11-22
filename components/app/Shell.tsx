@@ -5,13 +5,14 @@
 // mientras el contenido de cada pantalla entra con su propia animación (app/app/template.tsx).
 // Las pantallas mandan su botón principal y sus avisos a una "ranura" flotante encima de la barra (portal).
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { CalendarDays, House, Inbox, User } from "lucide-react";
 import { Celebracion } from "@/components/app/Celebracion";
 import { Saludo } from "@/components/app/Saludo";
+import { iniciarSesion, reintentarSesion, useSesion } from "@/lib/app-store";
 
 const MLink = motion.create(Link);
 const PieSlot = createContext<HTMLElement | null>(null);
@@ -66,13 +67,37 @@ function BarraFlotante({ ruta }: { ruta: string }) {
 
 export function ShellApp({ children }: { children: ReactNode }) {
   const ruta = usePathname();
+  const router = useRouter();
+  const sesion = useSesion();
   const [ranura, setRanura] = useState<HTMLDivElement | null>(null);
   const conBarra = SECCIONES.some((s) => s.href === ruta);
+
+  // Decide si es demostración o una cuenta, y carga los datos. Sin cuenta ni demostración, se pide entrar.
+  useEffect(() => {
+    void iniciarSesion();
+  }, []);
+  useEffect(() => {
+    if (sesion.fase === "fuera") router.replace("/entrar");
+  }, [sesion.fase, router]);
 
   return (
     <PieSlot.Provider value={ranura}>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 text-[var(--text-primary)] [font-family:var(--font-body)]">
-        <div className="flex flex-1 flex-col pb-6">{children}</div>
+        {sesion.fase === "error" ? (
+          <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+            <p className="text-2xl font-semibold leading-snug [font-family:var(--font-display)]">No pudimos abrir tus datos</p>
+            <p className="text-xl leading-snug text-[var(--text-secondary)]">Revisa tu conexión y vuelve a intentarlo. No se ha perdido nada.</p>
+            <button
+              type="button"
+              onClick={reintentarSesion}
+              className="mt-2 flex min-h-14 items-center rounded-full bg-[var(--accent)] px-8 text-xl font-semibold text-[var(--bg)] shadow-[var(--brillo-boton)] [touch-action:manipulation]"
+            >
+              Reintentar
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col pb-6">{children}</div>
+        )}
         <div className="pointer-events-none sticky bottom-0 z-30 -mx-4 bg-[linear-gradient(to_top,var(--bg)_55%,transparent)] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-8 [&>*]:pointer-events-auto">
           <div ref={setRanura} className="flex flex-col gap-3 pb-3 empty:hidden" />
           {conBarra && <BarraFlotante ruta={ruta} />}

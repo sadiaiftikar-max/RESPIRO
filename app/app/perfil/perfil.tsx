@@ -9,7 +9,7 @@ import { Briefcase, Info, Sparkles, Sun, Sunrise } from "lucide-react";
 import { BORDE_DEGRADE } from "@/components/funnel/ui";
 import { Brote } from "@/components/landing/Ilustraciones";
 import { AppMarco, EsqueletoApp } from "@/components/app/ui";
-import { acciones, LIMITE_IA_DIA, useApp } from "@/lib/app-store";
+import { acciones, cerrarSesion, LIMITE_IA_DIA, useApp, useSesion } from "@/lib/app-store";
 import { fechaEn, leerRespuestas, PRECIOS, type Momento } from "@/lib/funnel";
 
 const AVISOS: { id: Momento; titulo: string; Icono: typeof Sun }[] = [
@@ -20,8 +20,11 @@ const AVISOS: { id: Momento; titulo: string; Icono: typeof Sun }[] = [
 
 export function Perfil() {
   const e = useApp();
+  const sesion = useSesion();
   const [confirmar, setConfirmar] = useState(false);
+  const [saliendo, setSaliendo] = useState(false);
   if (!e) return <EsqueletoApp />;
+  const demo = sesion.fase === "demo";
 
   const plan = PRECIOS[leerRespuestas().plan];
   const uso = Math.min(e.iaHoy, LIMITE_IA_DIA);
@@ -33,12 +36,20 @@ export function Perfil() {
         <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight [font-family:var(--font-display)]">Tu cuenta</h1>
       </header>
 
-      <p className="mt-6 flex items-start gap-2 rounded-[var(--radius-button)] border border-dashed border-[var(--text-tertiary)] p-3 text-base text-[var(--text-secondary)]">
-        <Info size={20} aria-hidden="true" className="mt-1 shrink-0" />
-        <span>
-          <strong className="text-[var(--text-primary)]">Modo demostración:</strong> tus datos viven solo en este dispositivo. La cuenta y el pago reales se conectan en la próxima etapa.
-        </span>
-      </p>
+      {demo ? (
+        <p className="mt-6 flex items-start gap-2 rounded-[var(--radius-button)] border border-dashed border-[var(--text-tertiary)] p-3 text-base text-[var(--text-secondary)]">
+          <Info size={20} aria-hidden="true" className="mt-1 shrink-0" />
+          <span>
+            <strong className="text-[var(--text-primary)]">Modo demostración:</strong> son datos de ejemplo y viven solo en este dispositivo. Nada se guarda en tu cuenta.
+          </span>
+        </p>
+      ) : (
+        sesion.fase === "nube" && (
+          <p className="mt-6 text-center text-lg text-[var(--text-secondary)]">
+            Sesión iniciada con <strong className="break-all text-[var(--text-primary)]">{sesion.correo}</strong>
+          </p>
+        )
+      )}
 
       <section aria-label="Tu plan" className="mt-6 rounded-[var(--radius-card)] p-5 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
         <p className="w-fit rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)]">Prueba gratis · plan {plan.nombre.toLowerCase()}</p>
@@ -89,19 +100,32 @@ export function Perfil() {
         <p className="text-xl leading-snug">
           <strong>Nada se borra.</strong> Lo que no haces descansa en tu Sala de espera y lo puedes traer de vuelta cuando quieras.
         </p>
+        {demo && (
+          <button
+            type="button"
+            onClick={() => {
+              if (!confirmar) {
+                setConfirmar(true);
+                return;
+              }
+              acciones.reiniciarDemo();
+              setConfirmar(false);
+            }}
+            className="mt-2 flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 [touch-action:manipulation]"
+          >
+            {confirmar ? "Toca de nuevo para confirmar" : "Volver a los datos de ejemplo"}
+          </button>
+        )}
         <button
           type="button"
+          disabled={saliendo}
           onClick={() => {
-            if (!confirmar) {
-              setConfirmar(true);
-              return;
-            }
-            acciones.reiniciarDemo();
-            setConfirmar(false);
+            setSaliendo(true);
+            void cerrarSesion();
           }}
-          className="mt-2 flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 [touch-action:manipulation]"
+          className="mt-2 flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4 disabled:text-[var(--text-tertiary)] disabled:no-underline [touch-action:manipulation]"
         >
-          {confirmar ? "Toca de nuevo para confirmar" : "Volver a los datos de ejemplo"}
+          {saliendo ? "Cerrando sesión…" : demo ? "Salir de la demostración" : "Cerrar sesión"}
         </button>
       </section>
 

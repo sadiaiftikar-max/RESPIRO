@@ -10,6 +10,12 @@ export type RespuestaPasos =
 
 const ESPERA_MAX_MS = 15_000;
 
+/** El día de hoy de la persona (en su zona horaria), para que el servidor cuente "hoy" como ella lo vive. */
+function hoyLocal(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export async function pedirPasos({
   tarea,
   variante = 0,
@@ -28,7 +34,7 @@ export async function pedirPasos({
     const r = await fetch("/api/partir", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tarea, variante, modo, sesion: sesionAnonima(), anteriores: anteriores.slice(0, 3) }),
+      body: JSON.stringify({ tarea, variante, modo, sesion: sesionAnonima(), anteriores: anteriores.slice(0, 3), dia: hoyLocal() }),
       signal: control.signal,
     });
     if (!r.ok) return plantilla("servidor");
