@@ -10,7 +10,7 @@ export default function Reembolsos() {
       <p>Los pagos de RESPIRO se procesan con Hotmart, que aplica su propio derecho de reembolso. Esta política no puede ofrecer menos que lo que Hotmart garantiza.</p>
       <section>
         <h2>Prueba gratis</h2>
-        <p>Tienes 7 días de prueba gratis. Si cancelas antes de que termine, no se te cobra. Te avisamos antes del primer cobro.</p>
+        <p>Tienes 7 días de prueba gratis. Si cancelas antes de que termine, no se te cobra.</p>
       </section>
       <section>
         <h2>Garantía de 7 días</h2>
@@ -22,7 +22,7 @@ export default function Reembolsos() {
       </section>
       <section>
         <h2>Cómo cancelar</h2>
-        <p>Puedes cancelar cuando quieras desde tu cuenta en RESPIRO (Ajustes) o desde el portal de comprador de Hotmart. La cancelación detiene los cobros futuros.</p>
+        <p>Puedes cancelar cuando quieras desde el portal de comprador de Hotmart. La cancelación detiene los cobros futuros.</p>
       </section>
     </LegalPage>
   );

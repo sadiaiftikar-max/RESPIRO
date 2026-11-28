@@ -30,7 +30,7 @@ export function Contenido() {
   const [codigo, setCodigo] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [trabajando, setTrabajando] = useState(false);
-  const [aviso, setAviso] = useState<string | null>(params.get("error") === "enlace" ? "Ese enlace no se pudo abrir aquí. Pide uno nuevo y ábrelo en el mismo navegador, o escribe el código del correo." : null);
+  const [aviso, setAviso] = useState<string | null>(params.get("error") === "enlace" ? "Ese enlace no se pudo abrir aquí. Pide uno nuevo y ábrelo en el mismo navegador donde lo pediste." : null);
   const [plan] = useState<Plan>(() => planDesdeTexto(params.get("plan")) ?? leerRespuestas().plan);
   const [espera, setEspera] = useState(0);
 
@@ -243,13 +243,13 @@ export function Contenido() {
             </div>
 
             <p className="mt-6 text-center text-base text-[var(--text-secondary)]">Sin contraseñas: te llegará un enlace de un solo uso.</p>
-            <p className="mt-2 text-center text-sm text-[var(--text-tertiary)]">
+            <p className="mt-2 text-center text-base leading-loose text-[var(--text-secondary)]">
               Al continuar aceptas los{" "}
-              <Link href="/terminos" className="underline underline-offset-4">
+              <Link href="/terminos" className="inline-block py-2 underline underline-offset-4">
                 Términos
               </Link>{" "}
               y la{" "}
-              <Link href="/privacidad" className="underline underline-offset-4">
+              <Link href="/privacidad" className="inline-block py-2 underline underline-offset-4">
                 Política de Privacidad
               </Link>
               .

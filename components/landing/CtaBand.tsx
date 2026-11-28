@@ -16,7 +16,7 @@ export function CtaBand({ href, label, nota, elevacion = 'base' }: { href: strin
           <CtaButton href={href}>{label}</CtaButton>
         </motion.div>
         {nota && (
-          <motion.div variants={item} className="text-[12px] text-[var(--text-secondary)]">
+          <motion.div variants={item} className="text-[14px] text-[var(--text-secondary)]">
             {nota}
           </motion.div>
         )}

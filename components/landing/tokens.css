@@ -11,6 +11,7 @@
 
   --accent: #3f7461;
   --aviso: #8a4f17; /* ámbar tostado: avisos y errores (FICHA-ARTE: nunca rojo) */
+  --accent-claro: color-mix(in oklab, #3f7461 45%, #eaf2ec); /* acento sobre el bloque oscuro */
   --accent-2: #3f7461; /* FICHA-ARTE: sin 2ª nota */
   --accent-strong: #2f5e4e; /* el acento para TEXTO sobre fondos tintados (chip-bg): contraste ≥5:1; el acento puro queda para botones, dibujos y texto sobre el fondo base */
 

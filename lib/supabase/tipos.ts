@@ -72,6 +72,7 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      borrar_mi_cuenta: { Args: Record<string, never>; Returns: undefined };
       reservar_ia: { Args: { p_dia: string }; Returns: number };
     };
     Enums: { [_ in never]: never };

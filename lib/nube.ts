@@ -79,18 +79,37 @@ export interface CargaNube {
   hayFilas: boolean; // false = cuenta recién creada (nada guardado todavía)
 }
 
+const PAGINA = 1000; // la base entrega como mucho 1000 filas por consulta
+
+/** Las tareas que la app necesita: todas las pendientes y las hechas recientes, leídas por páginas (nunca se corta la lista). */
+async function traerTareas(sb: Cliente, desde: string): Promise<FilaTarea[]> {
+  const filas: FilaTarea[] = [];
+  for (let i = 0; ; i += PAGINA) {
+    const { data, error } = await sb
+      .from("tareas")
+      .select("*")
+      .or(`estado.neq.hecha,hecha_en.gte.${desde}`)
+      .order("creado_en", { ascending: true })
+      .order("id", { ascending: true })
+      .range(i, i + PAGINA - 1);
+    if (error) throw error;
+    filas.push(...data);
+    if (data.length < PAGINA) return filas;
+  }
+}
+
 export async function cargarNube(sb: Cliente, uid: string, hoy: string, desde: string): Promise<CargaNube> {
   const [perfil, tareas, dias, uso] = await Promise.all([
     sb.from("profiles").select("momento,dias_respiro,contado").eq("user_id", uid).maybeSingle(),
-    sb.from("tareas").select("*").order("creado_en", { ascending: true }),
+    traerTareas(sb, desde),
     sb.from("dias").select("*").gte("fecha", desde).order("fecha", { ascending: true }),
     sb.from("uso_ia").select("llamadas").eq("dia", hoy).maybeSingle(),
   ]);
-  for (const r of [perfil, tareas, dias, uso]) if (r.error) throw r.error;
+  for (const r of [perfil, dias, uso]) if (r.error) throw r.error;
 
   const filaHoy = (dias.data ?? []).find((d) => d.fecha === hoy) ?? null;
   return {
-    tareas: (tareas.data ?? []).map(filaATarea),
+    tareas: tareas.map(filaATarea),
     hist: (dias.data ?? [])
       .filter((d) => d.fecha < hoy)
       .map((d) => ({ fecha: d.fecha, energia: esEnergia(d.energia) ? d.energia : null, hechas: d.hechas, pasos: d.pasos })),
@@ -103,7 +122,8 @@ export async function cargarNube(sb: Cliente, uid: string, hoy: string, desde: s
       contado: perfil.data?.contado ?? null,
     },
     iaHoy: uso.data?.llamadas ?? 0,
-    hayFilas: (tareas.data?.length ?? 0) > 0 || (dias.data?.length ?? 0) > 0,
+    // cuenta ya usada: tiene tareas, días o ya sumó algún día de respiro (así una pausa larga no la reinicia)
+    hayFilas: tareas.length > 0 || (dias.data?.length ?? 0) > 0 || (perfil.data?.dias_respiro ?? 0) > 0,
   };
 }
 
@@ -136,15 +156,78 @@ export function instantanea(uid: string, e: EstadoApp, resumen: { hechas: number
   return { tareas, dia: { json: JSON.stringify(dia), fila: dia }, perfil: { json: JSON.stringify(perfil), fila: perfil } };
 }
 
-export type EstadoSync = "al-dia" | "enviando" | "reintentando";
+export type EstadoSync = "al-dia" | "enviando" | "reintentando" | "lleno";
+
+/* ---------------- cambios sin enviar ---------------- */
+
+type FilaNueva = Database["public"]["Tables"]["tareas"]["Insert"];
+
+/** SOLO lo que este dispositivo cambió y todavía no llegó a la base. Se guarda en el dispositivo hasta que se envía.
+ *  Nunca describe "todo el estado": así lo creado en otro dispositivo jamás se pisa ni se borra. */
+export interface Pendiente {
+  v: 2;
+  tareas: FilaNueva[];
+  borradas: string[]; // solo tareas que la persona quitó aquí (deshacer de "Añadir una tarea")
+  dia: FilaDia | null;
+  perfil: FilaPerfil | null;
+}
+
+export const hayAlgo = (p: Pendiente) => p.tareas.length > 0 || p.borradas.length > 0 || p.dia !== null || p.perfil !== null;
+
+const esLimite = (e: { message?: string } | null) => !!e?.message?.includes("limite_tareas");
+
+/** Sube tareas. Si la base rechaza alguna por el tope, las demás se guardan igual (una a una). */
+async function subirTareas(sb: Cliente, filas: FilaNueva[]): Promise<{ guardadas: string[]; error: { message: string } | null }> {
+  const guardadas: string[] = [];
+  let tope: { message: string } | null = null;
+  for (let i = 0; i < filas.length; i += 200) {
+    const lote = filas.slice(i, i + 200);
+    const { error } = await sb.from("tareas").upsert(lote, { onConflict: "id" });
+    if (!error) {
+      guardadas.push(...lote.map((x) => x.id as string));
+      continue;
+    }
+    if (!esLimite(error)) return { guardadas, error };
+    for (const fila of lote) {
+      const r = await sb.from("tareas").upsert(fila, { onConflict: "id" });
+      if (!r.error) guardadas.push(fila.id as string);
+      else if (esLimite(r.error)) tope = r.error;
+      else return { guardadas, error: r.error };
+    }
+  }
+  return { guardadas, error: tope };
+}
+
+/** Envía lo que quedó pendiente de una visita anterior, ANTES de cargar. Devuelve lo que no cupo (tope de tareas), o null.
+ *  Lanza si falla la red: quien llama conserva el pendiente y lo reintenta. */
+export async function enviarPendiente(sb: Cliente, p: Pendiente): Promise<Pendiente | null> {
+  const r = await subirTareas(sb, p.tareas);
+  if (r.error && !esLimite(r.error)) throw r.error;
+  if (p.borradas.length) {
+    const { error } = await sb.from("tareas").delete().in("id", p.borradas);
+    if (error) throw error;
+  }
+  if (p.dia) {
+    const { error } = await sb.from("dias").upsert(p.dia, { onConflict: "user_id,fecha" });
+    if (error) throw error;
+  }
+  if (p.perfil) {
+    const { error } = await sb.from("profiles").upsert(p.perfil, { onConflict: "user_id" });
+    if (error) throw error;
+  }
+  const resto = p.tareas.filter((t) => !r.guardadas.includes(t.id as string));
+  return resto.length ? { v: 2, tareas: resto, borradas: [], dia: null, perfil: null } : null;
+}
+
+/* ---------------- sincronizador ---------------- */
 
 export interface Sincronizador {
   /** Pide enviar los cambios pronto (agrupa varios cambios seguidos). */
   programar: (ms?: number) => void;
-  /** Envía ya y espera el resultado (para cerrar sesión). */
+  /** Envía ya y espera el resultado (para cerrar sesión o antes de volver a cargar). */
   vaciar: () => Promise<boolean>;
-  /** ¿Hay cambios sin enviar? */
-  hayPendiente: () => boolean;
+  /** Los cambios sin enviar, para guardarlos en el dispositivo. */
+  pendiente: () => Pendiente;
   parar: () => void;
 }
 
@@ -160,41 +243,44 @@ export function crearSincronizador(opts: {
   let fallos = 0;
   let parado = false;
 
-  const hayPendiente = () => {
+  const pendiente = (): Pendiente => {
     const a = obtener();
-    if (remoto.dia !== a.dia.json || remoto.perfil !== a.perfil.json) return true;
-    for (const [id, v] of a.tareas) if (remoto.tareas.get(id) !== v.json) return true;
-    for (const id of remoto.tareas.keys()) if (!a.tareas.has(id)) return true;
-    return false;
+    return {
+      v: 2,
+      tareas: [...a.tareas].filter(([id, v]) => remoto.tareas.get(id) !== v.json).map(([, v]) => v.fila),
+      borradas: [...remoto.tareas.keys()].filter((id) => !a.tareas.has(id)),
+      dia: remoto.dia !== a.dia.json ? a.dia.fila : null,
+      perfil: remoto.perfil !== a.perfil.json ? a.perfil.fila : null,
+    };
   };
 
+  /** Cada parte se intenta por separado: un fallo en una no impide guardar las demás. */
   async function enviarUnaVez() {
     const a = obtener();
+    const errores: { message: string }[] = [];
     const subir = [...a.tareas].filter(([id, v]) => remoto.tareas.get(id) !== v.json);
-    if (subir.length) {
-      const { error } = await sb.from("tareas").upsert(
-        subir.map(([, v]) => v.fila),
-        { onConflict: "id" },
-      );
-      if (error) throw error;
-      for (const [id, v] of subir) remoto.tareas.set(id, v.json);
-    }
+    const r = await subirTareas(sb, subir.map(([, v]) => v.fila));
+    for (const id of r.guardadas) remoto.tareas.set(id, a.tareas.get(id)!.json);
+    if (r.error) errores.push(r.error);
+
     const borrar = [...remoto.tareas.keys()].filter((id) => !a.tareas.has(id));
     if (borrar.length) {
       const { error } = await sb.from("tareas").delete().in("id", borrar);
-      if (error) throw error;
-      for (const id of borrar) remoto.tareas.delete(id);
+      if (error) errores.push(error);
+      else for (const id of borrar) remoto.tareas.delete(id);
     }
     if (remoto.dia !== a.dia.json) {
       const { error } = await sb.from("dias").upsert(a.dia.fila, { onConflict: "user_id,fecha" });
-      if (error) throw error;
-      remoto.dia = a.dia.json;
+      if (error) errores.push(error);
+      else remoto.dia = a.dia.json;
     }
     if (remoto.perfil !== a.perfil.json) {
       const { error } = await sb.from("profiles").upsert(a.perfil.fila, { onConflict: "user_id" });
-      if (error) throw error;
-      remoto.perfil = a.perfil.json;
+      if (error) errores.push(error);
+      else remoto.perfil = a.perfil.json;
     }
+    const grave = errores.find((e) => !esLimite(e)) ?? errores[0];
+    if (grave) throw grave;
   }
 
   function vaciar(): Promise<boolean> {
@@ -204,14 +290,22 @@ export function crearSincronizador(opts: {
       temporizador = null;
     }
     enCurso = (async () => {
-      alCambiarEstado("enviando");
+      const queda = () => {
+        const p = pendiente();
+        return hayAlgo(p);
+      };
       try {
         // se repite mientras lleguen cambios nuevos durante el envío
-        for (let vuelta = 0; vuelta < 5 && hayPendiente(); vuelta++) await enviarUnaVez();
+        if (queda()) alCambiarEstado("enviando");
+        for (let vuelta = 0; vuelta < 5 && queda(); vuelta++) await enviarUnaVez();
         fallos = 0;
         alCambiarEstado("al-dia");
-        return !hayPendiente();
-      } catch {
+        return !queda();
+      } catch (e) {
+        if (esLimite(e as { message?: string })) {
+          alCambiarEstado("lleno"); // reintentar no sirve: se avisa y se probará de nuevo con el próximo cambio
+          return false;
+        }
         fallos++;
         alCambiarEstado("reintentando");
         if (!parado) programar(Math.min(30_000, 2_000 * 2 ** Math.min(fallos, 4)));
@@ -235,7 +329,7 @@ export function crearSincronizador(opts: {
   return {
     programar,
     vaciar,
-    hayPendiente,
+    pendiente,
     parar: () => {
       parado = true;
       if (temporizador) clearTimeout(temporizador);

@@ -12,7 +12,8 @@ const CY = 130;
 const R = 104;
 const punto = (grados: number, radio = R) => {
   const a = (grados * Math.PI) / 180;
-  return { x: CX + radio * Math.cos(a), y: CY + radio * Math.sin(a) };
+  // redondeadas: el servidor y el navegador deben escribir exactamente el mismo número
+  return { x: Math.round((CX + radio * Math.cos(a)) * 100) / 100, y: Math.round((CY + radio * Math.sin(a)) * 100) / 100 };
 };
 const INICIO = punto(135);
 const FIN = punto(405);
@@ -25,6 +26,7 @@ export function Dial({
   etiqueta,
   className = "w-40",
   onNivel,
+  dibujar,
 }: {
   progreso: number;
   duracion?: number;
@@ -32,6 +34,8 @@ export function Dial({
   className?: string;
   /** Si se pasa, la ruleta se puede tocar: el toque elige 1 (bajo), 2 (medio) o 3 (alto) según el ángulo. */
   onNivel?: (nivel: 1 | 2 | 3) => void;
+  /** El arco se dibuja desde cero al aparecer. */
+  dibujar?: boolean;
 }) {
   const reducir = useReducedMotion();
   const llenado = duracion > 0 && !reducir;
@@ -100,7 +104,7 @@ export function Dial({
         );
       })}
       <path d={ARCO} fill="none" stroke="var(--surface-2)" strokeWidth="16" strokeLinecap="round" />
-      <motion.path d={ARCO} fill="none" stroke="var(--accent)" strokeWidth="16" strokeLinecap="round" initial={false} animate={{ pathLength: Math.max(p, 0.001) }} transition={transicion} />
+      <motion.path d={ARCO} fill="none" stroke="var(--accent)" strokeWidth="16" strokeLinecap="round" initial={dibujar && !reducir ? { pathLength: 0.001 } : false} animate={{ pathLength: Math.max(p, 0.001) }} transition={transicion} />
       <motion.circle r="20" fill="var(--accent)" fillOpacity="0.16" className="energia-dial" style={{ transformBox: "fill-box", transformOrigin: "center" }} initial={false} animate={{ cx: knob.x, cy: knob.y }} transition={transicion} />
       <motion.circle r="11" fill="var(--surface)" stroke="var(--accent)" strokeWidth="4" initial={false} animate={{ cx: knob.x, cy: knob.y }} transition={transicion} />
     </svg>

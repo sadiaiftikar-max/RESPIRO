@@ -3,8 +3,9 @@
 // Piezas compartidas de la app interna: contenido de pantalla (con su botón principal flotante), cabecera, avisos con "Deshacer".
 // El marco y la barra de navegación viven en Shell.tsx (layout permanente).
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { animate, motion, useReducedMotion } from "motion/react";
 import { Isotipo } from "@/components/brand/Isotipo";
 import { usePieSlot } from "@/components/app/Shell";
 
@@ -39,17 +40,40 @@ export function Cabecera({ fecha, dato, derecha }: { fecha: string; dato?: strin
   );
 }
 
+/** Número que cuenta desde cero al aparecer (y desde el anterior cuando cambia). */
+export function Conteo({ valor }: { valor: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const anterior = useRef(0);
+  const reducir = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reducir) {
+      el.textContent = String(valor);
+      return;
+    }
+    const control = animate(anterior.current, valor, { duration: 0.5, ease: "easeOut", onUpdate: (v) => (el.textContent = String(Math.round(v))) });
+    anterior.current = valor;
+    return () => control.stop();
+  }, [valor, reducir]);
+  return (
+    <span ref={ref} className="tabular-nums">
+      {valor}
+    </span>
+  );
+}
+
 /** Aviso breve sobre la navegación, con acción de deshacer (las acciones reversibles se pueden deshacer). */
 export function AvisoDeshacer({ texto, onDeshacer }: { texto: string; onDeshacer?: () => void }) {
   return (
-    <div role="status" className="flex min-h-14 items-center justify-between gap-3 rounded-3xl bg-[var(--text-primary)] px-5 py-2 text-lg text-[var(--bg)] shadow-[var(--shadow-float)]">
+    <motion.div role="status" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex min-h-14 items-center justify-between gap-3 rounded-3xl bg-[var(--text-primary)] px-5 py-2 text-lg text-[var(--bg)] shadow-[var(--shadow-float)]">
       <span className="leading-snug">{texto}</span>
       {onDeshacer && (
         <button type="button" onClick={onDeshacer} className="min-h-11 shrink-0 px-2 text-lg font-semibold underline underline-offset-4 [touch-action:manipulation]">
           Deshacer
         </button>
       )}
-    </div>
+    </motion.div>
   );
 }
 

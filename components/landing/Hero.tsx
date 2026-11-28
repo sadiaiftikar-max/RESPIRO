@@ -75,7 +75,7 @@ export function Hero({
             {appName}
           </Link>
           {loginHref && (
-            <a href={loginHref} className="px-2 py-3 text-[12px] font-medium text-[var(--text-tertiary)]">
+            <a href={loginHref} className="flex min-h-11 items-center px-2 text-[15px] font-semibold text-[var(--accent)]">
               {loginLabel}
             </a>
           )}
@@ -103,7 +103,7 @@ export function Hero({
 
           {/* Franja de prueba social: 8-12px bajo el CTA — SOLO números reales */}
           {socialProof && (
-            <div className="mt-3 text-[12px] text-[var(--text-secondary)]">{socialProof}</div>
+            <div className="mt-3 text-[14px] text-[var(--text-secondary)]">{socialProof}</div>
           )}
 
           {/* Visual del producto: asoma en el primer viewport e invita al scroll */}
@@ -117,7 +117,7 @@ export function Hero({
                  Queda anotado como pendiente en ESTADO.md hasta montar el visual real. */
               <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-[color-mix(in_oklab,var(--text-tertiary)_45%,transparent)] bg-[color-mix(in_oklab,var(--accent)_5%,transparent)] px-8">
                 <Camera size={20} color="var(--text-secondary)" aria-hidden="true" />
-                <p className="max-w-[36ch] text-center text-[12px] font-medium leading-snug text-[var(--text-secondary)]">
+                <p className="max-w-[36ch] text-center text-[14px] font-medium leading-snug text-[var(--text-secondary)]">
                   Sugerencia: {visualPlaceholderSugerencia}
                 </p>
               </div>

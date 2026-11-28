@@ -19,9 +19,7 @@ export const IA = {
   precioSalidaPorM: num(process.env.AI_PRECIO_SALIDA_USD_M, 0.5),
   limiteDiarioUSD: num(process.env.AI_LIMITE_DIARIO_USD, 2),
   limiteMensualUSD: num(process.env.AI_LIMITE_MENSUAL_USD, 20),
-  // Cuotas (versión local/en memoria; en la Sesión 6 pasan a la base de datos con control atómico por usuario)
-  cuotaAppPorSesionDia: 10, // el mismo tope que ve el usuario en su perfil
-  cuotaAppPorIpDia: 60,
+  // Cuotas del recorrido de inicio (sin cuenta). El tope dentro de la app (10 al día) lo fija la base: reservar_ia()
   cuotaOnboardingPorSesion: 3,
   cuotaOnboardingPorIpHora: 6,
 } as const;

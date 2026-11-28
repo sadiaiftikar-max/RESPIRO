@@ -7,11 +7,12 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Briefcase, Check, Frown, Hourglass, Inbox, ListChecks, Moon, PencilLine, Repeat, Sparkles, Sun, Sunrise, TrendingDown, Weight, BatteryFull, BatteryLow, BatteryMedium } from "lucide-react";
 import { Aparece, BarraSuperior, BORDE_DEGRADE, BotonPrimario, Cascada, EASE, Marco, OpcionChip, Titular } from "@/components/funnel/ui";
 import { Dial } from "@/components/funnel/Dial";
-import { Amanecer, Nube } from "@/components/landing/Ilustraciones";
+import { Amanecer, CaminoPiedras, Nube } from "@/components/landing/Ilustraciones";
 import { ENERGIA_ETIQUETA, guardarRespuestas, leerRespuestas, planDesdeTexto, type Dolor, type Energia, type Friccion, type Momento } from "@/lib/funnel";
 import { registrar } from "@/lib/events";
 import { pasosPara } from "@/lib/pasos";
@@ -37,11 +38,12 @@ const ESPEJO_FRICCION: Record<Friccion, string> = {
   regano: "Y las apps que regañan con marcas en rojo no motivan: agobian.",
 };
 const FRASE_DOLOR_LIBRE = (t: string) => `«${t}» pesa, y mucha gente lo siente igual.`;
+// Cada dolor se devuelve en positivo (lo que se gana), nunca como el problema repetido.
 const DOLOR_FRASE: Record<Exclude<Dolor, "otra">, string> = {
-  lista: "la lista llena de pendientes",
-  empezar: "no saber por dónde empezar",
-  cierre: "terminar el día sin sentir que hiciste lo importante",
-  abandono: "abandonar las apps a los pocos días",
+  lista: "Para abrir tu día sin una lista en rojo",
+  empezar: "Para que sepas por dónde empezar",
+  cierre: "Para que hoy sí sientas que hiciste lo importante",
+  abandono: "Para que volver mañana no cueste",
 };
 
 const TAREAS_EJEMPLO: Record<Energia, [string, string]> = {
@@ -89,7 +91,10 @@ export function Contenido() {
     if (destino === 6) setRespuesta(null);
     setPaso(destino);
     // Cada paso hacia adelante deja una marca en el historial: así el botón atrás del móvil vuelve un paso.
-    if (dir === 1 && typeof window !== "undefined") window.history.pushState({ pasoOnb: destino }, "");
+    if (dir !== 1 || typeof window === "undefined") return;
+    // "armando" (desde el aviso) y el resultado no apilan una entrada nueva: así atrás desde el resultado va a un paso con sentido.
+    if (destino === 7 || (destino === 6 && paso === 5)) window.history.replaceState({ pasoOnb: destino }, "");
+    else window.history.pushState({ pasoOnb: destino }, "");
   }
 
   useEffect(() => {
@@ -97,7 +102,7 @@ export function Contenido() {
       const p = (e.state as { pasoOnb?: number } | null)?.pasoOnb;
       setDireccion(-1);
       setAviso("");
-      setPaso(typeof p === "number" ? ((p === 6 ? 4 : p) as Paso) : 0);
+      setPaso(typeof p === "number" ? ((p === 6 || p === 7 ? 4 : p) as Paso) : 0);
     }
     window.addEventListener("popstate", alVolver);
     return () => window.removeEventListener("popstate", alVolver);
@@ -157,7 +162,7 @@ export function Contenido() {
     guardarRespuestas({ tarea: tarea.trim() });
     registrar("onboarding_paso_completado", { paso: 5, respuesta: "tarea_escrita" });
     setHechos([false, false, false]);
-    ir(5);
+    ir(momento ? 6 : 5); // si ya eligió su aviso, no se le vuelve a preguntar
   }
 
   function marcar(i: number) {
@@ -219,7 +224,8 @@ export function Contenido() {
     sale: (d: number) => ({ opacity: 0, x: reducir ? 0 : -24 * d }),
   };
 
-  const atras = paso === 0 || paso === 6 ? undefined : () => ir((paso === 7 ? 4 : paso - 1) as Paso, -1);
+  // El atrás de la pantalla es el mismo que el del teléfono.
+  const atras = paso === 0 || paso === 6 ? undefined : () => window.history.back();
 
   const pie =
     paso === 1 && dolor === "otra" ? (
@@ -230,8 +236,8 @@ export function Contenido() {
       <BotonPrimario onClick={continuarTarea}>Partir mi tarea</BotonPrimario>
     ) : paso === 7 ? (
       <div className="flex flex-col gap-2">
-        <BotonPrimario href="/paywall">Guardar mi primer día</BotonPrimario>
-        <p className="text-center text-base text-[var(--text-secondary)]">7 días gratis · hoy no pagas nada · cancelas cuando quieras</p>
+        <BotonPrimario href="/paywall">Guardar mi día gratis</BotonPrimario>
+        <p className="text-center text-base text-[var(--text-secondary)]">7 días gratis · después $4,99/mes</p>
       </div>
     ) : undefined;
 
@@ -363,10 +369,29 @@ export function Contenido() {
                 />
                 <p role="status" className="mt-2 min-h-6 text-base text-[var(--text-secondary)]">{aviso}</p>
               </form>
+              <p className="mt-2 text-base leading-snug text-[var(--text-secondary)]">
+                Lo que escribas se envía a una IA para partirlo en pasos.{" "}
+                <Link href="/aviso-ia" className="inline-block py-2 underline underline-offset-4">
+                  Aviso de la IA
+                </Link>
+              </p>
             </>
           )}
 
-          {paso === 6 && <Armando energia={energia} tarea={tarea} reducir={!!reducir} />}
+          {paso === 6 && (
+            <Armando
+              energia={energia}
+              tarea={tarea}
+              reducir={!!reducir}
+              lista={respuesta !== null}
+              saltar={() => {
+                const r = { tipo: "pasos" as const, pasos: pasosPara(tarea).pasos, origen: "plantilla" as const };
+                setRespuesta(r);
+                guardarRespuestas({ pasos: r.pasos, pasosOrigen: r.origen });
+                ir(7);
+              }}
+            />
+          )}
 
           {paso === 7 && energia && (
             <Resultado
@@ -376,7 +401,7 @@ export function Contenido() {
               dolorTexto={dolorTexto}
               hechos={hechos}
               marcar={marcar}
-              cambiarTarea={() => ir(4, -1)}
+              cambiarTarea={() => window.history.back()}
               pasosIA={respuesta?.tipo === "pasos" ? respuesta.pasos : undefined}
               origen={respuesta?.tipo === "pasos" ? respuesta.origen : undefined}
               cuidado={respuesta?.tipo === "cuidado" ? respuesta.mensaje : undefined}
@@ -389,7 +414,7 @@ export function Contenido() {
               <div className="mt-1 flex justify-center">
                 <Amanecer />
               </div>
-              <Titular marcado="¿Cuándo quieres tu [acento]aviso de la mañana[/acento]?" sub="Elige cuándo y lo dejo guardado. Lo cambias cuando quieras." />
+              <Titular marcado="¿Cuándo quieres tu [acento]aviso de la mañana[/acento]?" sub="Queda guardado para cuando activemos los avisos." />
               <Cascada role="radiogroup" label="Cuándo quieres tu aviso" className="mt-6 flex flex-col gap-4">
                 <Aparece><OpcionChip icono={<Sunrise size={22} />} titulo="Al despertar" detalle="Antes de mirar el móvil" seleccionada={momento === "despertar"} onElegir={() => elegirMomento("despertar")} deshabilitada={bloqueado} /></Aparece>
                 <Aparece><OpcionChip icono={<Briefcase size={22} />} titulo="Al empezar a trabajar" detalle="Cuando abres el computador" seleccionada={momento === "trabajo"} onElegir={() => elegirMomento("trabajo")} deshabilitada={bloqueado} /></Aparece>
@@ -406,12 +431,15 @@ export function Contenido() {
   );
 }
 
-function Armando({ energia, tarea, reducir }: { energia: Energia | null; tarea: string; reducir: boolean }) {
-  const [hechas, setHechas] = useState(0);
+function Armando({ energia, tarea, reducir, lista, saltar }: { energia: Energia | null; tarea: string; reducir: boolean; lista: boolean; saltar: () => void }) {
+  const [avance, setAvance] = useState(0);
+  const [tarda, setTarda] = useState(false);
   useEffect(() => {
-    const t = [setTimeout(() => setHechas(1), 900), setTimeout(() => setHechas(2), 2100), setTimeout(() => setHechas(3), 3300)];
+    const t = [setTimeout(() => setAvance(1), 900), setTimeout(() => setAvance(2), 2100), setTimeout(() => setAvance(3), 3300), setTimeout(() => setTarda(true), 6000)];
     return () => t.forEach(clearTimeout);
   }, []);
+  // la última línea solo se marca cuando los pasos ya llegaron
+  const hechas = avance === 3 && !lista ? 2 : avance;
   const lineas = [
     `Calibrando tu planificador a tu energía: ${energia ? ENERGIA_ETIQUETA[energia] : "—"}`,
     "Eligiendo lo que cabe hoy",
@@ -438,6 +466,13 @@ function Armando({ energia, tarea, reducir }: { energia: Energia | null; tarea: 
           );
         })}
       </ul>
+      <div className="min-h-11">
+        {tarda && !lista && (
+          <button type="button" onClick={saltar} className="flex min-h-11 items-center text-lg font-semibold text-[var(--accent)] underline underline-offset-4">
+            Seguir con pasos de ejemplo
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -470,13 +505,13 @@ function Resultado({
   const pasos = pasosIA ?? plantilla.pasos;
   const generico = pasosIA ? false : plantilla.generico;
   const lista = [{ t: tarea, etiqueta: "Tu tarea" }, { t: a, etiqueta: "Ejemplo" }, { t: b, etiqueta: "Ejemplo" }].slice(0, CUPO[energia]);
-  const frase = dolor && dolor !== "otra" ? DOLOR_FRASE[dolor] : dolorTexto.trim() ? dolorTexto.trim().toLowerCase() : null;
+  const frase = dolor && dolor !== "otra" ? DOLOR_FRASE[dolor] : dolorTexto.trim() ? "Pensado para lo que hoy te pesa" : null;
   const hechosN = hechos.filter(Boolean).length;
   return (
     <>
       <Titular
         marcado="Tu primera tarea, en pasos de [acento]2 minutos[/acento]"
-        sub={frase ? `Pensado para «${frase}». Empieza solo por el primero.` : "Empieza solo por el primero."}
+        sub={`${frase ? `${frase}. ` : ""}${CUPO[energia] === 1 ? "Hoy cabe 1 cosa" : `Hoy caben ${CUPO[energia]} cosas`}: empieza por este paso.`}
         compacto
       />
 
@@ -488,14 +523,17 @@ function Resultado({
           </button>
         </section>
       ) : (
-      <section aria-label="Tu tarea en pasos de 2 minutos" className="mt-6 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
+      <section aria-label="Tu tarea en pasos de 2 minutos" className="mt-4 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
+          <div className="flex justify-center [&>svg]:h-8 [&>svg]:w-auto">
+            <CaminoPiedras hechos={hechosN} total={pasos.length} />
+          </div>
           <h2 className="flex items-start gap-2 text-xl font-semibold leading-snug">
             <Sparkles size={20} aria-hidden="true" className="mt-1 shrink-0 text-[var(--accent)]" />
             {tarea}
           </h2>
-          <ol className="mt-3 flex flex-col gap-2">
+          <motion.ol initial="oculto" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }} className="mt-3 flex flex-col gap-2">
             {pasos.map((p, i) => (
-              <li key={p}>
+              <motion.li key={p} variants={{ oculto: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
                 <motion.button
                   type="button"
                   role="checkbox"
@@ -520,10 +558,10 @@ function Resultado({
                   </span>
                   <span className={`flex-1 ${hechos[i] ? "line-through decoration-[var(--text-tertiary)]" : ""}`}>{p}</span>
                 </motion.button>
-              </li>
+              </motion.li>
             ))}
-          </ol>
-          <p role="status" className="mt-3 min-h-7 text-lg font-semibold text-[var(--accent)]">
+          </motion.ol>
+          <p role="status" className="mt-2 text-lg font-semibold text-[var(--accent)] empty:mt-0">
             {hechosN === 0 ? "" : hechosN === 1 ? "Primer paso hecho. Así se empieza." : hechosN === 2 ? "Dos pasos. Vas con ritmo." : "Tarea terminada, sin una marca roja."}
           </p>
           <p className="text-base text-[var(--text-secondary)]">{origen === "ia" ? "Pasos pensados para tu tarea." : generico ? "Así se empieza cualquier tarea. En la app, la IA adapta los pasos a la tuya." : "Pasos de ejemplo: en la app, la IA los adapta a tu tarea."}</p>

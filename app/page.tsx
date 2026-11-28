@@ -10,7 +10,6 @@ import {
   BatteryLow,
   BatteryMedium,
   CircleCheck,
-  CloudRain,
   CreditCard,
   Eraser,
   Footprints,
@@ -23,11 +22,12 @@ import {
   Moon,
   NotebookPen,
   Repeat,
-  ShieldCheck,
   Smartphone,
   Sparkles,
   Timer,
 } from "lucide-react";
+import { useEffect } from "react";
+import { registrar } from "@/lib/events";
 import { Isotipo } from "@/components/brand/Isotipo";
 import { Hero } from "@/components/landing/Hero";
 import { Problema } from "@/components/landing/Problema";
@@ -49,6 +49,13 @@ const CTA_HREF = "/onboarding";
 const CTA_ANUAL = "/onboarding?plan=anual";
 const CTA_MENSUAL = "/onboarding?plan=mensual";
 const CTA_LABEL = "Crear mi primer día sin rojo";
+// Los dos planes incluyen lo mismo: se dice una sola vez y cada tarjeta muestra solo su precio.
+const PLAN = [
+  "Hasta 3 tareas al día, según tu energía",
+  "Hasta 10 desgloses con IA cada día",
+  "Sala de espera con revisión de los viernes",
+  "La Amnistía Diaria al cerrar cada día",
+];
 
 function Confianza() {
   const items = [
@@ -58,7 +65,7 @@ function Confianza() {
   return (
     <ul className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-2">
       {items.map(({ icon: Icono, texto }) => (
-        <li key={texto} className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-secondary)]">
+        <li key={texto} className="flex items-center gap-1.5 text-[14px] font-medium text-[var(--text-secondary)]">
           <Icono size={16} strokeWidth={2} color="var(--accent)" aria-hidden="true" />
           {texto}
         </li>
@@ -68,13 +75,17 @@ function Confianza() {
 }
 
 export default function Landing() {
+  useEffect(() => {
+    registrar("landing_vista");
+  }, []);
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
       <Hero
         appName="RESPIRO"
         logo={<Isotipo alto={30} className="text-[var(--accent)]" />}
-        h1Marked="Tu día en [acento]3 tareas[/acento] y cero rojo"
-        subtitleMarked="Dinos tu energía: RESPIRO elige 3 tareas y la [b]Amnistía Diaria[/b] guarda el resto."
+        loginHref="/entrar"
+        h1Marked={"Tu día en [acento]hasta 3\u00a0tareas[/acento] y cero rojo"}
+        subtitleMarked="Dinos tu energía: RESPIRO elige lo que cabe y [b]guarda el resto[/b]."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
         socialProof={<Confianza />}
@@ -109,14 +120,14 @@ export default function Landing() {
         bigIdeaMarked="No procrastinas por falta de ganas: te frena una lista que crece en rojo. La Amnistía Diaria [b]cierra cada día en paz[/b]."
         pasos={[
           { icon: BatteryMedium, titulo: "Dinos tu energía", detalle: "Baja, media o alta: un toque y listo." },
-          { icon: ListChecks, titulo: "Haces solo tres cosas", detalle: "Si algo te bloquea, la IA lo parte en pasos de 2 minutos." },
+          { icon: ListChecks, titulo: "Haces solo lo que cabe", detalle: "Una, dos o tres cosas. Si algo te bloquea, la IA lo parte en pasos de 2 minutos." },
           { icon: Moon, titulo: "Cierras sin culpa", detalle: "Lo pendiente descansa en tu Sala de espera. Nada se pierde." },
         ]}
         antesDespues={{
           labelAntes: "Antes",
           antes: "35 pendientes en rojo y una lista que nunca se acorta.",
           labelDespues: "Después",
-          despues: "3 cosas que caben en tu energía y una pizarra limpia mañana.",
+          despues: "De 1 a 3 cosas que caben en tu energía y una pizarra limpia mañana.",
         }}
       />
 
@@ -124,14 +135,14 @@ export default function Landing() {
         tituloMarked="Esto es lo que vas a [acento]conseguir[/acento]"
         resultados={[
           { icon: Eraser, titulo: "Empezar cada día en limpio", detalleMarked: "Lo de ayer descansa: [b]nada en rojo[/b] te persigue." },
-          { icon: Compass, titulo: "Saber qué hacer hoy", detalleMarked: "[b]Tres tareas[/b] que caben en tu energía, ni una más." },
+          { icon: Compass, titulo: "Saber qué hacer hoy", detalleMarked: "[b]Hasta tres tareas[/b] que caben en tu energía, ni una más." },
           { icon: Footprints, titulo: "Avanzar en lo que te bloquea", detalleMarked: "La IA parte lo pesado en [b]pasos de 2 minutos[/b]." },
           { icon: Sunset, titulo: "Cerrar el día en paz", detalleMarked: "Terminas sabiendo que hiciste [b]lo importante[/b], sin culpa." },
         ]}
       />
 
       <AppPorDentro
-        kicker="VISTA PREVIA DEL DISEÑO · BETA"
+        kicker="ASÍ SE VE POR DENTRO"
         tituloMarked="Mira cómo se siente [acento]un día sin rojo[/acento]"
         frames={[
           { src: "/app/onboarding.png", alt: "Pregunta inicial: cómo amaneciste hoy", label: "Eliges tu energía en un toque" },
@@ -154,12 +165,7 @@ export default function Landing() {
           totalAnual: "Un solo pago al año",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_ANUAL,
-          features: [
-            "Tus 3 tareas del día, según tu energía",
-            "Desglose con IA de lo que te bloquea, cada día",
-            "Sala de espera completa con revisión de los viernes",
-            "La Amnistía Diaria al cerrar cada día",
-          ],
+          features: PLAN,
         }}
         mensual={{
           nombre: "Mensual",
@@ -167,18 +173,13 @@ export default function Landing() {
           nota: "Se cobra cada mes",
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_MENSUAL,
-          features: [
-            "Tus 3 tareas del día, según tu energía",
-            "Desglose con IA de lo que te bloquea, cada día",
-            "Sala de espera completa con revisión de los viernes",
-            "La Amnistía Diaria al cerrar cada día",
-          ],
+          features: PLAN,
         }}
       />
 
       <Garantia
         nombre="Garantía Respiro"
-        condicionMarked="Pruebas [b]7 días gratis[/b] y tu compra queda respaldada por [b]7 días de garantía[/b] de Hotmart. Te avisamos antes del primer cobro."
+        condicionMarked="Pruebas [b]7 días gratis[/b] y tu compra queda respaldada por [b]7 días de garantía[/b] de Hotmart."
       />
 
       <CtaBand href={CTA_HREF} label={CTA_LABEL} nota="7 días gratis · cancelas cuando quieras" elevacion="elevada" />
@@ -188,7 +189,7 @@ export default function Landing() {
           {
             icon: Repeat,
             pregunta: "¿Otra app que voy a desinstalar en una semana?",
-            respuestaMarked: "Aquí no hay nada que mantener ni que se acumule: abres, eliges tu energía y haces tres cosas. [b]Sin rachas que castigan[/b].",
+            respuestaMarked: "Aquí no hay nada que mantener ni que se acumule: abres, eliges tu energía y haces lo que cabe hoy. [b]Sin rachas que castigan[/b].",
           },
           {
             icon: NotebookPen,
@@ -203,17 +204,17 @@ export default function Landing() {
           {
             icon: Archive,
             pregunta: "¿Y si archivas algo importante y se me olvida?",
-            respuestaMarked: "Nada se borra. Todo descansa en la Sala de espera y [b]los viernes lo revisamos contigo[/b].",
+            respuestaMarked: "Nada se borra. Todo descansa en la Sala de espera y [b]los viernes la app te propone revisarlo[/b].",
           },
           {
             icon: CreditCard,
             pregunta: "¿Es seguro poner mi tarjeta?",
-            respuestaMarked: "El cobro lo procesa Hotmart: RESPIRO [b]nunca ve tu tarjeta[/b]. Te avisamos antes del primer cobro y cancelas cuando quieras.",
+            respuestaMarked: "El cobro lo procesa Hotmart: RESPIRO [b]nunca ve tu tarjeta[/b]. Cancelas cuando quieras desde Hotmart.",
           },
           {
             icon: Timer,
             pregunta: "¿Tengo que aprender un sistema nuevo?",
-            respuestaMarked: "No. Son 3 toques para empezar. [b]No hay tutorial de dos horas[/b].",
+            respuestaMarked: "No. Empiezas respondiendo unas preguntas cortas. [b]No hay tutorial de dos horas[/b].",
           },
         ]}
       />
@@ -221,11 +222,11 @@ export default function Landing() {
       <CtaFinal
         ilustracion={<Atardecer tono="oscuro" />}
         h2Marked="Imagina cerrar el día [acento]en paz[/acento]"
-        futurePacingMarked="Mañana abres RESPIRO, dices cómo estás y haces tres cosas. Lo demás puede esperar."
+        futurePacingMarked="Mañana abres RESPIRO, dices cómo estás y haces lo que cabe. Lo demás puede esperar."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
         recap="7 días gratis · cancelas cuando quieras"
-        psMarked="PS: RESPIRO te da tres tareas según tu energía y, con la Amnistía Diaria, guarda lo pendiente sin rojo ni culpa. Hoy empiezas con 7 días gratis."
+        psMarked="PS: RESPIRO te da hasta tres tareas según tu energía y, con la Amnistía Diaria, guarda lo pendiente sin rojo ni culpa. Hoy empiezas con 7 días gratis."
       />
 
       <FooterLegal

@@ -11,10 +11,17 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+import { URL_SITIO } from "@/lib/url";
+
 export const metadata: Metadata = {
-  title: "RESPIRO — tu día en 3 tareas y cero rojo",
+  title: "RESPIRO — tu día en hasta 3 tareas y cero rojo",
   description:
     "Planificador diario en español que adapta tus prioridades a tu energía, parte lo que te bloquea con IA y guarda lo pendiente sin culpa.",
+  // vista previa al compartir (la imagen sale de app/opengraph-image.tsx) y dirección canónica de cada página
+  metadataBase: new URL(URL_SITIO),
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", locale: "es_ES", siteName: "RESPIRO", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

@@ -72,10 +72,10 @@ function Precio({ plan }: { plan: PlanOferta }) {
         <span className="text-[31px] font-bold leading-none tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
           {plan.precioMes}
         </span>
-        <span className="text-[12px] text-[var(--text-secondary)]">{plan.sufijo ?? '/mes'}</span>
+        <span className="text-[14px] text-[var(--text-secondary)]">{plan.sufijo ?? '/mes'}</span>
       </p>
       {plan.descomposicionDia && (
-        <p className="mt-1 text-[12px] text-[var(--text-secondary)]">{plan.descomposicionDia}</p>
+        <p className="mt-1 text-[14px] text-[var(--text-secondary)]">{plan.descomposicionDia}</p>
       )}
     </div>
   );
@@ -139,7 +139,7 @@ export function Oferta({
               ))}
             </ul>
             <div className="mt-4 border-t border-[color-mix(in_oklab,var(--text-tertiary)_25%,transparent)] pt-4 text-right">
-              <p className="text-[12px] text-[var(--text-secondary)]">
+              <p className="text-[14px] text-[var(--text-secondary)]">
                 Valor total: <span className="tabular-nums line-through">{stack.totalTachado}</span>
               </p>
               {stack.nota && (
@@ -151,11 +151,16 @@ export function Oferta({
 
         {/* Cards: MENSUAL primero y ANUAL después, con el MISMO peso visual (decisión del usuario 2026-11-21:
             sin plan destacado ni etiqueta de oferta). El total anual sigue visible (02C/52 §2). */}
-        <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+        <motion.div variants={item} className="mx-auto mt-6 max-w-[420px]">
+          <p className="text-center text-[15px] font-semibold text-[var(--text-primary)]">Los dos planes incluyen</p>
+          <Features items={mensual.features} origen="Oferta → incluido" />
+        </motion.div>
+
+        <div className="mx-auto mt-8 grid max-w-[880px] grid-cols-1 items-stretch gap-6 md:grid-cols-2">
           {[
-            { plan: mensual, origen: "Oferta → mensual", total: mensual.nota as string | undefined, ahorro: undefined as string | undefined },
-            { plan: anual, origen: "Oferta → anual", total: anual.totalAnual, ahorro: anual.ahorro },
-          ].map(({ plan, origen, total, ahorro }) => (
+            { plan: mensual, total: mensual.nota as string | undefined, ahorro: undefined as string | undefined },
+            { plan: anual, total: anual.totalAnual, ahorro: anual.ahorro },
+          ].map(({ plan, total, ahorro }) => (
             <motion.div
               key={plan.nombre}
               variants={item}
@@ -167,13 +172,12 @@ export function Oferta({
               </div>
               <div className="mt-4">
                 <Precio plan={plan} />
-                {total && <p className="mt-1 text-[12px] text-[var(--text-secondary)]">{total}</p>}
+                {total && <p className="mt-1 text-[14px] text-[var(--text-secondary)]">{total}</p>}
                 {ahorro && <p className="mt-2 text-[13px] font-semibold text-[var(--accent)]">{ahorro}</p>}
               </div>
-              <Features items={plan.features} origen={origen} />
               <div className="mt-auto pt-6">
                 <CtaButton href={plan.ctaHref} fullMobile>
-                  {plan.ctaLabel}
+                  {`Empezar ${plan.nombre.toLowerCase()}`}
                 </CtaButton>
               </div>
             </motion.div>

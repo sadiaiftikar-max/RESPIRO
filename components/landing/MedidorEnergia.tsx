@@ -1,7 +1,7 @@
 "use client";
 
 // Medidor de energía interactivo del hero (reemplaza la captura estática borrosa).
-// Demuestra el mecanismo real: tu energía cambia y las 3 tareas del día se ajustan.
+// Demuestra el mecanismo real: tu energía cambia y caben 1, 2 o 3 tareas (el mismo cupo que la app).
 // Dispositivo ownable de FICHA-ARTE.md (círculo de energía que "respira"). Los textos son ejemplos del avatar.
 
 import { useState } from "react";
@@ -19,12 +19,9 @@ const NIVELES: { id: Nivel; etiqueta: string; progreso: number; icon: typeof Bat
 const TAREAS: Record<Nivel, { titulo: string; dato: string }[]> = {
   baja: [
     { titulo: "Responder a Valeria", dato: "5 min" },
-    { titulo: "Pagar la factura de internet", dato: "5 min" },
-    { titulo: "Ordenar mi escritorio", dato: "10 min" },
   ],
   media: [
     { titulo: "Enviar la propuesta a Marcos", dato: "30 min" },
-    { titulo: "Escribir el guion del reel", dato: "20 min" },
     { titulo: "Ordenar mis finanzas del mes", dato: "Partir con IA" },
   ],
   alta: [
@@ -40,7 +37,8 @@ const CY = 130;
 const R = 104;
 const punto = (grados: number, radio = R) => {
   const a = (grados * Math.PI) / 180;
-  return { x: CX + radio * Math.cos(a), y: CY + radio * Math.sin(a) };
+  // redondeadas: el servidor y el navegador deben escribir exactamente el mismo número
+  return { x: Math.round((CX + radio * Math.cos(a)) * 100) / 100, y: Math.round((CY + radio * Math.sin(a)) * 100) / 100 };
 };
 const INICIO = punto(135);
 const FIN = punto(405);
@@ -155,7 +153,7 @@ export function MedidorEnergia() {
 
       {/* Las 3 tareas del día cambian con la energía */}
       <div className="w-full max-w-sm">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">Tus 3 de hoy</p>
+        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">{TAREAS[nivel].length === 1 ? "Tu tarea de hoy" : `Tus ${TAREAS[nivel].length} de hoy`}</p>
         <AnimatePresence mode="wait">
           <motion.ul
             key={nivel}

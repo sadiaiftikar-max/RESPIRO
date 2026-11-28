@@ -1,26 +1,11 @@
-// Eventos del funnel (36/60). Sin backend todavía: se guardan en el navegador con una sesión anónima.
-// En la Sesión 6 este módulo envía los eventos al servidor; los nombres ya son los definitivos.
+// Eventos del funnel (36/60): sesión anónima, copia corta en el navegador y envío al servidor (/api/eventos).
 
-export type EventoFunnel =
-  | "landing_vista"
-  | "onboarding_iniciado"
-  | "onboarding_paso_completado"
-  | "espejo_visto"
-  | "primer_paso_hecho"
-  | "resultado_visto"
-  | "paywall_visto"
-  | "plan_elegido"
-  | "checkout_iniciado"
-  | "login_enlace_solicitado"
-  | "login_completado"
-  | "app_checkin_hecho"
-  | "app_tarea_hecha"
-  | "app_desglose_pedido"
-  | "app_traida_de_espera"
-  | "app_dia_cerrado";
+import type { EventoFunnel } from "@/lib/nombres-eventos";
+export type { EventoFunnel };
 
 const CLAVE_SESION = "respiro:sesion";
 const CLAVE_COLA = "respiro:eventos";
+const CLAVE_ORIGEN = "respiro:origen";
 
 export function sesionAnonima(): string {
   try {
@@ -44,6 +29,22 @@ function esQA(): boolean {
   }
 }
 
+/** De dónde llegó la visita (etiquetas utm del enlace); se recuerda para atribuir los pasos siguientes. */
+function origen(): Record<string, string> {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const nuevo: Record<string, string> = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const v = q.get(k);
+      if (v) nuevo[k] = v.slice(0, 60);
+    }
+    if (Object.keys(nuevo).length) localStorage.setItem(CLAVE_ORIGEN, JSON.stringify(nuevo));
+    return JSON.parse(localStorage.getItem(CLAVE_ORIGEN) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
 export function registrar(evento: EventoFunnel, datos: Record<string, string | number | boolean | null> = {}) {
   if (typeof window === "undefined") return;
   const registro = { evento, datos, sesion: sesionAnonima(), qa: esQA(), t: Date.now() };
@@ -52,6 +53,12 @@ export function registrar(evento: EventoFunnel, datos: Record<string, string | n
     cola.push(registro);
     localStorage.setItem(CLAVE_COLA, JSON.stringify(cola.slice(-200)));
   } catch {
-    // sin almacenamiento: el evento se pierde, la app sigue funcionando
+    // sin almacenamiento: no queda copia local, la app sigue funcionando
+  }
+  try {
+    const cuerpo = JSON.stringify({ evento, sesion: registro.sesion, qa: registro.qa, datos: { ...datos, ...origen() } });
+    void fetch("/api/eventos", { method: "POST", body: cuerpo, keepalive: true }).catch(() => {});
+  } catch {
+    // la medición nunca rompe la app
   }
 }

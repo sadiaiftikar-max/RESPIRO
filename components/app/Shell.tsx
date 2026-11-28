@@ -12,7 +12,7 @@ import { motion } from "motion/react";
 import { CalendarDays, House, Inbox, User } from "lucide-react";
 import { Celebracion } from "@/components/app/Celebracion";
 import { Saludo } from "@/components/app/Saludo";
-import { iniciarSesion, reintentarSesion, useSesion } from "@/lib/app-store";
+import { iniciarSesion, reintentarSesion, useGuardado, useSesion } from "@/lib/app-store";
 
 const MLink = motion.create(Link);
 const PieSlot = createContext<HTMLElement | null>(null);
@@ -28,6 +28,12 @@ const SECCIONES = [
   { href: "/app/semana", etiqueta: "Semana", Icono: CalendarDays },
   { href: "/app/perfil", etiqueta: "Perfil", Icono: User },
 ] as const;
+
+const AVISO_GUARDADO = {
+  "sin-conexion": "Sin conexión. Tus cambios quedan en este dispositivo y se envían al volver.",
+  reintentando: "Todavía no pude guardar. Sigo intentándolo; no cierres esta pantalla.",
+  lleno: "Llegaste al máximo de tareas pendientes. Completa algunas para guardar nuevas.",
+} as const;
 
 const MUELLE = { type: "spring" as const, stiffness: 380, damping: 32 };
 
@@ -69,6 +75,7 @@ export function ShellApp({ children }: { children: ReactNode }) {
   const ruta = usePathname();
   const router = useRouter();
   const sesion = useSesion();
+  const guardado = useGuardado();
   const [ranura, setRanura] = useState<HTMLDivElement | null>(null);
   const conBarra = SECCIONES.some((s) => s.href === ruta);
 
@@ -83,6 +90,11 @@ export function ShellApp({ children }: { children: ReactNode }) {
   return (
     <PieSlot.Provider value={ranura}>
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 text-[var(--text-primary)] [font-family:var(--font-body)]">
+        {guardado !== "ok" && (
+          <p role="status" className="sticky top-0 z-30 -mx-4 bg-[var(--surface-2)] px-4 py-2 text-center text-base leading-snug text-[var(--text-primary)]">
+            {sesion.fase === "demo" ? "Sin conexión. La demostración sigue funcionando en este dispositivo." : AVISO_GUARDADO[guardado]}
+          </p>
+        )}
         {sesion.fase === "error" ? (
           <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
             <p className="text-2xl font-semibold leading-snug [font-family:var(--font-display)]">No pudimos abrir tus datos</p>

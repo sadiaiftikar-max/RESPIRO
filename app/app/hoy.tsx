@@ -11,8 +11,8 @@ import { BatteryFull, BatteryLow, BatteryMedium, ChevronRight, Plus, Sparkles } 
 import { Dial } from "@/components/funnel/Dial";
 import { Aparece, BORDE_DEGRADE, BotonPrimario, Cascada } from "@/components/funnel/ui";
 import { Amanecer, Atardecer } from "@/components/landing/Ilustraciones";
-import { AppMarco, AvisoDeshacer, Cabecera, EsqueletoApp } from "@/components/app/ui";
-import { acciones, CUPO, enEspera, fechaLarga, fmt, hechasHoy, ritmoConEnergia, sumarDias, tareasDeHoy, useApp, type Tarea } from "@/lib/app-store";
+import { AppMarco, AvisoDeshacer, Cabecera, Conteo, EsqueletoApp } from "@/components/app/ui";
+import { acciones, enEspera, MAX_PENDIENTES, fechaLarga, fmt, hechasHoy, ritmoConEnergia, sumarDias, tareasDeHoy, useApp, type Tarea } from "@/lib/app-store";
 import { ENERGIA_ETIQUETA, type Energia } from "@/lib/funnel";
 
 const NIVELES: { id: Energia; Icono: typeof BatteryLow }[] = [
@@ -70,6 +70,10 @@ export function Hoy() {
       return;
     }
     const r = acciones.crear(texto);
+    if (r.donde === "lleno") {
+      avisar(`Llegaste a ${MAX_PENDIENTES} tareas pendientes. Completa algunas para añadir más.`);
+      return;
+    }
     setTexto("");
     setCorto(false);
     setAnadiendo(false);
@@ -81,8 +85,8 @@ export function Hoy() {
 
   const cta =
     !e.cerrado && energia ? (
-      hechas === 0 && primeraPendiente ? (
-        <BotonPrimario href={`/app/tarea?id=${primeraPendiente.id}`}>Empezar por la primera</BotonPrimario>
+      primeraPendiente ? (
+        <BotonPrimario href={`/app/tarea?id=${primeraPendiente.id}`}>{hechas === 0 ? "Empezar por la primera" : "Seguir con la siguiente"}</BotonPrimario>
       ) : (
         <BotonPrimario href="/app/cierre">Cerrar el día</BotonPrimario>
       )
@@ -93,12 +97,22 @@ export function Hoy() {
       <Cabecera
         fecha={fechaLarga(e.hoy)}
         dato={datoAyer}
-        derecha={<span className="shrink-0 rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)] tabular-nums">{e.diasRespiro} días de respiro</span>}
+        derecha={
+          <span className="shrink-0 rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)] tabular-nums">
+            <Conteo valor={e.diasRespiro} /> {e.diasRespiro === 1 ? "día" : "días"} de respiro
+          </span>
+        }
       />
 
-      <h1 className="mt-2 text-balance text-3xl font-bold leading-tight tracking-tight [font-family:var(--font-display)]">
-        {e.cerrado ? "Día cerrado" : energia ? TITULO[energia] : "¿Cómo está tu energía?"}
-      </h1>
+      {/* Sin elegir, la ruleta es la protagonista; ya elegida, se recoge junto al título y deja sitio al día. */}
+      <div className="mt-4 flex items-center gap-4">
+        {energia && !e.cerrado && (
+          <Dial progreso={PROGRESO[energia]} etiqueta={`Energía ${ENERGIA_ETIQUETA[energia]}`} className="!mx-0 w-16 shrink-0" dibujar />
+        )}
+        <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight [font-family:var(--font-display)]">
+          {e.cerrado ? "Día cerrado" : energia ? TITULO[energia] : "¿Cómo está tu energía?"}
+        </h1>
+      </div>
 
       {e.cerrado ? (
         <section className="mt-6 flex flex-col items-center gap-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-1)]">
@@ -118,21 +132,15 @@ export function Hoy() {
       ) : (
         <>
           {!energia && (
-            <div className="mt-2 flex justify-center">
-              <Amanecer />
-            </div>
+            <>
+              <div className="mt-4 flex justify-center">
+                <Amanecer />
+              </div>
+              <Dial progreso={0} onNivel={(n) => cambiarEnergia(n === 1 ? "baja" : n === 2 ? "media" : "alta")} etiqueta="Medidor de energía, aún sin elegir" className="mt-4 w-48" dibujar />
+            </>
           )}
-          <div className="relative mx-auto mt-2 w-40">
-            <Dial
-              progreso={energia ? PROGRESO[energia] : 0}
-              onNivel={(n) => cambiarEnergia(n === 1 ? "baja" : n === 2 ? "media" : "alta")}
-              etiqueta={energia ? `Energía ${ENERGIA_ETIQUETA[energia]}` : "Medidor de energía, aún sin elegir"}
-              className="w-40"
-            />
-            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-3xl font-bold [font-family:var(--font-display)]">{energia ? ENERGIA_ETIQUETA[energia] : "—"}</span>
-          </div>
 
-          <div role="radiogroup" aria-label="Tu energía de hoy" className="mt-2 grid grid-cols-3 gap-3">
+          <div role="radiogroup" aria-label="Tu energía de hoy" className="mt-4 grid grid-cols-3 gap-3">
             {NIVELES.map(({ id, Icono }) => {
               const sel = energia === id;
               return (
@@ -158,7 +166,7 @@ export function Hoy() {
             <p className="mt-6 text-center text-xl leading-snug text-[var(--text-secondary)]">Toca el anillo o elige abajo. Con esto decido cuántas cosas caben en tu día.</p>
           ) : (
             <>
-              <Cascada key={energia} className="mt-6 flex flex-col gap-4">
+              <Cascada key={energia} className="mt-4 flex flex-col gap-3">
                 {lista.map((t) => (
                   <Aparece key={t.id}>
                     <FilaTarea t={t} destacada={t.id === primeraPendiente?.id} />
@@ -213,13 +221,14 @@ export function Hoy() {
                       </div>
                     </form>
                   ) : (
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => setAnadiendo(true)}
                       className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-pill)] border-2 border-dashed border-[var(--text-tertiary)] text-xl font-semibold text-[var(--text-secondary)] [touch-action:manipulation]"
                     >
                       <Plus size={20} aria-hidden="true" /> Añadir una tarea
-                    </button>
+                    </motion.button>
                   )}
                 </Aparece>
               </Cascada>
@@ -231,10 +240,10 @@ export function Hoy() {
               )}
 
               {ritmo !== null && (
-                <section aria-label="Lo que RESPIRO notó" className="mt-6 flex items-start gap-3 rounded-[var(--radius-card)] bg-[var(--chip-bg)] p-5">
+                <section aria-label="Lo que RESPIRO notó" className="mt-4 flex items-start gap-3 rounded-[var(--radius-card)] bg-[var(--chip-bg)] p-4">
                   <Sparkles size={22} aria-hidden="true" className="mt-1 shrink-0 text-[var(--accent-strong)]" />
-                  <p className="text-xl leading-snug">
-                    <strong>RESPIRO notó algo:</strong> con energía {ENERGIA_ETIQUETA[energia].toLowerCase()} sueles terminar {fmt(ritmo)} {ritmo >= 1.5 ? "tareas" : "tarea"} por día. Por eso hoy cabe lo que cabe, y está bien.
+                  <p className="text-base leading-snug">
+                    <strong>RESPIRO notó:</strong> con energía {ENERGIA_ETIQUETA[energia].toLowerCase()} sueles terminar {fmt(ritmo)} {ritmo >= 1.5 ? "tareas" : "tarea"} al día.
                   </p>
                 </section>
               )}
@@ -242,7 +251,7 @@ export function Hoy() {
               <Link href="/app/espera" className="mt-6 flex min-h-11 items-center justify-center text-base text-[var(--text-secondary)] underline underline-offset-4">
                 {esperan} {esperan === 1 ? "tarea descansa" : "tareas descansan"} en tu Sala de espera
               </Link>
-              {hechas === 0 && primeraPendiente && (
+              {primeraPendiente && (
                 <Link href="/app/cierre" className="flex min-h-11 items-center justify-center text-base text-[var(--text-secondary)] underline underline-offset-4">
                   Cerrar el día
                 </Link>
@@ -264,13 +273,14 @@ function FilaTarea({ t, destacada }: { t: Tarea; destacada: boolean }) {
       className={`flex items-stretch rounded-[var(--radius-card)] shadow-[var(--shadow-1)] ${destacada ? "" : `border-2 ${hecha ? "border-[var(--surface-2)] bg-[var(--chip-bg)]" : "border-[var(--surface-2)] bg-[var(--surface)]"}`}`}
       style={destacada ? BORDE_DEGRADE : undefined}
     >
-      <button
+      <motion.button
         type="button"
         role="checkbox"
         aria-checked={hecha}
         aria-label={`${hecha ? "Desmarcar" : "Marcar como hecha"}: ${t.titulo}`}
+        whileTap={{ scale: 0.85 }}
         onClick={() => acciones.alternarTarea(t.id)}
-        className="flex size-14 shrink-0 items-center justify-center [touch-action:manipulation]"
+        className="flex size-14 shrink-0 items-center justify-center self-center [touch-action:manipulation]"
       >
         <span className={`flex size-7 items-center justify-center rounded-full border-2 border-[var(--accent)] transition-colors duration-200 ${hecha ? "bg-[var(--accent)] text-[var(--bg)]" : "bg-transparent"}`}>
           {hecha && (
@@ -279,8 +289,8 @@ function FilaTarea({ t, destacada }: { t: Tarea; destacada: boolean }) {
             </motion.svg>
           )}
         </span>
-      </button>
-      <Link href={`/app/tarea?id=${t.id}`} className="flex min-h-16 min-w-0 flex-1 items-center gap-2 py-2 pr-3">
+      </motion.button>
+      <Link href={`/app/tarea?id=${t.id}`} className="flex min-h-16 min-w-0 flex-1 items-center gap-2 py-4 pr-3 transition-transform duration-100 active:scale-[0.98]">
         <span className="min-w-0 flex-1">
           <span className={`block text-pretty text-xl font-semibold leading-snug ${hecha ? "text-[var(--text-secondary)] line-through decoration-[var(--text-tertiary)]" : ""}`}>{t.titulo}</span>
           <span className="block text-base text-[var(--text-secondary)]">{meta}</span>

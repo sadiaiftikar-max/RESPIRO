@@ -21,15 +21,15 @@ export default function Privacidad() {
       </section>
       <section>
         <h2>Para qué los usamos</h2>
-        <p>Para darte tu plan del día, partir tareas con IA, guardar tu Sala de espera, avisarte antes de un cobro y atender tu soporte. No vendemos tus datos.</p>
+        <p>Para darte tu plan del día, partir tareas con IA, guardar tu Sala de espera y atender tu soporte. No vendemos tus datos.</p>
       </section>
       <section>
         <h2>Con quién los compartimos</h2>
         <ul>
           <li><strong>Supabase:</strong> base de datos y acceso a tu cuenta.</li>
           <li><strong>Vercel:</strong> alojamiento de la web.</li>
-          <li><strong>Proveedor de IA (por definir):</strong> recibe el texto de la tarea que decides partir en pasos. Puede procesarse fuera de tu país.</li>
-          <li><strong>Resend:</strong> envío de correos (por ejemplo, el aviso antes del cobro).</li>
+          <li><strong>Anthropic (proveedor de IA):</strong> recibe el texto de la tarea que decides partir en pasos, también la que escribes en el recorrido de inicio. Puede procesarse fuera de tu país.</li>
+          <li><strong>Correo:</strong> el enlace de acceso lo envía Supabase.</li>
           <li><strong>Hotmart:</strong> pagos y suscripciones.</li>
         </ul>
         <p>Esta lista se actualiza cuando conectemos cada servicio.</p>
@@ -40,11 +40,11 @@ export default function Privacidad() {
       </section>
       <section>
         <h2>Tus derechos</h2>
-        <p>Puedes pedir acceso, corrección o eliminación de tus datos escribiendo a {pendiente(SITE.emailLegal)}. Al eliminar tu cuenta se borran tus tareas y tu historial.</p>
+        <p>Desde Perfil puedes descargar tus datos y borrar tu cuenta; al borrarla se eliminan tus tareas y tu historial. También puedes escribir a {pendiente(SITE.emailLegal)} para pedir acceso o corrección.</p>
       </section>
       <section>
         <h2>Cambios</h2>
-        <p>Si cambiamos esta política de forma importante, te avisaremos por correo. La fecha de arriba muestra la última versión.</p>
+        <p>La fecha de arriba muestra la última versión.</p>
       </section>
     </LegalPage>
   );

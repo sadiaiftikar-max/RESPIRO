@@ -52,7 +52,7 @@ export function CtaFinal({
       id={id}
       aria-label="Empieza hoy"
       className="relative overflow-hidden py-20 md:py-24"
-      style={{ background: 'var(--text-primary)', ['--accent' as string]: 'color-mix(in oklab, var(--accent) 45%, var(--bg))' }}
+      style={{ background: 'var(--text-primary)', ['--accent' as string]: 'var(--accent-claro)' }}
     >
       {/* Profundidad también en el bloque invertido: radial sutil del acento */}
       <div
@@ -102,7 +102,7 @@ export function CtaFinal({
         {recap && (
           <motion.p
             variants={item}
-            className="mt-3 text-[12px]"
+            className="mt-3 text-[14px]"
             style={{ color: 'color-mix(in oklab, var(--bg) 65%, transparent)' }}
           >
             {recap}

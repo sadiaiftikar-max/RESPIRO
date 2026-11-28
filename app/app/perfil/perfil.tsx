@@ -10,7 +10,8 @@ import { BORDE_DEGRADE } from "@/components/funnel/ui";
 import { Brote } from "@/components/landing/Ilustraciones";
 import { AppMarco, EsqueletoApp } from "@/components/app/ui";
 import { acciones, cerrarSesion, LIMITE_IA_DIA, useApp, useSesion } from "@/lib/app-store";
-import { fechaEn, leerRespuestas, PRECIOS, type Momento } from "@/lib/funnel";
+import { leerRespuestas, PRECIOS, type Momento } from "@/lib/funnel";
+import { TusDatos } from "@/components/app/TusDatos";
 
 const AVISOS: { id: Momento; titulo: string; Icono: typeof Sun }[] = [
   { id: "despertar", titulo: "Al despertar", Icono: Sunrise },
@@ -52,10 +53,10 @@ export function Perfil() {
       )}
 
       <section aria-label="Tu plan" className="mt-6 rounded-[var(--radius-card)] p-5 shadow-[var(--shadow-1)]" style={BORDE_DEGRADE}>
-        <p className="w-fit rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)]">Prueba gratis · plan {plan.nombre.toLowerCase()}</p>
-        <p className="mt-3 text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Te quedan 7 días de prueba</p>
+        <p className="w-fit rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)]">Acceso anticipado</p>
+        <p className="mt-3 text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Todavía no se cobra nada</p>
         <p className="mt-1 text-xl leading-snug text-[var(--text-secondary)]">
-          Primer cobro el {fechaEn(7)}: <strong className="text-[var(--text-primary)] tabular-nums">{plan.cobro}{plan.sufijo}</strong>. Te avisamos antes y cancelas cuando quieras.
+          Elegiste el plan {plan.nombre.toLowerCase()} (<span className="tabular-nums">{plan.cobro}{plan.sufijo}</span>). El pago aún no está activo y no tenemos ningún dato de tu tarjeta.
         </p>
       </section>
 
@@ -93,7 +94,7 @@ export function Perfil() {
             );
           })}
         </div>
-        <p className="mt-2 text-base text-[var(--text-secondary)]">{e.momento ? "Toca de nuevo para quitarlo." : "Sin aviso por ahora."} El recordatorio llega al conectar los correos.</p>
+        <p className="mt-2 text-base text-[var(--text-secondary)]">{e.momento ? "Toca de nuevo para quitarlo." : "Sin aviso por ahora."} Los avisos aún no se envían; guardamos tu preferencia.</p>
       </section>
 
       <section aria-label="Tus datos" className="mt-6 rounded-[var(--radius-card)] bg-[var(--chip-bg)] p-5">
@@ -128,6 +129,8 @@ export function Perfil() {
           {saliendo ? "Cerrando sesión…" : demo ? "Salir de la demostración" : "Cerrar sesión"}
         </button>
       </section>
+
+      {sesion.fase === "nube" && <TusDatos />}
 
       <nav aria-label="Información legal" className="mt-6 flex flex-wrap justify-center gap-x-4">
         {[

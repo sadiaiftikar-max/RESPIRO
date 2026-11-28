@@ -55,7 +55,7 @@ export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = Shi
                 <MarkedCopy text={condicionMarked} />
               </p>
               {pisoLegal && (
-                <p className="flex items-center gap-1.5 text-[12px] text-[var(--text-tertiary)]">
+                <p className="flex items-center gap-1.5 text-[14px] text-[var(--text-tertiary)]">
                   <Lock size={14} aria-hidden="true" />
                   {pisoLegal}
                 </p>

@@ -32,7 +32,7 @@ export function FooterLegal({ appName, logo, enlaces, soporteEmail, anio }: Foot
       <div className="mx-auto w-full max-w-[1140px] px-5">
         {/* Fila 1: marca chica + enlaces legales */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text-secondary)]">
+          <p className="flex items-center gap-2 text-[14px] font-semibold text-[var(--text-secondary)]">
             {logo ?? <span aria-hidden="true" className="size-5 rounded-[6px] bg-[var(--text-tertiary)]" />}
             {appName}
           </p>
@@ -43,7 +43,7 @@ export function FooterLegal({ appName, logo, enlaces, soporteEmail, anio }: Foot
                   {/* py-3 = área táctil ≥44px sin líneas pegadas */}
                   <a
                     href={e.href}
-                    className="py-3 text-[12px] text-[var(--text-tertiary)] underline-offset-4 hover:text-[var(--text-secondary)] hover:underline"
+                    className="inline-flex min-h-11 items-center text-[14px] text-[var(--text-tertiary)] underline-offset-4 hover:text-[var(--text-secondary)] hover:underline"
                   >
                     {e.label}
                   </a>
@@ -54,7 +54,7 @@ export function FooterLegal({ appName, logo, enlaces, soporteEmail, anio }: Foot
         </div>
 
         {/* Fila 2: copyright + soporte */}
-        <p className="mt-3 text-[12px] text-[var(--text-tertiary)]">
+        <p className="mt-3 text-[14px] text-[var(--text-tertiary)]">
           © {year} {appName}{soporteEmail ? ' · ' : ''}
           {soporteEmail && (
             <a href={`mailto:${soporteEmail}`} className="py-3 underline-offset-4 hover:underline">

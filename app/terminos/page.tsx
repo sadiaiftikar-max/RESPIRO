@@ -20,7 +20,7 @@ export default function Terminos() {
         <h2>Cuenta, plan y pagos</h2>
         <ul>
           <li>El acceso se contrata como suscripción mensual o anual, con 7 días de prueba gratis, a través de Hotmart.</li>
-          <li>La suscripción se renueva automáticamente. Te avisamos antes del primer cobro y puedes cancelar cuando quieras.</li>
+          <li>La suscripción se renueva automáticamente. Puedes cancelar antes de cada cobro desde tu portal de comprador de Hotmart.</li>
           <li>Reembolsos: ver la Política de Reembolsos.</li>
         </ul>
       </section>

@@ -5,7 +5,7 @@ export const SITE = {
   responsable: "", // nombre o razón social del dueño
   pais: "", // país desde el que opera
   emailLegal: "", // email real que alguien lee
-  ultimaActualizacion: "21 de noviembre de 2026",
+  ultimaActualizacion: "28 de noviembre de 2026",
 };
 
 export const pendiente = (valor: string) => (valor ? valor : "[pendiente: lo completa el dueño]");

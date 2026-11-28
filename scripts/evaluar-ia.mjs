@@ -15,8 +15,9 @@ let fallos = 0;
 for (const [i, c] of casos.entries()) {
   const r = await fetch(`${base}/api/partir`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ tarea: c.tarea, variante: 0, modo: "app", sesion: `s_eval${String(i).padStart(3, "0")}abcdef`, anteriores: [] }),
+    // camino sin cuenta; cada caso se presenta como una visita distinta (solo funciona en local: Vercel pone la IP real)
+    headers: { "content-type": "application/json", "x-forwarded-for": `10.0.${Math.floor(i / 250)}.${(i % 250) + 1}` },
+    body: JSON.stringify({ tarea: c.tarea, variante: 0, modo: "onboarding", sesion: `s_eval${String(i).padStart(3, "0")}abcdef`, anteriores: [] }),
   });
   const d = await r.json().catch(() => ({}));
   const problemas = [];

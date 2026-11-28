@@ -46,8 +46,8 @@ export function Tarea() {
 
   const pasos = t.pasos;
   const hechos = pasos?.filter((p) => p.hecho).length ?? 0;
-  const terminada = !!pasos && hechos === pasos.length;
-  const siguiente = pasos ? pasos.findIndex((p) => !p.hecho) : -1;
+  const terminada = t.estado === "hecha" || (!!pasos && hechos === pasos.length);
+  const siguiente = pasos && !terminada ? pasos.findIndex((p) => !p.hecho) : -1;
   const enEspera = t.estado === "espera";
 
   // Pide los pasos a la IA real (servidor). Si la IA no puede, llegan las plantillas: la pantalla no se entera de la diferencia
@@ -72,7 +72,7 @@ export function Tarea() {
 
   const cta = enEspera ? (
     <BotonPrimario onClick={() => acciones.traerAHoy(t.id)}>Traer a Hoy</BotonPrimario>
-  ) : !pasos ? (
+  ) : !pasos && !terminada ? (
     <BotonPrimario onClick={() => pedir(false)} deshabilitado={pensando}>
       {pensando ? "Pensando tus pasos…" : "Partir con IA"}
     </BotonPrimario>
@@ -89,7 +89,7 @@ export function Tarea() {
         <CaminoPiedras hechos={hechos} total={pasos?.length ?? 3} />
       </div>
 
-      {pasos && (
+      {pasos && t.origenPasos === "ia" && (
         <p className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full bg-[var(--chip-bg)] px-3 py-1 text-base font-semibold text-[var(--accent-strong)]">
           <Sparkles size={16} aria-hidden="true" /> Partido con IA
         </p>
@@ -139,7 +139,7 @@ export function Tarea() {
         </Cascada>
       )}
 
-      {!pensando && !pasos && !enEspera && (
+      {!pensando && !pasos && !enEspera && !terminada && (
         <section className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)]">
           <p className="text-xl leading-snug">
             Cuando una tarea pesa, el primer paso es lo difícil. La IA la divide en tres pasos tan pequeños que sea fácil empezar.
